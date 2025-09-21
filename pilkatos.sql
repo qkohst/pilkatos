@@ -1,0 +1,1258 @@
+/*
+ Navicat Premium Dump SQL
+
+ Source Server         : my-sql-local
+ Source Server Type    : MySQL
+ Source Server Version : 100422 (10.4.22-MariaDB)
+ Source Host           : localhost:3306
+ Source Schema         : pilkatos
+
+ Target Server Type    : MySQL
+ Target Server Version : 100422 (10.4.22-MariaDB)
+ File Encoding         : 65001
+
+ Date: 21/09/2025 13:33:31
+*/
+
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- ----------------------------
+-- Table structure for failed_jobs
+-- ----------------------------
+DROP TABLE IF EXISTS `failed_jobs`;
+CREATE TABLE `failed_jobs`  (
+  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `connection` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `queue` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `exception` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `failed_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of failed_jobs
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for guru
+-- ----------------------------
+DROP TABLE IF EXISTS `guru`;
+CREATE TABLE `guru`  (
+  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` bigint UNSIGNED NOT NULL,
+  `kode` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nama` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_delete` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `guru_user_id_foreign`(`user_id` ASC) USING BTREE,
+  CONSTRAINT `guru_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE = InnoDB AUTO_INCREMENT = 169 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of guru
+-- ----------------------------
+INSERT INTO `guru` VALUES (113, 2727, '0001', 'Heny Karjanto', 0, '2025-09-21 13:29:33', '2025-09-21 13:29:33');
+INSERT INTO `guru` VALUES (114, 2728, '0029', 'A. Novin Budi Rossandy', 0, '2025-09-21 13:29:33', '2025-09-21 13:29:33');
+INSERT INTO `guru` VALUES (115, 2729, '0004', 'Abdul Basith', 0, '2025-09-21 13:29:33', '2025-09-21 13:29:33');
+INSERT INTO `guru` VALUES (116, 2730, '0012', 'Abdul Choliq', 0, '2025-09-21 13:29:33', '2025-09-21 13:29:33');
+INSERT INTO `guru` VALUES (117, 2731, '0003', 'Ahmadi Ma\'sum Rahmatul Iman', 0, '2025-09-21 13:29:34', '2025-09-21 13:29:34');
+INSERT INTO `guru` VALUES (118, 2732, '0023', 'AMIRUL AHMAD MUKHTAROMIN', 0, '2025-09-21 13:29:34', '2025-09-21 13:29:34');
+INSERT INTO `guru` VALUES (119, 2733, '0034', 'Anam Muhajir', 0, '2025-09-21 13:29:34', '2025-09-21 13:29:34');
+INSERT INTO `guru` VALUES (120, 2734, '0002', 'Anang Sujiono', 0, '2025-09-21 13:29:34', '2025-09-21 13:29:34');
+INSERT INTO `guru` VALUES (121, 2735, '0025', 'Apri Sugian Hady', 0, '2025-09-21 13:29:34', '2025-09-21 13:29:34');
+INSERT INTO `guru` VALUES (122, 2736, '0030', 'Aries Amin Afrianto', 0, '2025-09-21 13:29:34', '2025-09-21 13:29:34');
+INSERT INTO `guru` VALUES (123, 2737, '0020', 'Dian Maya Pitaloka', 0, '2025-09-21 13:29:34', '2025-09-21 13:29:34');
+INSERT INTO `guru` VALUES (124, 2738, '0008', 'Edy Zuliyanto', 0, '2025-09-21 13:29:34', '2025-09-21 13:29:34');
+INSERT INTO `guru` VALUES (125, 2739, '0019', 'Eliana', 0, '2025-09-21 13:29:35', '2025-09-21 13:29:35');
+INSERT INTO `guru` VALUES (126, 2740, '0016', 'Emal Iskandar Dinata', 0, '2025-09-21 13:29:35', '2025-09-21 13:29:35');
+INSERT INTO `guru` VALUES (127, 2741, '0035', 'Hikmawati', 0, '2025-09-21 13:29:35', '2025-09-21 13:29:35');
+INSERT INTO `guru` VALUES (128, 2742, '0036', 'Khoirul Anam', 0, '2025-09-21 13:29:35', '2025-09-21 13:29:35');
+INSERT INTO `guru` VALUES (129, 2743, '0031', 'Khusnul Mubaroq', 0, '2025-09-21 13:29:35', '2025-09-21 13:29:35');
+INSERT INTO `guru` VALUES (130, 2744, '0026', 'Kuliah', 0, '2025-09-21 13:29:35', '2025-09-21 13:29:35');
+INSERT INTO `guru` VALUES (131, 2745, '0013', 'Lianatul Ma\'lufah', 0, '2025-09-21 13:29:35', '2025-09-21 13:29:35');
+INSERT INTO `guru` VALUES (132, 2746, '0014', 'Lilis Setyaningsih', 0, '2025-09-21 13:29:35', '2025-09-21 13:29:35');
+INSERT INTO `guru` VALUES (133, 2747, '0027', 'M. Abdul Somad', 0, '2025-09-21 13:29:36', '2025-09-21 13:29:36');
+INSERT INTO `guru` VALUES (134, 2748, '0037', 'M. Yakup Mastukul', 0, '2025-09-21 13:29:36', '2025-09-21 13:29:36');
+INSERT INTO `guru` VALUES (135, 2749, '0011', 'Maimunah', 0, '2025-09-21 13:29:36', '2025-09-21 13:29:36');
+INSERT INTO `guru` VALUES (136, 2750, '0007', 'Masykuri', 0, '2025-09-21 13:29:36', '2025-09-21 13:29:36');
+INSERT INTO `guru` VALUES (137, 2751, '0041', 'Misgik Kartanto', 0, '2025-09-21 13:29:36', '2025-09-21 13:29:36');
+INSERT INTO `guru` VALUES (138, 2752, '0006', 'Muflih', 0, '2025-09-21 13:29:36', '2025-09-21 13:29:36');
+INSERT INTO `guru` VALUES (139, 2753, '0038', 'MUHAMMAD FADH AL HUSNI', 0, '2025-09-21 13:29:36', '2025-09-21 13:29:36');
+INSERT INTO `guru` VALUES (140, 2754, '0015', 'Munshorif', 0, '2025-09-21 13:29:36', '2025-09-21 13:29:36');
+INSERT INTO `guru` VALUES (141, 2755, '0017', 'Muslih', 0, '2025-09-21 13:29:37', '2025-09-21 13:29:37');
+INSERT INTO `guru` VALUES (142, 2756, '0032', 'Nailul Authar', 0, '2025-09-21 13:29:37', '2025-09-21 13:29:37');
+INSERT INTO `guru` VALUES (143, 2757, '0022', 'Oelivia', 0, '2025-09-21 13:29:37', '2025-09-21 13:29:37');
+INSERT INTO `guru` VALUES (144, 2758, '0024', 'RISANTIKA YANUARRISTI', 0, '2025-09-21 13:29:37', '2025-09-21 13:29:37');
+INSERT INTO `guru` VALUES (145, 2759, '0040', 'Siswandi', 0, '2025-09-21 13:29:37', '2025-09-21 13:29:37');
+INSERT INTO `guru` VALUES (146, 2760, '0005', 'Siti Nur Istianingsih', 0, '2025-09-21 13:29:37', '2025-09-21 13:29:37');
+INSERT INTO `guru` VALUES (147, 2761, '0010', 'Wisnu Aditya Kurniawan', 0, '2025-09-21 13:29:37', '2025-09-21 13:29:37');
+INSERT INTO `guru` VALUES (148, 2762, '0018', 'Wiwik Masrofah', 0, '2025-09-21 13:29:37', '2025-09-21 13:29:37');
+INSERT INTO `guru` VALUES (149, 2763, '0009', 'Zainal Arifin', 0, '2025-09-21 13:29:38', '2025-09-21 13:29:38');
+INSERT INTO `guru` VALUES (150, 2764, '0028', 'Zuhrotul Titik Khotimah', 0, '2025-09-21 13:29:38', '2025-09-21 13:29:38');
+INSERT INTO `guru` VALUES (151, 2765, '0039', 'Elva Alvi Khoiriyah', 0, '2025-09-21 13:29:38', '2025-09-21 13:29:38');
+INSERT INTO `guru` VALUES (152, 2766, '0042', 'Uji Usa Aisyiyah', 0, '2025-09-21 13:29:38', '2025-09-21 13:29:38');
+INSERT INTO `guru` VALUES (153, 2767, '0043', 'Nur Fathin Afifah', 0, '2025-09-21 13:29:38', '2025-09-21 13:29:38');
+INSERT INTO `guru` VALUES (154, 2768, '0044', 'Ziyanaddini Qurrota A\'yun', 0, '2025-09-21 13:29:38', '2025-09-21 13:29:38');
+INSERT INTO `guru` VALUES (155, 2769, '0033', 'Kusnadi', 0, '2025-09-21 13:29:38', '2025-09-21 13:29:38');
+INSERT INTO `guru` VALUES (156, 2770, '0045', 'ALI FAUZI', 0, '2025-09-21 13:29:38', '2025-09-21 13:29:38');
+INSERT INTO `guru` VALUES (157, 2771, '0046', 'Awwalus Saadah', 0, '2025-09-21 13:29:39', '2025-09-21 13:29:39');
+INSERT INTO `guru` VALUES (158, 2772, '0047', 'FARIHATUR ROSYIDAH', 0, '2025-09-21 13:29:39', '2025-09-21 13:29:39');
+INSERT INTO `guru` VALUES (159, 2773, '0048', 'Habib Mahrus', 0, '2025-09-21 13:29:39', '2025-09-21 13:29:39');
+INSERT INTO `guru` VALUES (160, 2774, '0049', 'HIMATUS SYARIFAH', 0, '2025-09-21 13:29:39', '2025-09-21 13:29:39');
+INSERT INTO `guru` VALUES (161, 2775, '0050', 'IMANULLAH ALVIN NAZARUDDIN', 0, '2025-09-21 13:29:39', '2025-09-21 13:29:39');
+INSERT INTO `guru` VALUES (162, 2776, '0051', 'Jamiati Mualifah', 0, '2025-09-21 13:29:39', '2025-09-21 13:29:39');
+INSERT INTO `guru` VALUES (163, 2777, '0052', 'LISTARI ISMAHANI', 0, '2025-09-21 13:29:39', '2025-09-21 13:29:39');
+INSERT INTO `guru` VALUES (164, 2778, '0053', 'Ma\'ruf Budi Utomo', 0, '2025-09-21 13:29:39', '2025-09-21 13:29:39');
+INSERT INTO `guru` VALUES (165, 2779, '0054', 'Pandi', 0, '2025-09-21 13:29:40', '2025-09-21 13:29:40');
+INSERT INTO `guru` VALUES (166, 2780, '0055', 'ROUFUR ROHIM', 0, '2025-09-21 13:29:40', '2025-09-21 13:29:40');
+INSERT INTO `guru` VALUES (167, 2781, '0056', 'Sri Ekawati', 0, '2025-09-21 13:29:40', '2025-09-21 13:29:40');
+INSERT INTO `guru` VALUES (168, 2782, '0057', 'ZAINUL ARIFIN', 0, '2025-09-21 13:29:40', '2025-09-21 13:29:40');
+
+-- ----------------------------
+-- Table structure for kandidat
+-- ----------------------------
+DROP TABLE IF EXISTS `kandidat`;
+CREATE TABLE `kandidat`  (
+  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nomor_urut` int NOT NULL,
+  `nama` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `visi` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `misi` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `foto` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
+  `is_delete` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of kandidat
+-- ----------------------------
+INSERT INTO `kandidat` VALUES (1, 1, 'Anggraini Jayanti & Marsyah syafiqah nur aqila', '“Menjadikan OSIS SMK Negeri 1 Brondong sebagai organisasi aktif, kreatif, disiplin, berprestasi, dan berlandaskan iman, ilmu, serta persatuan; wadah pengembangan diri menuju generasi berkarakter dan siap menghadapi masa depan.” Misi', '1.Menumbuhkan kebersamaan dan persatuan lewat kegiatan positif.\r\n2.Mengoptimalkan ekstrakurikuler untuk minat, bakat, dan prestasi siswa.\r\n3.Membangun komunikasi dan kerja sama yang baik dengan guru dan sekolah.\r\n4.Mengadakan program sosial untuk menumbuhkan empati dan tanggung jawab.\r\n5.Menjadi teladan dalam disiplin, akhlak, dan sikap di sekolah.\r\n6.Memanfaatkan teknologi agar kinerja OSIS lebih modern dan terbuka.\r\n7.Menciptakan lingkungan sekolah yang harmonis dan saling menghargai', 'img-20092025135751.png', 0, '2025-09-20 13:08:38', '2025-09-20 13:57:51');
+INSERT INTO `kandidat` VALUES (2, 2, 'Marvell dwi Lazuardy & Ahmad nevan Dwi Saputra', 'Enjadikan OSIS sebagai wadah yang aktif, inovatif, dan inklusif dalam mengembangkan potensi siswa, serta membangun lingkungan sekolah yang berkarakter, berprestasi, dan peduli terhadap sesama.', '1. Mendorong partisipasi siswa dalam kegiatan OSIS melalui program-program yang menarik, bermanfaat, dan sesuai dengan minat serta bakat siswa.\r\n2. Mengadakan kegiatan-kegiatan sosial yang bertujuan untuk mempererat rasa kebersamaan dan solidaritas antar siswa.\r\n3. Meningkatkan kerjasama antara OSIS, guru, dan pihak sekolah untuk menciptakan suasana belajar yang nyaman, kreatif, dan mendukung prestasi akademik maupun non-akademik.\r\n4. Membentuk lingkungan sekolah yang peduli terhadap kebersihan, kesehatan, dan kelestarian lingkungan melalui berbagai kegiatan kampanye dan aksi nyata.\r\n5. Menyediakan sarana komunikasi yang efektif agar seluruh siswa dapat menyampaikan aspirasi, saran, dan ide demi kemajuan sekolah.\r\n6. Mengembangkan program-program yang mendorong siswa untuk berprestasi di berbagai bidang, baik di tingkat sekolah, kabupaten, maupun nasional.', 'img-20092025140218.png', 0, '2025-09-20 13:09:15', '2025-09-20 14:02:18');
+INSERT INTO `kandidat` VALUES (3, 3, 'Salda eka Paramita & Tsania miskah shauma', 'Mewujudkan osis yang kreatif', '1. Menumbuhkan keimanan dan ketakwaan kepada Tuhan Yang Maha Esa.\r\n2. Meningkatkan kesadaran siswa mengenai pentingnya menjaga lingkungan sekolah serta meningkatkan kedisiplinan siswa dalam berbagai kegiatan.\r\n3. Memberikan contoh yang terbaik untuk siswa-siswi SMK Negri 1 Brondong\r\n4. Bersikap tegas, sigap, dan tanggap dalam menyelesaikan permasalahan.', 'img-20092025135743.png', 0, '2025-09-20 13:11:56', '2025-09-20 13:57:43');
+
+-- ----------------------------
+-- Table structure for migrations
+-- ----------------------------
+DROP TABLE IF EXISTS `migrations`;
+CREATE TABLE `migrations`  (
+  `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `migration` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `batch` int NOT NULL,
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 21 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of migrations
+-- ----------------------------
+INSERT INTO `migrations` VALUES (1, '2014_10_12_000000_create_users_table', 1);
+INSERT INTO `migrations` VALUES (2, '2014_10_12_100000_create_password_resets_table', 1);
+INSERT INTO `migrations` VALUES (3, '2019_08_19_000000_create_failed_jobs_table', 1);
+INSERT INTO `migrations` VALUES (16, '2025_09_20_062111_create_kandidats_table', 2);
+INSERT INTO `migrations` VALUES (17, '2025_09_20_062118_create_votings_table', 2);
+INSERT INTO `migrations` VALUES (18, '2025_09_20_062357_create_siswas_table', 2);
+INSERT INTO `migrations` VALUES (19, '2025_09_20_062405_create_gurus_table', 2);
+INSERT INTO `migrations` VALUES (20, '2025_09_20_103934_create_setting_globals_table', 2);
+
+-- ----------------------------
+-- Table structure for password_resets
+-- ----------------------------
+DROP TABLE IF EXISTS `password_resets`;
+CREATE TABLE `password_resets`  (
+  `email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  INDEX `password_resets_email_index`(`email` ASC) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of password_resets
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for setting_global
+-- ----------------------------
+DROP TABLE IF EXISTS `setting_global`;
+CREATE TABLE `setting_global`  (
+  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nama_sekolah` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `logo` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `periode` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `waktu_pemilihan_mulai` datetime NOT NULL,
+  `waktu_pemilihan_selesai` datetime NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of setting_global
+-- ----------------------------
+INSERT INTO `setting_global` VALUES (1, 'SMA Negeri 1 Contoh', 'img-20092025131214.png', '2024/2025', '2025-09-20 08:00:00', '2025-09-21 12:00:00', '2025-09-20 13:07:55', '2025-09-20 16:49:29');
+
+-- ----------------------------
+-- Table structure for siswa
+-- ----------------------------
+DROP TABLE IF EXISTS `siswa`;
+CREATE TABLE `siswa`  (
+  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` bigint UNSIGNED NOT NULL,
+  `nisn` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nama` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `kelas` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_delete` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `siswa_user_id_foreign`(`user_id` ASC) USING BTREE,
+  CONSTRAINT `siswa_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE = InnoDB AUTO_INCREMENT = 1665 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of siswa
+-- ----------------------------
+INSERT INTO `siswa` VALUES (1197, 2783, '3105395176', 'AFRINA MULIYANI', 'X DKV', 0, '2025-09-21 13:29:56', '2025-09-21 13:29:56');
+INSERT INTO `siswa` VALUES (1198, 2784, '3106688293', 'ALMIRAH ANINDYA SHOFIAH', 'X DKV', 0, '2025-09-21 13:29:56', '2025-09-21 13:29:56');
+INSERT INTO `siswa` VALUES (1199, 2785, '0101610620', 'AMIRA RIHANA RAMADHANI', 'X DKV', 0, '2025-09-21 13:29:56', '2025-09-21 13:29:56');
+INSERT INTO `siswa` VALUES (1200, 2786, '0104865536', 'ANANDA EKA SHAPUTRA', 'X DKV', 0, '2025-09-21 13:29:56', '2025-09-21 13:29:56');
+INSERT INTO `siswa` VALUES (1201, 2787, '3095064534', 'ANDIKA AGUS PRANATA', 'X DKV', 0, '2025-09-21 13:29:57', '2025-09-21 13:29:57');
+INSERT INTO `siswa` VALUES (1202, 2788, '0104804972', 'Angelina Rahmatul Lathifah', 'X DKV', 0, '2025-09-21 13:29:57', '2025-09-21 13:29:57');
+INSERT INTO `siswa` VALUES (1203, 2789, '0108641430', 'ANGGUN LIVIANI', 'X DKV', 0, '2025-09-21 13:29:57', '2025-09-21 13:29:57');
+INSERT INTO `siswa` VALUES (1204, 2790, '0103784357', 'Annaya Salsabi\'il Zakiyah', 'X DKV', 0, '2025-09-21 13:29:57', '2025-09-21 13:29:57');
+INSERT INTO `siswa` VALUES (1205, 2791, '3100962450', 'APRILIYA MANISA FAUZIYA', 'X DKV', 0, '2025-09-21 13:29:57', '2025-09-21 13:29:57');
+INSERT INTO `siswa` VALUES (1206, 2792, '3100699734', 'ATHALLAH HASSYA IZDIHAR GHAZALAH', 'X DKV', 0, '2025-09-21 13:29:57', '2025-09-21 13:29:57');
+INSERT INTO `siswa` VALUES (1207, 2793, '0098175189', 'AZRIL DWI DARMAWAN', 'X DKV', 0, '2025-09-21 13:29:57', '2025-09-21 13:29:57');
+INSERT INTO `siswa` VALUES (1208, 2794, '0088274867', 'BAGAS PUTRA', 'X DKV', 0, '2025-09-21 13:29:57', '2025-09-21 13:29:57');
+INSERT INTO `siswa` VALUES (1209, 2795, '0081723867', 'BAGUS PUTRA', 'X DKV', 0, '2025-09-21 13:29:58', '2025-09-21 13:29:58');
+INSERT INTO `siswa` VALUES (1210, 2796, '3095616331', 'BENING AMALUNA HAYATUNNUFUS', 'X DKV', 0, '2025-09-21 13:29:58', '2025-09-21 13:29:58');
+INSERT INTO `siswa` VALUES (1211, 2797, '3090258330', 'CHERLYTA ANDHARA SEHREN', 'X DKV', 0, '2025-09-21 13:29:58', '2025-09-21 13:29:58');
+INSERT INTO `siswa` VALUES (1212, 2798, '3091913664', 'DZACKY CAHYA ADIANSYAH', 'X DKV', 0, '2025-09-21 13:29:58', '2025-09-21 13:29:58');
+INSERT INTO `siswa` VALUES (1213, 2799, '3100108684', 'FITA MARTHA SAFITRI', 'X DKV', 0, '2025-09-21 13:29:58', '2025-09-21 13:29:58');
+INSERT INTO `siswa` VALUES (1214, 2800, '3102227872', 'HAFIDZAH ULIL AZMI', 'X DKV', 0, '2025-09-21 13:29:58', '2025-09-21 13:29:58');
+INSERT INTO `siswa` VALUES (1215, 2801, '3097030202', 'LISSA', 'X DKV', 0, '2025-09-21 13:29:58', '2025-09-21 13:29:58');
+INSERT INTO `siswa` VALUES (1216, 2802, '3091577546', 'Manotri Aurel Valentin', 'X DKV', 0, '2025-09-21 13:29:59', '2025-09-21 13:29:59');
+INSERT INTO `siswa` VALUES (1217, 2803, '3104401231', 'MUHAMMAD AZRIL NUR RAMADHAN', 'X DKV', 0, '2025-09-21 13:29:59', '2025-09-21 13:29:59');
+INSERT INTO `siswa` VALUES (1218, 2804, '0091360887', 'MUHAMMAD RIZKY SYAH PUTRA', 'X DKV', 0, '2025-09-21 13:29:59', '2025-09-21 13:29:59');
+INSERT INTO `siswa` VALUES (1219, 2805, '0104164512', 'Mutiara Sasmitha', 'X DKV', 0, '2025-09-21 13:29:59', '2025-09-21 13:29:59');
+INSERT INTO `siswa` VALUES (1220, 2806, '0106712438', 'NAFILYA BUNGA SEPTIANI', 'X DKV', 0, '2025-09-21 13:29:59', '2025-09-21 13:29:59');
+INSERT INTO `siswa` VALUES (1221, 2807, '3093331599', 'NARARIYA DYAH AYU MADYARATRI', 'X DKV', 0, '2025-09-21 13:29:59', '2025-09-21 13:29:59');
+INSERT INTO `siswa` VALUES (1222, 2808, '3083012065', 'NIA APRIL KHORNIAWATI', 'X DKV', 0, '2025-09-21 13:29:59', '2025-09-21 13:29:59');
+INSERT INTO `siswa` VALUES (1223, 2809, '3107469873', 'NISA DWI APRILIA', 'X DKV', 0, '2025-09-21 13:29:59', '2025-09-21 13:29:59');
+INSERT INTO `siswa` VALUES (1224, 2810, '0091593360', 'Nouvan Awwalul Indie Wibbinugraha', 'X DKV', 0, '2025-09-21 13:30:00', '2025-09-21 13:30:00');
+INSERT INTO `siswa` VALUES (1225, 2811, '3090161188', 'nur rafiif azhar', 'X DKV', 0, '2025-09-21 13:30:00', '2025-09-21 13:30:00');
+INSERT INTO `siswa` VALUES (1226, 2812, '3107369560', 'NUR SYAFIRA PUTRI AYU YUDISTIRA', 'X DKV', 0, '2025-09-21 13:30:00', '2025-09-21 13:30:00');
+INSERT INTO `siswa` VALUES (1227, 2813, '3107007830', 'ROFI`AH WAHYU EKA PRATIWI', 'X DKV', 0, '2025-09-21 13:30:00', '2025-09-21 13:30:00');
+INSERT INTO `siswa` VALUES (1228, 2814, '3099352447', 'ROHZITA NILAH AINI', 'X DKV', 0, '2025-09-21 13:30:00', '2025-09-21 13:30:00');
+INSERT INTO `siswa` VALUES (1229, 2815, '0097207691', 'Shafila Indriani', 'X DKV', 0, '2025-09-21 13:30:00', '2025-09-21 13:30:00');
+INSERT INTO `siswa` VALUES (1230, 2816, '3093072799', 'SIVANA ARSIKA NOVITASARI', 'X DKV', 0, '2025-09-21 13:30:00', '2025-09-21 13:30:00');
+INSERT INTO `siswa` VALUES (1231, 2817, '0101576921', 'Vera Ramadhani', 'X DKV', 0, '2025-09-21 13:30:00', '2025-09-21 13:30:00');
+INSERT INTO `siswa` VALUES (1232, 2818, '0112492184', 'Wiwin Nur Aini', 'X DKV', 0, '2025-09-21 13:30:01', '2025-09-21 13:30:01');
+INSERT INTO `siswa` VALUES (1233, 2819, '0104951696', 'AFIFATUL KAMALIN', 'X DPB', 0, '2025-09-21 13:30:01', '2025-09-21 13:30:01');
+INSERT INTO `siswa` VALUES (1234, 2820, '0109688920', 'Alena Nur\'ain Oktavia', 'X DPB', 0, '2025-09-21 13:30:01', '2025-09-21 13:30:01');
+INSERT INTO `siswa` VALUES (1235, 2821, '0108794799', 'Alyssa Hurin Mu\'fida', 'X DPB', 0, '2025-09-21 13:30:01', '2025-09-21 13:30:01');
+INSERT INTO `siswa` VALUES (1236, 2822, '0096508879', 'AMELIATUS SHOLIKAH', 'X DPB', 0, '2025-09-21 13:30:01', '2025-09-21 13:30:01');
+INSERT INTO `siswa` VALUES (1237, 2823, '3100346134', 'ARDANA SHAFRIANI MAHFUDZ PUTRI', 'X DPB', 0, '2025-09-21 13:30:01', '2025-09-21 13:30:01');
+INSERT INTO `siswa` VALUES (1238, 2824, '0107389046', 'BUNGA MUSTIKA NASSYABILLAH', 'X DPB', 0, '2025-09-21 13:30:01', '2025-09-21 13:30:01');
+INSERT INTO `siswa` VALUES (1239, 2825, '0108231553', 'CAHYA KAMILA RAMADHANI', 'X DPB', 0, '2025-09-21 13:30:01', '2025-09-21 13:30:01');
+INSERT INTO `siswa` VALUES (1240, 2826, '0092580286', 'DINDA SILVIA RAMADHANI', 'X DPB', 0, '2025-09-21 13:30:02', '2025-09-21 13:30:02');
+INSERT INTO `siswa` VALUES (1241, 2827, '3094184599', 'ERINNA APRIL LIYANTIKA', 'X DPB', 0, '2025-09-21 13:30:02', '2025-09-21 13:30:02');
+INSERT INTO `siswa` VALUES (1242, 2828, '3088866661', 'FEBRIYANTI', 'X DPB', 0, '2025-09-21 13:30:02', '2025-09-21 13:30:02');
+INSERT INTO `siswa` VALUES (1243, 2829, '0096023090', 'IFLAKHATUL TSALIS', 'X DPB', 0, '2025-09-21 13:30:02', '2025-09-21 13:30:02');
+INSERT INTO `siswa` VALUES (1244, 2830, '3102585901', 'KAMALA RAMADHANI', 'X DPB', 0, '2025-09-21 13:30:02', '2025-09-21 13:30:02');
+INSERT INTO `siswa` VALUES (1245, 2831, '0107417974', 'Mia Vinnata', 'X DPB', 0, '2025-09-21 13:30:02', '2025-09-21 13:30:02');
+INSERT INTO `siswa` VALUES (1246, 2832, '0104217377', 'MOH. ZADID ROSYIDI', 'X DPB', 0, '2025-09-21 13:30:02', '2025-09-21 13:30:02');
+INSERT INTO `siswa` VALUES (1247, 2833, '3095598469', 'NUR A`IDAH FITRIYANI', 'X DPB', 0, '2025-09-21 13:30:02', '2025-09-21 13:30:02');
+INSERT INTO `siswa` VALUES (1248, 2834, '3106059166', 'RIHAADATUL `AISYA', 'X DPB', 0, '2025-09-21 13:30:03', '2025-09-21 13:30:03');
+INSERT INTO `siswa` VALUES (1249, 2835, '0094707059', 'Sholihatul Muna', 'X DPB', 0, '2025-09-21 13:30:03', '2025-09-21 13:30:03');
+INSERT INTO `siswa` VALUES (1250, 2836, '0098870694', 'SINTA ANA BILLA', 'X DPB', 0, '2025-09-21 13:30:03', '2025-09-21 13:30:03');
+INSERT INTO `siswa` VALUES (1251, 2837, '0102271911', 'SUSMITHA', 'X DPB', 0, '2025-09-21 13:30:03', '2025-09-21 13:30:03');
+INSERT INTO `siswa` VALUES (1252, 2838, '0102869308', 'Syifa\' Naura\' Ramadhani', 'X DPB', 0, '2025-09-21 13:30:03', '2025-09-21 13:30:03');
+INSERT INTO `siswa` VALUES (1253, 2839, '0093067804', 'YETI AKTAVIA PUTRI', 'X DPB', 0, '2025-09-21 13:30:03', '2025-09-21 13:30:03');
+INSERT INTO `siswa` VALUES (1254, 2840, '0099153381', 'Agil syawalul Dwinata', 'X TKJ-1', 0, '2025-09-21 13:30:03', '2025-09-21 13:30:03');
+INSERT INTO `siswa` VALUES (1255, 2841, '0093831410', 'ALIYANI OKTAVIA SULISTYOWATI', 'X TKJ-1', 0, '2025-09-21 13:30:03', '2025-09-21 13:30:03');
+INSERT INTO `siswa` VALUES (1256, 2842, '0105438410', 'AMANDA AURELA JOVYANI', 'X TKJ-1', 0, '2025-09-21 13:30:04', '2025-09-21 13:30:04');
+INSERT INTO `siswa` VALUES (1257, 2843, '3095555221', 'ANJANI SERA AULIYAH SILFANA', 'X TKJ-1', 0, '2025-09-21 13:30:04', '2025-09-21 13:30:04');
+INSERT INTO `siswa` VALUES (1258, 2844, '0104745560', 'ARITA NAWANG WULAN', 'X TKJ-1', 0, '2025-09-21 13:30:04', '2025-09-21 13:30:04');
+INSERT INTO `siswa` VALUES (1259, 2845, '3091471265', 'AULIA MUTIA RAHMA PUTRI', 'X TKJ-1', 0, '2025-09-21 13:30:04', '2025-09-21 13:30:04');
+INSERT INTO `siswa` VALUES (1260, 2846, '0102826549', 'Carlli Miftakhul Ni\'am', 'X TKJ-1', 0, '2025-09-21 13:30:04', '2025-09-21 13:30:04');
+INSERT INTO `siswa` VALUES (1261, 2847, '0094764357', 'Dewi Nur Aisyah', 'X TKJ-1', 0, '2025-09-21 13:30:04', '2025-09-21 13:30:04');
+INSERT INTO `siswa` VALUES (1262, 2848, '3109052329', 'DINA SRI MULYANI', 'X TKJ-1', 0, '2025-09-21 13:30:04', '2025-09-21 13:30:04');
+INSERT INTO `siswa` VALUES (1263, 2849, '0099280210', 'DINI NAURA PUTRI', 'X TKJ-1', 0, '2025-09-21 13:30:04', '2025-09-21 13:30:04');
+INSERT INTO `siswa` VALUES (1264, 2850, '3100696049', 'DWI ANJANI', 'X TKJ-1', 0, '2025-09-21 13:30:05', '2025-09-21 13:30:05');
+INSERT INTO `siswa` VALUES (1265, 2851, '3102489020', 'FARAH NAZWA NUR BALQIS', 'X TKJ-1', 0, '2025-09-21 13:30:05', '2025-09-21 13:30:05');
+INSERT INTO `siswa` VALUES (1266, 2852, '3107019788', 'Fatih Arrozaq Nugrahi', 'X TKJ-1', 0, '2025-09-21 13:30:05', '2025-09-21 13:30:05');
+INSERT INTO `siswa` VALUES (1267, 2853, '0096391427', 'Feby Hendarto', 'X TKJ-1', 0, '2025-09-21 13:30:05', '2025-09-21 13:30:05');
+INSERT INTO `siswa` VALUES (1268, 2854, '3098324732', 'GHUFAN ALIMUKTI', 'X TKJ-1', 0, '2025-09-21 13:30:05', '2025-09-21 13:30:05');
+INSERT INTO `siswa` VALUES (1269, 2855, '0107631220', 'INDAH PURNAMA CAHYANI', 'X TKJ-1', 0, '2025-09-21 13:30:05', '2025-09-21 13:30:05');
+INSERT INTO `siswa` VALUES (1270, 2856, '3106912687', 'IQROMATUL UMMAH', 'X TKJ-1', 0, '2025-09-21 13:30:05', '2025-09-21 13:30:05');
+INSERT INTO `siswa` VALUES (1271, 2857, '0098481676', 'ISABELLA PUTRI SENTOSA', 'X TKJ-1', 0, '2025-09-21 13:30:05', '2025-09-21 13:30:05');
+INSERT INTO `siswa` VALUES (1272, 2858, '0098677002', 'Leni Oktadiana', 'X TKJ-1', 0, '2025-09-21 13:30:06', '2025-09-21 13:30:06');
+INSERT INTO `siswa` VALUES (1273, 2859, '0102933663', 'LIDIYA NADINDA PUTRI', 'X TKJ-1', 0, '2025-09-21 13:30:06', '2025-09-21 13:30:06');
+INSERT INTO `siswa` VALUES (1274, 2860, '0091040342', 'MAHA RAHMAN AFDHAL SUTAN TAHAR', 'X TKJ-1', 0, '2025-09-21 13:30:06', '2025-09-21 13:30:06');
+INSERT INTO `siswa` VALUES (1275, 2861, '3109086883', 'MAISIE PUTRI ADENA', 'X TKJ-1', 0, '2025-09-21 13:30:06', '2025-09-21 13:30:06');
+INSERT INTO `siswa` VALUES (1276, 2862, '3105664710', 'MARSYAH SYAFIQAH NUR AQILAH', 'X TKJ-1', 0, '2025-09-21 13:30:06', '2025-09-21 13:30:06');
+INSERT INTO `siswa` VALUES (1277, 2863, '0101490841', 'MOH. FADHIL ZACHARYA', 'X TKJ-1', 0, '2025-09-21 13:30:06', '2025-09-21 13:30:06');
+INSERT INTO `siswa` VALUES (1278, 2864, '3099822239', 'MUHAMAD FAQIHUDDIN', 'X TKJ-1', 0, '2025-09-21 13:30:06', '2025-09-21 13:30:06');
+INSERT INTO `siswa` VALUES (1279, 2865, '3106952375', 'MUHAMMAD ZALDY RAMADHAN', 'X TKJ-1', 0, '2025-09-21 13:30:06', '2025-09-21 13:30:06');
+INSERT INTO `siswa` VALUES (1280, 2866, '0091195574', 'NABILA FARAH AZIZAH', 'X TKJ-1', 0, '2025-09-21 13:30:07', '2025-09-21 13:30:07');
+INSERT INTO `siswa` VALUES (1281, 2867, '3096885437', 'NADIRA ZAKAUHA', 'X TKJ-1', 0, '2025-09-21 13:30:07', '2025-09-21 13:30:07');
+INSERT INTO `siswa` VALUES (1282, 2868, '3109377602', 'NAVIRA JIHAN AL FA`YS', 'X TKJ-1', 0, '2025-09-21 13:30:07', '2025-09-21 13:30:07');
+INSERT INTO `siswa` VALUES (1283, 2869, '3109264730', 'NIA AYU CAHYANI', 'X TKJ-1', 0, '2025-09-21 13:30:07', '2025-09-21 13:30:07');
+INSERT INTO `siswa` VALUES (1284, 2870, '3095709886', 'NOOR FADILA', 'X TKJ-1', 0, '2025-09-21 13:30:07', '2025-09-21 13:30:07');
+INSERT INTO `siswa` VALUES (1285, 2871, '3098566245', 'Rafa Adhwa Yudiansyah', 'X TKJ-1', 0, '2025-09-21 13:30:07', '2025-09-21 13:30:07');
+INSERT INTO `siswa` VALUES (1286, 2872, '0104286319', 'Riris Dwi Ariyanti', 'X TKJ-1', 0, '2025-09-21 13:30:07', '2025-09-21 13:30:07');
+INSERT INTO `siswa` VALUES (1287, 2873, '3106161768', 'ZAIDAN ARGA NATHA', 'X TKJ-1', 0, '2025-09-21 13:30:07', '2025-09-21 13:30:07');
+INSERT INTO `siswa` VALUES (1288, 2874, '0108151137', 'Zesiana Nur Anisa', 'X TKJ-1', 0, '2025-09-21 13:30:08', '2025-09-21 13:30:08');
+INSERT INTO `siswa` VALUES (1289, 2875, '3107512075', 'AHMAD SABIQ BAIHAQI', 'X TKJ-2', 0, '2025-09-21 13:30:08', '2025-09-21 13:30:08');
+INSERT INTO `siswa` VALUES (1290, 2876, '3104616373', 'ain amara', 'X TKJ-2', 0, '2025-09-21 13:30:08', '2025-09-21 13:30:08');
+INSERT INTO `siswa` VALUES (1291, 2877, '3102736488', 'AISYAH SAFADHA', 'X TKJ-2', 0, '2025-09-21 13:30:08', '2025-09-21 13:30:08');
+INSERT INTO `siswa` VALUES (1292, 2878, '0093766788', 'Alvandry Sebastian Dyonka', 'X TKJ-2', 0, '2025-09-21 13:30:08', '2025-09-21 13:30:08');
+INSERT INTO `siswa` VALUES (1293, 2879, '0108134368', 'AURA ANDARA RISNAWATI', 'X TKJ-2', 0, '2025-09-21 13:30:08', '2025-09-21 13:30:08');
+INSERT INTO `siswa` VALUES (1294, 2880, '0096704049', 'BUNGA PERMATASARI', 'X TKJ-2', 0, '2025-09-21 13:30:08', '2025-09-21 13:30:08');
+INSERT INTO `siswa` VALUES (1295, 2881, '0099584226', 'Dewi Azura Putri', 'X TKJ-2', 0, '2025-09-21 13:30:08', '2025-09-21 13:30:08');
+INSERT INTO `siswa` VALUES (1296, 2882, '0084649754', 'DWI PRASETYO PUTRA', 'X TKJ-2', 0, '2025-09-21 13:30:09', '2025-09-21 13:30:09');
+INSERT INTO `siswa` VALUES (1297, 2883, '3104663086', 'Fahri Achmad Salam', 'X TKJ-2', 0, '2025-09-21 13:30:09', '2025-09-21 13:30:09');
+INSERT INTO `siswa` VALUES (1298, 2884, '0104125997', 'GALANG PRAYOGA', 'X TKJ-2', 0, '2025-09-21 13:30:09', '2025-09-21 13:30:09');
+INSERT INTO `siswa` VALUES (1299, 2885, '0102608101', 'GUNTUR MAULANA SAKTI', 'X TKJ-2', 0, '2025-09-21 13:30:09', '2025-09-21 13:30:09');
+INSERT INTO `siswa` VALUES (1300, 2886, '3101450510', 'HABIBAH ZAFIRAH RAMADHANI', 'X TKJ-2', 0, '2025-09-21 13:30:09', '2025-09-21 13:30:09');
+INSERT INTO `siswa` VALUES (1301, 2887, '3103083874', 'ICHA AMELIA', 'X TKJ-2', 0, '2025-09-21 13:30:09', '2025-09-21 13:30:09');
+INSERT INTO `siswa` VALUES (1302, 2888, '0106699421', 'MOCH. MILHAN AL-BASYAR', 'X TKJ-2', 0, '2025-09-21 13:30:09', '2025-09-21 13:30:09');
+INSERT INTO `siswa` VALUES (1303, 2889, '3107751377', 'MOH. SYABIL AUFA ANWAR', 'X TKJ-2', 0, '2025-09-21 13:30:09', '2025-09-21 13:30:09');
+INSERT INTO `siswa` VALUES (1304, 2890, '0107755263', 'Mohammad Abdul Aziz', 'X TKJ-2', 0, '2025-09-21 13:30:10', '2025-09-21 13:30:10');
+INSERT INTO `siswa` VALUES (1305, 2891, '0097685074', 'MUHAMMAD FERIZKO REINADI', 'X TKJ-2', 0, '2025-09-21 13:30:10', '2025-09-21 13:30:10');
+INSERT INTO `siswa` VALUES (1306, 2892, '3090910901', 'NEFDITAMA MELANIE PUTRI', 'X TKJ-2', 0, '2025-09-21 13:30:10', '2025-09-21 13:30:10');
+INSERT INTO `siswa` VALUES (1307, 2893, '0097487445', 'NENI SESKIA MANDANI', 'X TKJ-2', 0, '2025-09-21 13:30:10', '2025-09-21 13:30:10');
+INSERT INTO `siswa` VALUES (1308, 2894, '0097228851', 'Nora Daniesh Efendi', 'X TKJ-2', 0, '2025-09-21 13:30:10', '2025-09-21 13:30:10');
+INSERT INTO `siswa` VALUES (1309, 2895, '0092690899', 'Nur Ainnus Sholikah', 'X TKJ-2', 0, '2025-09-21 13:30:10', '2025-09-21 13:30:10');
+INSERT INTO `siswa` VALUES (1310, 2896, '3104258962', 'NUR LAILY MAGHFIROTIN FARIDA', 'X TKJ-2', 0, '2025-09-21 13:30:10', '2025-09-21 13:30:10');
+INSERT INTO `siswa` VALUES (1311, 2897, '0106212519', 'NUR NADHIVA AFNI PUTRI PRATAMA', 'X TKJ-2', 0, '2025-09-21 13:30:10', '2025-09-21 13:30:10');
+INSERT INTO `siswa` VALUES (1312, 2898, '0086260688', 'NURMA OLIYANA', 'X TKJ-2', 0, '2025-09-21 13:30:11', '2025-09-21 13:30:11');
+INSERT INTO `siswa` VALUES (1313, 2899, '0113644994', 'NURUL FATIHA', 'X TKJ-2', 0, '2025-09-21 13:30:11', '2025-09-21 13:30:11');
+INSERT INTO `siswa` VALUES (1314, 2900, '0106560598', 'Rabitha Belva Sabiya', 'X TKJ-2', 0, '2025-09-21 13:30:11', '2025-09-21 13:30:11');
+INSERT INTO `siswa` VALUES (1315, 2901, '0105667989', 'RAFEYFA ASYLA DHIYAUULHAQ', 'X TKJ-2', 0, '2025-09-21 13:30:11', '2025-09-21 13:30:11');
+INSERT INTO `siswa` VALUES (1316, 2902, '0098767353', 'RAHMA MELATI PUTRI', 'X TKJ-2', 0, '2025-09-21 13:30:11', '2025-09-21 13:30:11');
+INSERT INTO `siswa` VALUES (1317, 2903, '0105277362', 'ROMITA KHANZA HUMAIRA', 'X TKJ-2', 0, '2025-09-21 13:30:11', '2025-09-21 13:30:11');
+INSERT INTO `siswa` VALUES (1318, 2904, '0101224310', 'Safa\'atul Mufidah', 'X TKJ-2', 0, '2025-09-21 13:30:11', '2025-09-21 13:30:11');
+INSERT INTO `siswa` VALUES (1319, 2905, '3096099507', 'SALSA ASILAH KHUSNAH', 'X TKJ-2', 0, '2025-09-21 13:30:11', '2025-09-21 13:30:11');
+INSERT INTO `siswa` VALUES (1320, 2906, '0103479601', 'Shelya Putri Olifya', 'X TKJ-2', 0, '2025-09-21 13:30:12', '2025-09-21 13:30:12');
+INSERT INTO `siswa` VALUES (1321, 2907, '0097150591', 'TAFTARIZKA SILVIAHANA RAMADHANI', 'X TKJ-2', 0, '2025-09-21 13:30:12', '2025-09-21 13:30:12');
+INSERT INTO `siswa` VALUES (1322, 2908, '3093023056', 'THUFAILLAH SHOBIKHAH', 'X TKJ-2', 0, '2025-09-21 13:30:12', '2025-09-21 13:30:12');
+INSERT INTO `siswa` VALUES (1323, 2909, '3105874926', 'VINO RIZKI ALFIANSYAH', 'X TKJ-2', 0, '2025-09-21 13:30:12', '2025-09-21 13:30:12');
+INSERT INTO `siswa` VALUES (1324, 2910, '0081303024', 'ADIT IRWANSYAH ROMADHONI', 'X TKR-1', 0, '2025-09-21 13:30:12', '2025-09-21 13:30:12');
+INSERT INTO `siswa` VALUES (1325, 2911, '3105525090', 'AGIL ZIYAD PRATAMA', 'X TKR-1', 0, '2025-09-21 13:30:12', '2025-09-21 13:30:12');
+INSERT INTO `siswa` VALUES (1326, 2912, '0109536086', 'AHMAD ABU YASID', 'X TKR-1', 0, '2025-09-21 13:30:12', '2025-09-21 13:30:12');
+INSERT INTO `siswa` VALUES (1327, 2913, '0098192300', 'Ahmad Belano Septiawan', 'X TKR-1', 0, '2025-09-21 13:30:12', '2025-09-21 13:30:12');
+INSERT INTO `siswa` VALUES (1328, 2914, '0097498119', 'AHMAD FATHIR AL HAQIQI', 'X TKR-1', 0, '2025-09-21 13:30:13', '2025-09-21 13:30:13');
+INSERT INTO `siswa` VALUES (1329, 2915, '3100353931', 'AHMAD FRENDI HARMANSYAH', 'X TKR-1', 0, '2025-09-21 13:30:13', '2025-09-21 13:30:13');
+INSERT INTO `siswa` VALUES (1330, 2916, '0108682860', 'AHMAD HANIF', 'X TKR-1', 0, '2025-09-21 13:30:13', '2025-09-21 13:30:13');
+INSERT INTO `siswa` VALUES (1331, 2917, '0108773769', 'Ahmad Putra Nur Alviansyah', 'X TKR-1', 0, '2025-09-21 13:30:13', '2025-09-21 13:30:13');
+INSERT INTO `siswa` VALUES (1332, 2918, '0108830326', 'Ahmad Subagas', 'X TKR-1', 0, '2025-09-21 13:30:13', '2025-09-21 13:30:13');
+INSERT INTO `siswa` VALUES (1333, 2919, '0082993846', 'Arif', 'X TKR-1', 0, '2025-09-21 13:30:13', '2025-09-21 13:30:13');
+INSERT INTO `siswa` VALUES (1334, 2920, '0102221674', 'Egi Slamet Nur Sholeh', 'X TKR-1', 0, '2025-09-21 13:30:13', '2025-09-21 13:30:13');
+INSERT INTO `siswa` VALUES (1335, 2921, '3105186922', 'erwin dwi cahyono', 'X TKR-1', 0, '2025-09-21 13:30:13', '2025-09-21 13:30:13');
+INSERT INTO `siswa` VALUES (1336, 2922, '0108663942', 'Fadhil Aiman Nazriel', 'X TKR-1', 0, '2025-09-21 13:30:14', '2025-09-21 13:30:14');
+INSERT INTO `siswa` VALUES (1337, 2923, '0105954815', 'FEBRI OBYANSYAH', 'X TKR-1', 0, '2025-09-21 13:30:14', '2025-09-21 13:30:14');
+INSERT INTO `siswa` VALUES (1338, 2924, '0095096047', 'FIRDAUS AZZMI', 'X TKR-1', 0, '2025-09-21 13:30:14', '2025-09-21 13:30:14');
+INSERT INTO `siswa` VALUES (1339, 2925, '3103292139', 'GIVRI PUTRA', 'X TKR-1', 0, '2025-09-21 13:30:14', '2025-09-21 13:30:14');
+INSERT INTO `siswa` VALUES (1340, 2926, '0103848033', 'HAIKAL KURNIAWAN', 'X TKR-1', 0, '2025-09-21 13:30:14', '2025-09-21 13:30:14');
+INSERT INTO `siswa` VALUES (1341, 2927, '0091970092', 'Julian Sulton Aulia', 'X TKR-1', 0, '2025-09-21 13:30:14', '2025-09-21 13:30:14');
+INSERT INTO `siswa` VALUES (1342, 2928, '0109555412', 'M. AZRIL ILHAM', 'X TKR-1', 0, '2025-09-21 13:30:14', '2025-09-21 13:30:14');
+INSERT INTO `siswa` VALUES (1343, 2929, '0104517653', 'MUHAMMAD AL FRIDHO SANTOSO', 'X TKR-1', 0, '2025-09-21 13:30:14', '2025-09-21 13:30:14');
+INSERT INTO `siswa` VALUES (1344, 2930, '0109952143', 'MUHAMMAD AN\'NAFIK AQRI YANTO', 'X TKR-1', 0, '2025-09-21 13:30:15', '2025-09-21 13:30:15');
+INSERT INTO `siswa` VALUES (1345, 2931, '3095964948', 'MUHAMMAD DANIS', 'X TKR-1', 0, '2025-09-21 13:30:15', '2025-09-21 13:30:15');
+INSERT INTO `siswa` VALUES (1346, 2932, '3108601439', 'MUHAMMAD FAWWAZ AZMY', 'X TKR-1', 0, '2025-09-21 13:30:15', '2025-09-21 13:30:15');
+INSERT INTO `siswa` VALUES (1347, 2933, '3105353222', 'Muhammad Feriyanto', 'X TKR-1', 0, '2025-09-21 13:30:15', '2025-09-21 13:30:15');
+INSERT INTO `siswa` VALUES (1348, 2934, '0096200165', 'MUHAMMAD ROZIKIN', 'X TKR-1', 0, '2025-09-21 13:30:15', '2025-09-21 13:30:15');
+INSERT INTO `siswa` VALUES (1349, 2935, '3096446294', 'Muhammad Taufik Ridwan', 'X TKR-1', 0, '2025-09-21 13:30:15', '2025-09-21 13:30:15');
+INSERT INTO `siswa` VALUES (1350, 2936, '0108257865', 'Rawanda Maradit', 'X TKR-1', 0, '2025-09-21 13:30:15', '2025-09-21 13:30:15');
+INSERT INTO `siswa` VALUES (1351, 2937, '0101225618', 'REVAN SHAIFUDIN', 'X TKR-1', 0, '2025-09-21 13:30:15', '2025-09-21 13:30:15');
+INSERT INTO `siswa` VALUES (1352, 2938, '0096061037', 'Ricko Fernando', 'X TKR-1', 0, '2025-09-21 13:30:16', '2025-09-21 13:30:16');
+INSERT INTO `siswa` VALUES (1353, 2939, '3107812584', 'SABRIAN RAFATAMA', 'X TKR-1', 0, '2025-09-21 13:30:16', '2025-09-21 13:30:16');
+INSERT INTO `siswa` VALUES (1354, 2940, '0106418927', 'Salman Al Farisi', 'X TKR-1', 0, '2025-09-21 13:30:16', '2025-09-21 13:30:16');
+INSERT INTO `siswa` VALUES (1355, 2941, '3109366644', 'Satria Bagus Saputra', 'X TKR-1', 0, '2025-09-21 13:30:16', '2025-09-21 13:30:16');
+INSERT INTO `siswa` VALUES (1356, 2942, '0108092084', 'TRI DJIPTA FEBIAN', 'X TKR-1', 0, '2025-09-21 13:30:16', '2025-09-21 13:30:16');
+INSERT INTO `siswa` VALUES (1357, 2943, '0106336529', 'WAHYU PRASTYO', 'X TKR-1', 0, '2025-09-21 13:30:16', '2025-09-21 13:30:16');
+INSERT INTO `siswa` VALUES (1358, 2944, '0108128167', 'ZAFRYL AZLY', 'X TKR-1', 0, '2025-09-21 13:30:16', '2025-09-21 13:30:16');
+INSERT INTO `siswa` VALUES (1359, 2945, '3093377575', 'AFIQ SYAHRUL RIYADIN', 'X TKR-2', 0, '2025-09-21 13:30:16', '2025-09-21 13:30:16');
+INSERT INTO `siswa` VALUES (1360, 2946, '0098979162', 'Ahmad Akbar Ghifari', 'X TKR-2', 0, '2025-09-21 13:30:17', '2025-09-21 13:30:17');
+INSERT INTO `siswa` VALUES (1361, 2947, '0105640352', 'AHMAD NEVAN DWI SAPUTRA', 'X TKR-2', 0, '2025-09-21 13:30:17', '2025-09-21 13:30:17');
+INSERT INTO `siswa` VALUES (1362, 2948, '0109741415', 'Ahmad Ulil Al Bab', 'X TKR-2', 0, '2025-09-21 13:30:17', '2025-09-21 13:30:17');
+INSERT INTO `siswa` VALUES (1363, 2949, '3102567281', 'Ameera Qurrotu Ain', 'X TKR-2', 0, '2025-09-21 13:30:17', '2025-09-21 13:30:17');
+INSERT INTO `siswa` VALUES (1364, 2950, '0099183137', 'ARFAT SHANI', 'X TKR-2', 0, '2025-09-21 13:30:17', '2025-09-21 13:30:17');
+INSERT INTO `siswa` VALUES (1365, 2951, '0099563416', 'AURA ALYA NUR ISLAMIYAH', 'X TKR-2', 0, '2025-09-21 13:30:17', '2025-09-21 13:30:17');
+INSERT INTO `siswa` VALUES (1366, 2952, '3100026008', 'DAFFA RADITYA AL GHIFARI', 'X TKR-2', 0, '2025-09-21 13:30:17', '2025-09-21 13:30:17');
+INSERT INTO `siswa` VALUES (1367, 2953, '0095970979', 'DENNIS BAGUS SUTIAWAN', 'X TKR-2', 0, '2025-09-21 13:30:17', '2025-09-21 13:30:17');
+INSERT INTO `siswa` VALUES (1368, 2954, '0096852328', 'FIRMAN NURUL ADNAIN', 'X TKR-2', 0, '2025-09-21 13:30:18', '2025-09-21 13:30:18');
+INSERT INTO `siswa` VALUES (1369, 2955, '3105233083', 'HIKWAN ERIK PRATAMA', 'X TKR-2', 0, '2025-09-21 13:30:18', '2025-09-21 13:30:18');
+INSERT INTO `siswa` VALUES (1370, 2956, '3104504724', 'MUHAMMAD AIMAN HAKIM', 'X TKR-2', 0, '2025-09-21 13:30:18', '2025-09-21 13:30:18');
+INSERT INTO `siswa` VALUES (1371, 2957, '0095630542', 'MUHAMMAD NAZWA SAHRUR RIZQI', 'X TKR-2', 0, '2025-09-21 13:30:18', '2025-09-21 13:30:18');
+INSERT INTO `siswa` VALUES (1372, 2958, '0096058268', 'MUKHAMAD ABDUL HAFIDS', 'X TKR-2', 0, '2025-09-21 13:30:18', '2025-09-21 13:30:18');
+INSERT INTO `siswa` VALUES (1373, 2959, '0103378695', 'Naufal Ramadhany Bassyasyah', 'X TKR-2', 0, '2025-09-21 13:30:18', '2025-09-21 13:30:18');
+INSERT INTO `siswa` VALUES (1374, 2960, '3101482291', 'NURDIN RAMADHAN', 'X TKR-2', 0, '2025-09-21 13:30:18', '2025-09-21 13:30:18');
+INSERT INTO `siswa` VALUES (1375, 2961, '0101786178', 'Raffa Ardian Fachrizal', 'X TKR-2', 0, '2025-09-21 13:30:18', '2025-09-21 13:30:18');
+INSERT INTO `siswa` VALUES (1376, 2962, '3105525634', 'REZY IRWANSYAH', 'X TKR-2', 0, '2025-09-21 13:30:19', '2025-09-21 13:30:19');
+INSERT INTO `siswa` VALUES (1377, 2963, '3109670022', 'TSANIA MISKAH SHAUMA', 'X TKR-2', 0, '2025-09-21 13:30:19', '2025-09-21 13:30:19');
+INSERT INTO `siswa` VALUES (1378, 2964, '3102942015', 'ACHMAD ABDULLAHI RAABITH', 'X TPM-1', 0, '2025-09-21 13:30:19', '2025-09-21 13:30:19');
+INSERT INTO `siswa` VALUES (1379, 2965, '3091337898', 'ACHMAD INDRA IZZUDIN AZIZ', 'X TPM-1', 0, '2025-09-21 13:30:19', '2025-09-21 13:30:19');
+INSERT INTO `siswa` VALUES (1380, 2966, '103033194', 'ADI PUTRA', 'X TPM-1', 0, '2025-09-21 13:30:19', '2025-09-21 13:30:19');
+INSERT INTO `siswa` VALUES (1381, 2967, '102903183', 'Aditiya Nugraha Santoso', 'X TPM-1', 0, '2025-09-21 13:30:19', '2025-09-21 13:30:19');
+INSERT INTO `siswa` VALUES (1382, 2968, '109600677', 'Afrigh Firli Romadhon', 'X TPM-1', 0, '2025-09-21 13:30:19', '2025-09-21 13:30:19');
+INSERT INTO `siswa` VALUES (1383, 2969, '3108910368', 'AHMAD ALI ASADI', 'X TPM-1', 0, '2025-09-21 13:30:19', '2025-09-21 13:30:19');
+INSERT INTO `siswa` VALUES (1384, 2970, '3101430696', 'AHMAD ARFA DHIYAUDDIN SYAFIQ', 'X TPM-1', 0, '2025-09-21 13:30:20', '2025-09-21 13:30:20');
+INSERT INTO `siswa` VALUES (1385, 2971, '3109896097', 'Ahmad Nabil', 'X TPM-1', 0, '2025-09-21 13:30:20', '2025-09-21 13:30:20');
+INSERT INTO `siswa` VALUES (1386, 2972, '3091242973', 'AHMAD RAGIL ADILUHUNG WICAKSANA', 'X TPM-1', 0, '2025-09-21 13:30:20', '2025-09-21 13:30:20');
+INSERT INTO `siswa` VALUES (1387, 2973, '3093283562', 'AINUR ROFIQ', 'X TPM-1', 0, '2025-09-21 13:30:20', '2025-09-21 13:30:20');
+INSERT INTO `siswa` VALUES (1388, 2974, '3096341323', 'ARIF FAJAR ROMADHON', 'X TPM-1', 0, '2025-09-21 13:30:20', '2025-09-21 13:30:20');
+INSERT INTO `siswa` VALUES (1389, 2975, '3101444342', 'ASHABUL KAHFI', 'X TPM-1', 0, '2025-09-21 13:30:20', '2025-09-21 13:30:20');
+INSERT INTO `siswa` VALUES (1390, 2976, '3095627941', 'DHAVA DWI SAPUTRA', 'X TPM-1', 0, '2025-09-21 13:30:20', '2025-09-21 13:30:20');
+INSERT INTO `siswa` VALUES (1391, 2977, '97741832', 'Dhevin Dwi Putra Permana', 'X TPM-1', 0, '2025-09-21 13:30:20', '2025-09-21 13:30:20');
+INSERT INTO `siswa` VALUES (1392, 2978, '99596863', 'Dian Aldo Adia Putra', 'X TPM-1', 0, '2025-09-21 13:30:21', '2025-09-21 13:30:21');
+INSERT INTO `siswa` VALUES (1393, 2979, '3108019677', 'DIMAS ADICK PRAYOGA', 'X TPM-1', 0, '2025-09-21 13:30:21', '2025-09-21 13:30:21');
+INSERT INTO `siswa` VALUES (1394, 2980, '3102961177', 'FARIL ADI AFRILLIEON', 'X TPM-1', 0, '2025-09-21 13:30:21', '2025-09-21 13:30:21');
+INSERT INTO `siswa` VALUES (1395, 2981, '99112923', 'Fathir Akhbar Al Mugni', 'X TPM-1', 0, '2025-09-21 13:30:21', '2025-09-21 13:30:21');
+INSERT INTO `siswa` VALUES (1396, 2982, '96731870', 'Hasan Kirka Yuda', 'X TPM-1', 0, '2025-09-21 13:30:21', '2025-09-21 13:30:21');
+INSERT INTO `siswa` VALUES (1397, 2983, '93068010', 'Hefin Saifud Firdaus', 'X TPM-1', 0, '2025-09-21 13:30:21', '2025-09-21 13:30:21');
+INSERT INTO `siswa` VALUES (1398, 2984, '106329727', 'KEVIN ADITYA MEWENGKANG', 'X TPM-1', 0, '2025-09-21 13:30:21', '2025-09-21 13:30:21');
+INSERT INTO `siswa` VALUES (1399, 2985, '109005596', 'Kevin Sandy Ananta', 'X TPM-1', 0, '2025-09-21 13:30:21', '2025-09-21 13:30:21');
+INSERT INTO `siswa` VALUES (1400, 2986, '97362618', 'MISHBAHUL FAKHRIY KHALILUR RO\'UF', 'X TPM-1', 0, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `siswa` VALUES (1401, 2987, '108006816', 'MOHAMMAD NOVIANUL KARIM', 'X TPM-1', 0, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `siswa` VALUES (1402, 2988, '3092369543', 'MUHAMMAD BAYU ASHMAUR RAHMAN', 'X TPM-1', 0, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `siswa` VALUES (1403, 2989, '3105371252', 'Muhammad Dimas Radiansyah', 'X TPM-1', 0, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `siswa` VALUES (1404, 2990, '102421247', 'MUHAMMAD FAJRUL FALLAH', 'X TPM-1', 0, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `siswa` VALUES (1405, 2991, '93864041', 'MUHAMMAD GIBRAN WAHYU RAMADHAN', 'X TPM-1', 0, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `siswa` VALUES (1406, 2992, '3107789874', 'MUHAMMAD NAZRUL IHSAN', 'X TPM-1', 0, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `siswa` VALUES (1407, 2993, '3104059706', 'muhtarul kholathiyah', 'X TPM-1', 0, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `siswa` VALUES (1408, 2994, '109922818', 'RAFFA MUAMAL SALIM', 'X TPM-1', 0, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `siswa` VALUES (1409, 2995, '101103348', 'Rezky Desta Rawatama', 'X TPM-1', 0, '2025-09-21 13:30:23', '2025-09-21 13:30:23');
+INSERT INTO `siswa` VALUES (1410, 2996, '3108623030', 'SABTA AHMAD SYAHRAYHAN', 'X TPM-1', 0, '2025-09-21 13:30:23', '2025-09-21 13:30:23');
+INSERT INTO `siswa` VALUES (1411, 2997, '3091665851', 'SYAHRIL ZHORIF JINAR PUTRA', 'X TPM-1', 0, '2025-09-21 13:30:23', '2025-09-21 13:30:23');
+INSERT INTO `siswa` VALUES (1412, 2998, '95198935', 'Viki Ardiansa Putra', 'X TPM-1', 0, '2025-09-21 13:30:23', '2025-09-21 13:30:23');
+INSERT INTO `siswa` VALUES (1413, 2999, '3090965261', 'YOVIE DIO ALFANI', 'X TPM-1', 0, '2025-09-21 13:30:23', '2025-09-21 13:30:23');
+INSERT INTO `siswa` VALUES (1414, 3000, '3109550401', 'AGUNG PUTRA AS-SIDIQ', 'X TPM-2', 0, '2025-09-21 13:30:23', '2025-09-21 13:30:23');
+INSERT INTO `siswa` VALUES (1415, 3001, '3099259945', 'AHMAD AL-ARIF MAULANA BIHAQQI', 'X TPM-2', 0, '2025-09-21 13:30:23', '2025-09-21 13:30:23');
+INSERT INTO `siswa` VALUES (1416, 3002, '94050330', 'AHMAD DANAR ARIYANTO', 'X TPM-2', 0, '2025-09-21 13:30:23', '2025-09-21 13:30:23');
+INSERT INTO `siswa` VALUES (1417, 3003, '3100952748', 'AHMAD MUSTHOFA KAMAL', 'X TPM-2', 0, '2025-09-21 13:30:24', '2025-09-21 13:30:24');
+INSERT INTO `siswa` VALUES (1418, 3004, '102312626', 'ALFIAN ARDANI', 'X TPM-2', 0, '2025-09-21 13:30:24', '2025-09-21 13:30:24');
+INSERT INTO `siswa` VALUES (1419, 3005, '95983391', 'Alfin Tri Mahendra', 'X TPM-2', 0, '2025-09-21 13:30:24', '2025-09-21 13:30:24');
+INSERT INTO `siswa` VALUES (1420, 3006, '108629178', 'ALVADI REYZA ARTAUFAN', 'X TPM-2', 0, '2025-09-21 13:30:24', '2025-09-21 13:30:24');
+INSERT INTO `siswa` VALUES (1421, 3007, '92770638', 'ALVIN KHOIRIL OKTAVIAN', 'X TPM-2', 0, '2025-09-21 13:30:24', '2025-09-21 13:30:24');
+INSERT INTO `siswa` VALUES (1422, 3008, '108223064', 'ALVINO ADYTIYA PUTRA', 'X TPM-2', 0, '2025-09-21 13:30:24', '2025-09-21 13:30:24');
+INSERT INTO `siswa` VALUES (1423, 3009, '96073258', 'Amirul Firdaus', 'X TPM-2', 0, '2025-09-21 13:30:24', '2025-09-21 13:30:24');
+INSERT INTO `siswa` VALUES (1424, 3010, '104768859', 'AQIES NATA MAULANA', 'X TPM-2', 0, '2025-09-21 13:30:24', '2025-09-21 13:30:24');
+INSERT INTO `siswa` VALUES (1425, 3011, '107436482', 'ARDAN SYABRIAN SAPUTRA', 'X TPM-2', 0, '2025-09-21 13:30:25', '2025-09-21 13:30:25');
+INSERT INTO `siswa` VALUES (1426, 3012, '3101497209', 'AVE \'AVO VAN GEBEL MUHAMMAD MAHABAY ARYOTOSSOHN', 'X TPM-2', 0, '2025-09-21 13:30:25', '2025-09-21 13:30:25');
+INSERT INTO `siswa` VALUES (1427, 3013, '3096967912', 'BOY SANDY KURNIAWAN', 'X TPM-2', 0, '2025-09-21 13:30:25', '2025-09-21 13:30:25');
+INSERT INTO `siswa` VALUES (1428, 3014, '102845321', 'David Vila Al Muzaki', 'X TPM-2', 0, '2025-09-21 13:30:25', '2025-09-21 13:30:25');
+INSERT INTO `siswa` VALUES (1429, 3015, '83548043', 'DJAWAHIRUL MAWAHIB', 'X TPM-2', 0, '2025-09-21 13:30:25', '2025-09-21 13:30:25');
+INSERT INTO `siswa` VALUES (1430, 3016, '3093120028', 'ELVANO BRAEYENT', 'X TPM-2', 0, '2025-09-21 13:30:25', '2025-09-21 13:30:25');
+INSERT INTO `siswa` VALUES (1431, 3017, '3098468980', 'LEONEL DEFO AGRYANO', 'X TPM-2', 0, '2025-09-21 13:30:25', '2025-09-21 13:30:25');
+INSERT INTO `siswa` VALUES (1432, 3018, '101729226', 'LUTFI MAULANA IQBAL', 'X TPM-2', 0, '2025-09-21 13:30:25', '2025-09-21 13:30:25');
+INSERT INTO `siswa` VALUES (1433, 3019, '3109712009', 'M. FARHAN ALFIAN PUTRA', 'X TPM-2', 0, '2025-09-21 13:30:26', '2025-09-21 13:30:26');
+INSERT INTO `siswa` VALUES (1434, 3020, '103816020', 'Marvel Bambang Saputra', 'X TPM-2', 0, '2025-09-21 13:30:26', '2025-09-21 13:30:26');
+INSERT INTO `siswa` VALUES (1435, 3021, '103674255', 'MOHAMMAD RIZKI FITRIANSYA', 'X TPM-2', 0, '2025-09-21 13:30:26', '2025-09-21 13:30:26');
+INSERT INTO `siswa` VALUES (1436, 3022, '3100071855', 'MUDIANTO AHMAD SYAHPUTRA', 'X TPM-2', 0, '2025-09-21 13:30:26', '2025-09-21 13:30:26');
+INSERT INTO `siswa` VALUES (1437, 3023, '3109802219', 'MUHAMMAD ZAHIRUDIN RAFFIE', 'X TPM-2', 0, '2025-09-21 13:30:26', '2025-09-21 13:30:26');
+INSERT INTO `siswa` VALUES (1438, 3024, '103446995', 'Nafadhil Dwiki Akbar', 'X TPM-2', 0, '2025-09-21 13:30:26', '2025-09-21 13:30:26');
+INSERT INTO `siswa` VALUES (1439, 3025, '3106165436', 'NAFIK FAHRUR RAHMAN', 'X TPM-2', 0, '2025-09-21 13:30:26', '2025-09-21 13:30:26');
+INSERT INTO `siswa` VALUES (1440, 3026, '104561104', 'Nazril Sigit Ramadhan', 'X TPM-2', 0, '2025-09-21 13:30:26', '2025-09-21 13:30:26');
+INSERT INTO `siswa` VALUES (1441, 3027, '104384379', 'RAFA ALFIYANSYAH', 'X TPM-2', 0, '2025-09-21 13:30:27', '2025-09-21 13:30:27');
+INSERT INTO `siswa` VALUES (1442, 3028, '3097180845', 'RAFADIKA TRI SAPUTRA', 'X TPM-2', 0, '2025-09-21 13:30:27', '2025-09-21 13:30:27');
+INSERT INTO `siswa` VALUES (1443, 3029, '99813793', 'Ragil Diputra Permana', 'X TPM-2', 0, '2025-09-21 13:30:27', '2025-09-21 13:30:27');
+INSERT INTO `siswa` VALUES (1444, 3030, '97376633', 'Restu Bima Putra', 'X TPM-2', 0, '2025-09-21 13:30:27', '2025-09-21 13:30:27');
+INSERT INTO `siswa` VALUES (1445, 3031, '3091694519', 'ROBBY ARYA LINTANG DINATA', 'X TPM-2', 0, '2025-09-21 13:30:27', '2025-09-21 13:30:27');
+INSERT INTO `siswa` VALUES (1446, 3032, '91310369', 'SILASADEWA', 'X TPM-2', 0, '2025-09-21 13:30:27', '2025-09-21 13:30:27');
+INSERT INTO `siswa` VALUES (1447, 3033, '108522409', 'Syafiq Putra Hanafi', 'X TPM-2', 0, '2025-09-21 13:30:27', '2025-09-21 13:30:27');
+INSERT INTO `siswa` VALUES (1448, 3034, '94224480', 'TINO ISKANDAR MAULANA', 'X TPM-2', 0, '2025-09-21 13:30:27', '2025-09-21 13:30:27');
+INSERT INTO `siswa` VALUES (1449, 3035, '108721572', 'Wilotikto Putra Firdhaus', 'X TPM-2', 0, '2025-09-21 13:30:28', '2025-09-21 13:30:28');
+INSERT INTO `siswa` VALUES (1450, 3036, '83997695', 'Abdullah Hari Hanafi', 'XI DKV', 0, '2025-09-21 13:30:28', '2025-09-21 13:30:28');
+INSERT INTO `siswa` VALUES (1451, 3037, '3084534696', 'ACHMAD ZAQI MAULANA', 'XI DKV', 0, '2025-09-21 13:30:28', '2025-09-21 13:30:28');
+INSERT INTO `siswa` VALUES (1452, 3038, '3093618064', 'AHMAD FAJAR RIZJEKI', 'XI DKV', 0, '2025-09-21 13:30:28', '2025-09-21 13:30:28');
+INSERT INTO `siswa` VALUES (1453, 3039, '92432436', 'ANGGRAINI JAYANTI', 'XI DKV', 0, '2025-09-21 13:30:28', '2025-09-21 13:30:28');
+INSERT INTO `siswa` VALUES (1454, 3040, '3094936631', 'APRIANNSYAH HENDRA PRATAMA', 'XI DKV', 0, '2025-09-21 13:30:28', '2025-09-21 13:30:28');
+INSERT INTO `siswa` VALUES (1455, 3041, '3090653746', 'Arfandeta Bagus Pratama', 'XI DKV', 0, '2025-09-21 13:30:28', '2025-09-21 13:30:28');
+INSERT INTO `siswa` VALUES (1456, 3042, '3098652574', 'ARIFA AZMI NAFISA', 'XI DKV', 0, '2025-09-21 13:30:28', '2025-09-21 13:30:28');
+INSERT INTO `siswa` VALUES (1457, 3043, '3098548192', 'ERIANA PUTRI NUR FA`IDAH', 'XI DKV', 0, '2025-09-21 13:30:29', '2025-09-21 13:30:29');
+INSERT INTO `siswa` VALUES (1458, 3044, '98122375', 'Juan Andhika Arnanto', 'XI DKV', 0, '2025-09-21 13:30:29', '2025-09-21 13:30:29');
+INSERT INTO `siswa` VALUES (1459, 3045, '3091207823', 'MAY ANGELLA PURNAMASARI', 'XI DKV', 0, '2025-09-21 13:30:29', '2025-09-21 13:30:29');
+INSERT INTO `siswa` VALUES (1460, 3046, '3091067054', 'MAYA OLIVIA', 'XI DKV', 0, '2025-09-21 13:30:29', '2025-09-21 13:30:29');
+INSERT INTO `siswa` VALUES (1461, 3047, '83586534', 'Muhammad Radif Hadawi', 'XI DKV', 0, '2025-09-21 13:30:29', '2025-09-21 13:30:29');
+INSERT INTO `siswa` VALUES (1462, 3048, '96461170', 'MUTQIYA ROSYIDAH', 'XI DKV', 0, '2025-09-21 13:30:29', '2025-09-21 13:30:29');
+INSERT INTO `siswa` VALUES (1463, 3049, '3099951777', 'Nikita Rohmatus Tsaniyah', 'XI DKV', 0, '2025-09-21 13:30:29', '2025-09-21 13:30:29');
+INSERT INTO `siswa` VALUES (1464, 3050, '99130919', 'NUR DINA AYU FEBRIYANTI', 'XI DKV', 0, '2025-09-21 13:30:30', '2025-09-21 13:30:30');
+INSERT INTO `siswa` VALUES (1465, 3051, '3097675300', 'NUR HIDAYATUL HIKMAH SAFITRIYAH', 'XI DKV', 0, '2025-09-21 13:30:30', '2025-09-21 13:30:30');
+INSERT INTO `siswa` VALUES (1466, 3052, '3094313562', 'SASCA ALIF APRILILESEN', 'XI DKV', 0, '2025-09-21 13:30:30', '2025-09-21 13:30:30');
+INSERT INTO `siswa` VALUES (1467, 3053, '3088036061', 'SHAHIRA PUTRI RHAMADHANI', 'XI DKV', 0, '2025-09-21 13:30:30', '2025-09-21 13:30:30');
+INSERT INTO `siswa` VALUES (1468, 3054, '94886388', 'TIRTA AYU WULANDARI', 'XI DKV', 0, '2025-09-21 13:30:30', '2025-09-21 13:30:30');
+INSERT INTO `siswa` VALUES (1469, 3055, '99682352', 'TRISTIANA SULISTYARINI', 'XI DKV', 0, '2025-09-21 13:30:30', '2025-09-21 13:30:30');
+INSERT INTO `siswa` VALUES (1470, 3056, '3097939864', 'ADHWA NADZIF EL KARIM', 'XI DPB', 0, '2025-09-21 13:30:30', '2025-09-21 13:30:30');
+INSERT INTO `siswa` VALUES (1471, 3057, '99735627', 'Ani irawati', 'XI DPB', 0, '2025-09-21 13:30:30', '2025-09-21 13:30:30');
+INSERT INTO `siswa` VALUES (1472, 3058, '83714907', 'ANISATUL MASRIFAH', 'XI DPB', 0, '2025-09-21 13:30:31', '2025-09-21 13:30:31');
+INSERT INTO `siswa` VALUES (1473, 3059, '3095525524', 'Cahya Lailatul Hidayah', 'XI DPB', 0, '2025-09-21 13:30:31', '2025-09-21 13:30:31');
+INSERT INTO `siswa` VALUES (1474, 3060, '85318280', 'CARISSA BALQIS SALSABILLA', 'XI DPB', 0, '2025-09-21 13:30:31', '2025-09-21 13:30:31');
+INSERT INTO `siswa` VALUES (1475, 3061, '97055358', 'Cordelia aramita erwan', 'XI DPB', 0, '2025-09-21 13:30:31', '2025-09-21 13:30:31');
+INSERT INTO `siswa` VALUES (1476, 3062, '92738224', 'Elgi rahmadhani', 'XI DPB', 0, '2025-09-21 13:30:31', '2025-09-21 13:30:31');
+INSERT INTO `siswa` VALUES (1477, 3063, '3084355935', 'ERLIS DWI AULA', 'XI DPB', 0, '2025-09-21 13:30:31', '2025-09-21 13:30:31');
+INSERT INTO `siswa` VALUES (1478, 3064, '3097566128', 'ISWATUL KHOIRUNISA', 'XI DPB', 0, '2025-09-21 13:30:31', '2025-09-21 13:30:31');
+INSERT INTO `siswa` VALUES (1479, 3065, '3082578453', 'NADIA KHOLIFAH WIDIYANATA', 'XI DPB', 0, '2025-09-21 13:30:31', '2025-09-21 13:30:31');
+INSERT INTO `siswa` VALUES (1480, 3066, '3097072147', 'SABRINA WAFA AQILLAH', 'XI DPB', 0, '2025-09-21 13:30:32', '2025-09-21 13:30:32');
+INSERT INTO `siswa` VALUES (1481, 3067, '99596777', 'WIWIS MILAWATI', 'XI DPB', 0, '2025-09-21 13:30:32', '2025-09-21 13:30:32');
+INSERT INTO `siswa` VALUES (1482, 3068, '3099154641', 'AAM RUDIYANTO', 'XI TKJ-1', 0, '2025-09-21 13:30:32', '2025-09-21 13:30:32');
+INSERT INTO `siswa` VALUES (1483, 3069, '94729071', 'ACHMAD ISLAH GIOVANNY', 'XI TKJ-1', 0, '2025-09-21 13:30:32', '2025-09-21 13:30:32');
+INSERT INTO `siswa` VALUES (1484, 3070, '85790771', 'AGUNG KURNIAWAN SETIYO WIDODO', 'XI TKJ-1', 0, '2025-09-21 13:30:32', '2025-09-21 13:30:32');
+INSERT INTO `siswa` VALUES (1485, 3071, '3069713645', 'AHMAT DWI KORNIAWAN', 'XI TKJ-1', 0, '2025-09-21 13:30:32', '2025-09-21 13:30:32');
+INSERT INTO `siswa` VALUES (1486, 3072, '91161797', 'Aini Nur Alfiati', 'XI TKJ-1', 0, '2025-09-21 13:30:32', '2025-09-21 13:30:32');
+INSERT INTO `siswa` VALUES (1487, 3073, '89347726', 'AKHSANUL FIRMANSYAH', 'XI TKJ-1', 0, '2025-09-21 13:30:32', '2025-09-21 13:30:32');
+INSERT INTO `siswa` VALUES (1488, 3074, '84406674', 'ALFIANA NUR CAHYATI', 'XI TKJ-1', 0, '2025-09-21 13:30:33', '2025-09-21 13:30:33');
+INSERT INTO `siswa` VALUES (1489, 3075, '83614910', 'ANDRA SATRIA MAULANA', 'XI TKJ-1', 0, '2025-09-21 13:30:33', '2025-09-21 13:30:33');
+INSERT INTO `siswa` VALUES (1490, 3076, '94552027', 'ARIEL YUNIARTA CAHYA', 'XI TKJ-1', 0, '2025-09-21 13:30:33', '2025-09-21 13:30:33');
+INSERT INTO `siswa` VALUES (1491, 3077, '89584966', 'BAGUS TRI ATMAJA', 'XI TKJ-1', 0, '2025-09-21 13:30:33', '2025-09-21 13:30:33');
+INSERT INTO `siswa` VALUES (1492, 3078, '3089624481', 'DESI EKA PUTRI', 'XI TKJ-1', 0, '2025-09-21 13:30:33', '2025-09-21 13:30:33');
+INSERT INTO `siswa` VALUES (1493, 3079, '85925274', 'DIA KHOLIFAH ANGGRAINI', 'XI TKJ-1', 0, '2025-09-21 13:30:33', '2025-09-21 13:30:33');
+INSERT INTO `siswa` VALUES (1494, 3080, '3087708748', 'Dinda Sofiya Rohmawatus Sholikhah', 'XI TKJ-1', 0, '2025-09-21 13:30:33', '2025-09-21 13:30:33');
+INSERT INTO `siswa` VALUES (1495, 3081, '3097430034', 'DIVA AIKA LESTARI', 'XI TKJ-1', 0, '2025-09-21 13:30:33', '2025-09-21 13:30:33');
+INSERT INTO `siswa` VALUES (1496, 3082, '3081157710', 'HAFIDLOTUL AMRINA ROSYADA', 'XI TKJ-1', 0, '2025-09-21 13:30:34', '2025-09-21 13:30:34');
+INSERT INTO `siswa` VALUES (1497, 3083, '93589935', 'JENNI TRIA MAHESWARI', 'XI TKJ-1', 0, '2025-09-21 13:30:34', '2025-09-21 13:30:34');
+INSERT INTO `siswa` VALUES (1498, 3084, '3093995341', 'KRISH YUDDIANTO', 'XI TKJ-1', 0, '2025-09-21 13:30:34', '2025-09-21 13:30:34');
+INSERT INTO `siswa` VALUES (1499, 3085, '93194598', 'LIYANA JO\'AN SALSABILA', 'XI TKJ-1', 0, '2025-09-21 13:30:34', '2025-09-21 13:30:34');
+INSERT INTO `siswa` VALUES (1500, 3086, '3093972087', 'LUTHFI ILHAM FIRMANSYAH', 'XI TKJ-1', 0, '2025-09-21 13:30:34', '2025-09-21 13:30:34');
+INSERT INTO `siswa` VALUES (1501, 3087, '77455032', 'MOHAMMAD FAREL ALFAJAR', 'XI TKJ-1', 0, '2025-09-21 13:30:34', '2025-09-21 13:30:34');
+INSERT INTO `siswa` VALUES (1502, 3088, '86692720', 'NABIL MUFTIN', 'XI TKJ-1', 0, '2025-09-21 13:30:34', '2025-09-21 13:30:34');
+INSERT INTO `siswa` VALUES (1503, 3089, '3088693823', 'NURUR IZZAH RAHMADLANI', 'XI TKJ-1', 0, '2025-09-21 13:30:34', '2025-09-21 13:30:34');
+INSERT INTO `siswa` VALUES (1504, 3090, '3086318661', 'Putri Dwi Lestari', 'XI TKJ-1', 0, '2025-09-21 13:30:35', '2025-09-21 13:30:35');
+INSERT INTO `siswa` VALUES (1505, 3091, '3092964104', 'RAHMA ADZHANI', 'XI TKJ-1', 0, '2025-09-21 13:30:35', '2025-09-21 13:30:35');
+INSERT INTO `siswa` VALUES (1506, 3092, '3098809823', 'SAENA SYAWALA NUHA SYUROFAH', 'XI TKJ-1', 0, '2025-09-21 13:30:35', '2025-09-21 13:30:35');
+INSERT INTO `siswa` VALUES (1507, 3093, '98394946', 'SATRIA WIRA ARJUNA', 'XI TKJ-1', 0, '2025-09-21 13:30:35', '2025-09-21 13:30:35');
+INSERT INTO `siswa` VALUES (1508, 3094, '3098333453', 'A\'AN ISTYAWAN', 'XI TKJ-2', 0, '2025-09-21 13:30:35', '2025-09-21 13:30:35');
+INSERT INTO `siswa` VALUES (1509, 3095, '3075630297', 'Agung Prastianto', 'XI TKJ-2', 0, '2025-09-21 13:30:35', '2025-09-21 13:30:35');
+INSERT INTO `siswa` VALUES (1510, 3096, '99702353', 'ANA MAR`ATUS SHOLIHAH', 'XI TKJ-2', 0, '2025-09-21 13:30:35', '2025-09-21 13:30:35');
+INSERT INTO `siswa` VALUES (1511, 3097, '74175726', 'Butsainah Hafizhoh Zahiyah', 'XI TKJ-2', 0, '2025-09-21 13:30:35', '2025-09-21 13:30:35');
+INSERT INTO `siswa` VALUES (1512, 3098, '3080386608', 'FERDINAND ZA FAUZI', 'XI TKJ-2', 0, '2025-09-21 13:30:36', '2025-09-21 13:30:36');
+INSERT INTO `siswa` VALUES (1513, 3099, '3099103267', 'Fika Ayu Pratiwi', 'XI TKJ-2', 0, '2025-09-21 13:30:36', '2025-09-21 13:30:36');
+INSERT INTO `siswa` VALUES (1514, 3100, '3096596405', 'HAIKAL ADLI FAKHRUSY', 'XI TKJ-2', 0, '2025-09-21 13:30:36', '2025-09-21 13:30:36');
+INSERT INTO `siswa` VALUES (1515, 3101, '91122026', 'Lailatul Indriani Najwa', 'XI TKJ-2', 0, '2025-09-21 13:30:36', '2025-09-21 13:30:36');
+INSERT INTO `siswa` VALUES (1516, 3102, '91478197', 'LUCY EKA HANUARI', 'XI TKJ-2', 0, '2025-09-21 13:30:36', '2025-09-21 13:30:36');
+INSERT INTO `siswa` VALUES (1517, 3103, '97704816', 'MUHAMMAD ADE SUGIARTO', 'XI TKJ-2', 0, '2025-09-21 13:30:36', '2025-09-21 13:30:36');
+INSERT INTO `siswa` VALUES (1518, 3104, '88868729', 'MUHAMMAD AISY NUR FALAH', 'XI TKJ-2', 0, '2025-09-21 13:30:36', '2025-09-21 13:30:36');
+INSERT INTO `siswa` VALUES (1519, 3105, '95523042', 'Muhammad Baihaqi Al Afnani', 'XI TKJ-2', 0, '2025-09-21 13:30:36', '2025-09-21 13:30:36');
+INSERT INTO `siswa` VALUES (1520, 3106, '98456866', 'Muhammad Favian Al Bassam', 'XI TKJ-2', 0, '2025-09-21 13:30:37', '2025-09-21 13:30:37');
+INSERT INTO `siswa` VALUES (1521, 3107, '94055518', 'MUHAMMAD ILHAM MUI\'Z SHAFAR', 'XI TKJ-2', 0, '2025-09-21 13:30:37', '2025-09-21 13:30:37');
+INSERT INTO `siswa` VALUES (1522, 3108, '3083038283', 'MUHAMMAD NICO AGUSTIAN', 'XI TKJ-2', 0, '2025-09-21 13:30:37', '2025-09-21 13:30:37');
+INSERT INTO `siswa` VALUES (1523, 3109, '86845624', 'MUHAMMAD ZAKARIYA', 'XI TKJ-2', 0, '2025-09-21 13:30:37', '2025-09-21 13:30:37');
+INSERT INTO `siswa` VALUES (1524, 3110, '3092709705', 'Najmi Zahir Rajendra', 'XI TKJ-2', 0, '2025-09-21 13:30:37', '2025-09-21 13:30:37');
+INSERT INTO `siswa` VALUES (1525, 3111, '81763244', 'NAUFAL HANIF CAESAR WIDYADANA', 'XI TKJ-2', 0, '2025-09-21 13:30:37', '2025-09-21 13:30:37');
+INSERT INTO `siswa` VALUES (1526, 3112, '99327202', 'NEVY ALFIATUS LAILY', 'XI TKJ-2', 0, '2025-09-21 13:30:37', '2025-09-21 13:30:37');
+INSERT INTO `siswa` VALUES (1527, 3113, '92207374', 'NURIYAH DAIMATUS SHOFWAH', 'XI TKJ-2', 0, '2025-09-21 13:30:37', '2025-09-21 13:30:37');
+INSERT INTO `siswa` VALUES (1528, 3114, '3099601542', 'Raihana Elsyia Airawan', 'XI TKJ-2', 0, '2025-09-21 13:30:38', '2025-09-21 13:30:38');
+INSERT INTO `siswa` VALUES (1529, 3115, '83663476', 'SALDA EKA PARAMITA', 'XI TKJ-2', 0, '2025-09-21 13:30:38', '2025-09-21 13:30:38');
+INSERT INTO `siswa` VALUES (1530, 3116, '3085170553', 'SEFIA LISA LINDA', 'XI TKJ-2', 0, '2025-09-21 13:30:38', '2025-09-21 13:30:38');
+INSERT INTO `siswa` VALUES (1531, 3117, '81822078', 'SLAMET DWI ANDHIKA SAPUTRA', 'XI TKJ-2', 0, '2025-09-21 13:30:38', '2025-09-21 13:30:38');
+INSERT INTO `siswa` VALUES (1532, 3118, '99151898', 'UMU FATIHAH ROSID', 'XI TKJ-2', 0, '2025-09-21 13:30:38', '2025-09-21 13:30:38');
+INSERT INTO `siswa` VALUES (1533, 3119, '89255499', 'ZUKHRUF QALBI', 'XI TKJ-2', 0, '2025-09-21 13:30:38', '2025-09-21 13:30:38');
+INSERT INTO `siswa` VALUES (1534, 3120, '3088990430', 'AHMAD BIMA HADI PRAYOGA', 'XI TKR', 0, '2025-09-21 13:30:38', '2025-09-21 13:30:38');
+INSERT INTO `siswa` VALUES (1535, 3121, '3098336968', 'AHMAD MUZHAQI', 'XI TKR', 0, '2025-09-21 13:30:39', '2025-09-21 13:30:39');
+INSERT INTO `siswa` VALUES (1536, 3122, '3080905587', 'AKBAR RASYID', 'XI TKR', 0, '2025-09-21 13:30:39', '2025-09-21 13:30:39');
+INSERT INTO `siswa` VALUES (1537, 3123, '81747311', 'ALFANUL ULUM', 'XI TKR', 0, '2025-09-21 13:30:39', '2025-09-21 13:30:39');
+INSERT INTO `siswa` VALUES (1538, 3124, '93067334', 'Alfianu Zulianto', 'XI TKR', 0, '2025-09-21 13:30:39', '2025-09-21 13:30:39');
+INSERT INTO `siswa` VALUES (1539, 3125, '97990013', 'ALTAMIS MIQDAD ROBBANI AL-AYYUBI', 'XI TKR', 0, '2025-09-21 13:30:39', '2025-09-21 13:30:39');
+INSERT INTO `siswa` VALUES (1540, 3126, '84263118', 'ANDIKA WAHYU SAPUTRA', 'XI TKR', 0, '2025-09-21 13:30:39', '2025-09-21 13:30:39');
+INSERT INTO `siswa` VALUES (1541, 3127, '3088692437', 'ARIL LUKMAN', 'XI TKR', 0, '2025-09-21 13:30:39', '2025-09-21 13:30:39');
+INSERT INTO `siswa` VALUES (1542, 3128, '3091933215', 'ARVIN FABRIAN YUSUF', 'XI TKR', 0, '2025-09-21 13:30:39', '2025-09-21 13:30:39');
+INSERT INTO `siswa` VALUES (1543, 3129, '82493333', 'ASHABIL FIRMANSYAH', 'XI TKR', 0, '2025-09-21 13:30:40', '2025-09-21 13:30:40');
+INSERT INTO `siswa` VALUES (1544, 3130, '3095243704', 'DEFFIQ JUAN HAFFIDZ', 'XI TKR', 0, '2025-09-21 13:30:40', '2025-09-21 13:30:40');
+INSERT INTO `siswa` VALUES (1545, 3131, '3099905185', 'DEFVANI CANDRA SADEWA', 'XI TKR', 0, '2025-09-21 13:30:40', '2025-09-21 13:30:40');
+INSERT INTO `siswa` VALUES (1546, 3132, '3086222595', 'HABIB REHAN DESTYANSYAH', 'XI TKR', 0, '2025-09-21 13:30:40', '2025-09-21 13:30:40');
+INSERT INTO `siswa` VALUES (1547, 3133, '87313713', 'Hafiz Wahyu Pranata', 'XI TKR', 0, '2025-09-21 13:30:40', '2025-09-21 13:30:40');
+INSERT INTO `siswa` VALUES (1548, 3134, '88895821', 'Ichwan Firzatullah Romadhoni', 'XI TKR', 0, '2025-09-21 13:30:40', '2025-09-21 13:30:40');
+INSERT INTO `siswa` VALUES (1549, 3135, '83871201', 'Ikhsan Shaubil', 'XI TKR', 0, '2025-09-21 13:30:40', '2025-09-21 13:30:40');
+INSERT INTO `siswa` VALUES (1550, 3136, '94455411', 'Kalis Febri Surya Wijaya', 'XI TKR', 0, '2025-09-21 13:30:40', '2025-09-21 13:30:40');
+INSERT INTO `siswa` VALUES (1551, 3137, '89887684', 'KHUSNUL MUFLHIKUN', 'XI TKR', 0, '2025-09-21 13:30:41', '2025-09-21 13:30:41');
+INSERT INTO `siswa` VALUES (1552, 3138, '3092648101', 'M. Erik Afiyanto', 'XI TKR', 0, '2025-09-21 13:30:41', '2025-09-21 13:30:41');
+INSERT INTO `siswa` VALUES (1553, 3139, '92859118', 'M. SYAUQI BIKA', 'XI TKR', 0, '2025-09-21 13:30:41', '2025-09-21 13:30:41');
+INSERT INTO `siswa` VALUES (1554, 3140, '87872221', 'MANGESTI PUJI RAHAYU', 'XI TKR', 0, '2025-09-21 13:30:41', '2025-09-21 13:30:41');
+INSERT INTO `siswa` VALUES (1555, 3141, '89534405', 'MARVELL DWI LAZUARDY', 'XI TKR', 0, '2025-09-21 13:30:41', '2025-09-21 13:30:41');
+INSERT INTO `siswa` VALUES (1556, 3142, '82651995', 'MUHAMMAD FAJRUL ALAM', 'XI TKR', 0, '2025-09-21 13:30:41', '2025-09-21 13:30:41');
+INSERT INTO `siswa` VALUES (1557, 3143, '3096670808', 'MUHAMMAD HAIKAL ARDIANSYAH', 'XI TKR', 0, '2025-09-21 13:30:41', '2025-09-21 13:30:41');
+INSERT INTO `siswa` VALUES (1558, 3144, '83992489', 'MUHAMMAD REYZANIF HABSYI ABILLAH', 'XI TKR', 0, '2025-09-21 13:30:41', '2025-09-21 13:30:41');
+INSERT INTO `siswa` VALUES (1559, 3145, '3077370264', 'NOVAN PRAYOGA', 'XI TKR', 0, '2025-09-21 13:30:42', '2025-09-21 13:30:42');
+INSERT INTO `siswa` VALUES (1560, 3146, '99038060', 'Nufiandra dendy syaqolbi', 'XI TKR', 0, '2025-09-21 13:30:42', '2025-09-21 13:30:42');
+INSERT INTO `siswa` VALUES (1561, 3147, '89188824', 'Raden Mas Janoko', 'XI TKR', 0, '2025-09-21 13:30:42', '2025-09-21 13:30:42');
+INSERT INTO `siswa` VALUES (1562, 3148, '96039733', 'Reno Firmansyah Shodikin', 'XI TKR', 0, '2025-09-21 13:30:42', '2025-09-21 13:30:42');
+INSERT INTO `siswa` VALUES (1563, 3149, '3088822832', 'SALMAN AL FARISI', 'XI TKR', 0, '2025-09-21 13:30:42', '2025-09-21 13:30:42');
+INSERT INTO `siswa` VALUES (1564, 3150, '3089673643', 'SAPRIELDO DANIES ABRORI', 'XI TKR', 0, '2025-09-21 13:30:42', '2025-09-21 13:30:42');
+INSERT INTO `siswa` VALUES (1565, 3151, '94550181', 'Thoiron Ababil', 'XI TKR', 0, '2025-09-21 13:30:42', '2025-09-21 13:30:42');
+INSERT INTO `siswa` VALUES (1566, 3152, '95738490', 'TRI AHMAD AFIQ', 'XI TKR', 0, '2025-09-21 13:30:42', '2025-09-21 13:30:42');
+INSERT INTO `siswa` VALUES (1567, 3153, '88102384', 'Wahyu Hanafi', 'XI TKR', 0, '2025-09-21 13:30:43', '2025-09-21 13:30:43');
+INSERT INTO `siswa` VALUES (1568, 3154, '3086736924', 'Willy Zibral Apriliano', 'XI TKR', 0, '2025-09-21 13:30:43', '2025-09-21 13:30:43');
+INSERT INTO `siswa` VALUES (1569, 3155, '3099634402', 'AGUS TRIEANSYAH', 'XI TPM-1', 0, '2025-09-21 13:30:43', '2025-09-21 13:30:43');
+INSERT INTO `siswa` VALUES (1570, 3156, '3092215628', 'AHMAD NABIL HIZBULLAH', 'XI TPM-1', 0, '2025-09-21 13:30:43', '2025-09-21 13:30:43');
+INSERT INTO `siswa` VALUES (1571, 3157, '92413147', 'Alexandre Milliano Abigail', 'XI TPM-1', 0, '2025-09-21 13:30:43', '2025-09-21 13:30:43');
+INSERT INTO `siswa` VALUES (1572, 3158, '95782522', 'Aliyyu Rosyid', 'XI TPM-1', 0, '2025-09-21 13:30:43', '2025-09-21 13:30:43');
+INSERT INTO `siswa` VALUES (1573, 3159, '97465583', 'Azuan Syahril Anas', 'XI TPM-1', 0, '2025-09-21 13:30:43', '2025-09-21 13:30:43');
+INSERT INTO `siswa` VALUES (1574, 3160, '3098701333', 'Daffa Putra Aldiansyah', 'XI TPM-1', 0, '2025-09-21 13:30:43', '2025-09-21 13:30:43');
+INSERT INTO `siswa` VALUES (1575, 3161, '95577863', 'DAVA LANA RADITYA', 'XI TPM-1', 0, '2025-09-21 13:30:44', '2025-09-21 13:30:44');
+INSERT INTO `siswa` VALUES (1576, 3162, '92262504', 'ERIX GENK', 'XI TPM-1', 0, '2025-09-21 13:30:44', '2025-09-21 13:30:44');
+INSERT INTO `siswa` VALUES (1577, 3163, '3092436221', 'EVANDRA HELMAN SAPUTRA', 'XI TPM-1', 0, '2025-09-21 13:30:44', '2025-09-21 13:30:44');
+INSERT INTO `siswa` VALUES (1578, 3164, '3095634808', 'FALIHUL ISBAH', 'XI TPM-1', 0, '2025-09-21 13:30:44', '2025-09-21 13:30:44');
+INSERT INTO `siswa` VALUES (1579, 3165, '3083192096', 'HENDY PRASETYA RAMADHANY', 'XI TPM-1', 0, '2025-09-21 13:30:44', '2025-09-21 13:30:44');
+INSERT INTO `siswa` VALUES (1580, 3166, '3099986614', 'IKRA RIFQUL AZIZ', 'XI TPM-1', 0, '2025-09-21 13:30:44', '2025-09-21 13:30:44');
+INSERT INTO `siswa` VALUES (1581, 3167, '86514656', 'LEO AGUSTIANSYAH', 'XI TPM-1', 0, '2025-09-21 13:30:44', '2025-09-21 13:30:44');
+INSERT INTO `siswa` VALUES (1582, 3168, '96375321', 'M. ALVIN PRISHA ARDIANSYAH', 'XI TPM-1', 0, '2025-09-21 13:30:44', '2025-09-21 13:30:44');
+INSERT INTO `siswa` VALUES (1583, 3169, '3093033661', 'M. HILDANE AFGAN AL KHAFID', 'XI TPM-1', 0, '2025-09-21 13:30:45', '2025-09-21 13:30:45');
+INSERT INTO `siswa` VALUES (1584, 3170, '94786266', 'MOHAMMAD DAFFA MAHARDIKA', 'XI TPM-1', 0, '2025-09-21 13:30:45', '2025-09-21 13:30:45');
+INSERT INTO `siswa` VALUES (1585, 3171, '94317870', 'MOHAMMAD DAHWAM MAULANA', 'XI TPM-1', 0, '2025-09-21 13:30:45', '2025-09-21 13:30:45');
+INSERT INTO `siswa` VALUES (1586, 3172, '75852230', 'MUHAMAD IQBAL PRAYOGI', 'XI TPM-1', 0, '2025-09-21 13:30:45', '2025-09-21 13:30:45');
+INSERT INTO `siswa` VALUES (1587, 3173, '3090205516', 'MUHAMMAD DZIKRI FAHMI', 'XI TPM-1', 0, '2025-09-21 13:30:45', '2025-09-21 13:30:45');
+INSERT INTO `siswa` VALUES (1588, 3174, '73154497', 'MUHAMMAD NUR ISLAH NAILULLOH', 'XI TPM-1', 0, '2025-09-21 13:30:45', '2025-09-21 13:30:45');
+INSERT INTO `siswa` VALUES (1589, 3175, '93188081', 'Muhammad Rizqi Saputra', 'XI TPM-1', 0, '2025-09-21 13:30:45', '2025-09-21 13:30:45');
+INSERT INTO `siswa` VALUES (1590, 3176, '84758477', 'RAJWA ATHAILLAH TSANY', 'XI TPM-1', 0, '2025-09-21 13:30:45', '2025-09-21 13:30:45');
+INSERT INTO `siswa` VALUES (1591, 3177, '94745396', 'Ravael Agustian Firmansyah', 'XI TPM-1', 0, '2025-09-21 13:30:46', '2025-09-21 13:30:46');
+INSERT INTO `siswa` VALUES (1592, 3178, '82577731', 'RISKI ABDUL WAHAP', 'XI TPM-1', 0, '2025-09-21 13:30:46', '2025-09-21 13:30:46');
+INSERT INTO `siswa` VALUES (1593, 3179, '3091382787', 'SAKA TANGGUH SYADZILI', 'XI TPM-1', 0, '2025-09-21 13:30:46', '2025-09-21 13:30:46');
+INSERT INTO `siswa` VALUES (1594, 3180, '3090541207', 'TIAGO SASI SURANA', 'XI TPM-1', 0, '2025-09-21 13:30:46', '2025-09-21 13:30:46');
+INSERT INTO `siswa` VALUES (1595, 3181, '3095853778', 'ZAKI ADITIYA PRATAMA', 'XI TPM-1', 0, '2025-09-21 13:30:46', '2025-09-21 13:30:46');
+INSERT INTO `siswa` VALUES (1596, 3182, '86927145', 'ACHMAD JAMALUDDIN MUFTI', 'XI TPM-2', 0, '2025-09-21 13:30:46', '2025-09-21 13:30:46');
+INSERT INTO `siswa` VALUES (1597, 3183, '95588623', 'ACHMAD RICKY FIRDAUS', 'XI TPM-2', 0, '2025-09-21 13:30:46', '2025-09-21 13:30:46');
+INSERT INTO `siswa` VALUES (1598, 3184, '96925939', 'AHMAD DANNY PRASETYO', 'XI TPM-2', 0, '2025-09-21 13:30:46', '2025-09-21 13:30:46');
+INSERT INTO `siswa` VALUES (1599, 3185, '3096967007', 'AHMAD RISKY ALFIAN', 'XI TPM-2', 0, '2025-09-21 13:30:47', '2025-09-21 13:30:47');
+INSERT INTO `siswa` VALUES (1600, 3186, '64345588', 'Bimas Eka Wijayanto', 'XI TPM-2', 0, '2025-09-21 13:30:47', '2025-09-21 13:30:47');
+INSERT INTO `siswa` VALUES (1601, 3187, '88937508', 'Fahri Nur Azhar', 'XI TPM-2', 0, '2025-09-21 13:30:47', '2025-09-21 13:30:47');
+INSERT INTO `siswa` VALUES (1602, 3188, '91091792', 'Fathul Adhim Nasrullah', 'XI TPM-2', 0, '2025-09-21 13:30:47', '2025-09-21 13:30:47');
+INSERT INTO `siswa` VALUES (1603, 3189, '95766301', 'FIRGIANTO', 'XI TPM-2', 0, '2025-09-21 13:30:47', '2025-09-21 13:30:47');
+INSERT INTO `siswa` VALUES (1604, 3190, '93721952', 'GALUH NUR ROSID', 'XI TPM-2', 0, '2025-09-21 13:30:47', '2025-09-21 13:30:47');
+INSERT INTO `siswa` VALUES (1605, 3191, '94690364', 'GESANG INGGIL KHAMULYAN', 'XI TPM-2', 0, '2025-09-21 13:30:47', '2025-09-21 13:30:47');
+INSERT INTO `siswa` VALUES (1606, 3192, '82069998', 'Heru adi sapto', 'XI TPM-2', 0, '2025-09-21 13:30:47', '2025-09-21 13:30:47');
+INSERT INTO `siswa` VALUES (1607, 3193, '3088565416', 'INDRA MAULANA YUSUF', 'XI TPM-2', 0, '2025-09-21 13:30:48', '2025-09-21 13:30:48');
+INSERT INTO `siswa` VALUES (1608, 3194, '91658438', 'IQBAL TINO KURNIAWAN', 'XI TPM-2', 0, '2025-09-21 13:30:48', '2025-09-21 13:30:48');
+INSERT INTO `siswa` VALUES (1609, 3195, '3088103234', 'ISLAH HISYAM MAHMUD', 'XI TPM-2', 0, '2025-09-21 13:30:48', '2025-09-21 13:30:48');
+INSERT INTO `siswa` VALUES (1610, 3196, '3095062974', 'M. DIAN FIRDAUS', 'XI TPM-2', 0, '2025-09-21 13:30:48', '2025-09-21 13:30:48');
+INSERT INTO `siswa` VALUES (1611, 3197, '89781190', 'MOH. ARBIANSYAH PRATAMA', 'XI TPM-2', 0, '2025-09-21 13:30:48', '2025-09-21 13:30:48');
+INSERT INTO `siswa` VALUES (1612, 3198, '3088229748', 'MOH. RAFF SANZANI', 'XI TPM-2', 0, '2025-09-21 13:30:48', '2025-09-21 13:30:48');
+INSERT INTO `siswa` VALUES (1613, 3199, '82439417', 'MUHAMMAD CELVIN VITRONI', 'XI TPM-2', 0, '2025-09-21 13:30:48', '2025-09-21 13:30:48');
+INSERT INTO `siswa` VALUES (1614, 3200, '89051012', 'Muhammad Diastra AlFat', 'XI TPM-2', 0, '2025-09-21 13:30:48', '2025-09-21 13:30:48');
+INSERT INTO `siswa` VALUES (1615, 3201, '96465334', 'Muhammad Fahri', 'XI TPM-2', 0, '2025-09-21 13:30:49', '2025-09-21 13:30:49');
+INSERT INTO `siswa` VALUES (1616, 3202, '83187130', 'NUBUWWAH IBRAHIM IZAMAR', 'XI TPM-2', 0, '2025-09-21 13:30:49', '2025-09-21 13:30:49');
+INSERT INTO `siswa` VALUES (1617, 3203, '89708659', 'RAGIL PUTRA ANANTA', 'XI TPM-2', 0, '2025-09-21 13:30:49', '2025-09-21 13:30:49');
+INSERT INTO `siswa` VALUES (1618, 3204, '3094803720', 'RAMA FIFIAN SAPUTRA', 'XI TPM-2', 0, '2025-09-21 13:30:49', '2025-09-21 13:30:49');
+INSERT INTO `siswa` VALUES (1619, 3205, '3090595105', 'Rangga Septiadi', 'XI TPM-2', 0, '2025-09-21 13:30:49', '2025-09-21 13:30:49');
+INSERT INTO `siswa` VALUES (1620, 3206, '92477129', 'REVANDA AHMADINEJA', 'XI TPM-2', 0, '2025-09-21 13:30:49', '2025-09-21 13:30:49');
+INSERT INTO `siswa` VALUES (1621, 3207, '61244191', 'Risman Dwi Bayu Setiawan', 'XI TPM-2', 0, '2025-09-21 13:30:49', '2025-09-21 13:30:49');
+INSERT INTO `siswa` VALUES (1622, 3208, '82457748', 'Rizky bachtiar pratama', 'XI TPM-2', 0, '2025-09-21 13:30:49', '2025-09-21 13:30:49');
+INSERT INTO `siswa` VALUES (1623, 3209, '95268482', 'WILDAN ROBBANI', 'XI TPM-2', 0, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `siswa` VALUES (1624, 3210, '3088092061', 'Yoga Pandu Pratama', 'XI TPM-2', 0, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `siswa` VALUES (1625, 3211, '3085858872', 'Zaki Rahmatullah', 'XI TPM-2', 0, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `siswa` VALUES (1626, 3212, '74230679', 'ALIYA RAMADHANI', 'XII DKV', 0, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `siswa` VALUES (1627, 3213, '81743670', 'ANGGUN LARASWATI', 'XII DKV', 0, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `siswa` VALUES (1628, 3214, '83212259', 'Ardi Firmansyah', 'XII DKV', 0, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `siswa` VALUES (1629, 3215, '89666755', 'AVIAN PERMANA', 'XII DKV', 0, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `siswa` VALUES (1630, 3216, '88960359', 'Eka Nur Marchia Ashfianti', 'XII DKV', 0, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `siswa` VALUES (1631, 3217, '88544853', 'ERIKA AYUNI PRATIWI', 'XII DKV', 0, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `siswa` VALUES (1632, 3218, '89687296', 'ERIKA PUTRI', 'XII DKV', 0, '2025-09-21 13:30:51', '2025-09-21 13:30:51');
+INSERT INTO `siswa` VALUES (1633, 3219, '81616549', 'FAWAZA INDRANATA', 'XII DKV', 0, '2025-09-21 13:30:51', '2025-09-21 13:30:51');
+INSERT INTO `siswa` VALUES (1634, 3220, '74953991', 'IRDINA PUTRI SYAZWINA', 'XII DKV', 0, '2025-09-21 13:30:51', '2025-09-21 13:30:51');
+INSERT INTO `siswa` VALUES (1635, 3221, '87457536', 'KURNIA RAMADHANI', 'XII DKV', 0, '2025-09-21 13:30:51', '2025-09-21 13:30:51');
+INSERT INTO `siswa` VALUES (1636, 3222, '3085205578', 'Maya Elvita Sari', 'XII DKV', 0, '2025-09-21 13:30:51', '2025-09-21 13:30:51');
+INSERT INTO `siswa` VALUES (1637, 3223, '88182353', 'Meylan Damasiwi', 'XII DKV', 0, '2025-09-21 13:30:51', '2025-09-21 13:30:51');
+INSERT INTO `siswa` VALUES (1638, 3224, '89584158', 'NUR AQILA MUMTAZAH', 'XII DKV', 0, '2025-09-21 13:30:51', '2025-09-21 13:30:51');
+INSERT INTO `siswa` VALUES (1639, 3225, '73227338', 'Okta Dennis Aresta', 'XII DKV', 0, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `siswa` VALUES (1640, 3226, '82008993', 'RISFI MAHARGA', 'XII DKV', 0, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `siswa` VALUES (1641, 3227, '38555258', 'SA\'IDUN', 'XII DKV', 0, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `siswa` VALUES (1642, 3228, '82446103', 'SELVI DWI WULANDARI', 'XII DKV', 0, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `siswa` VALUES (1643, 3229, '87906683', 'SHAM SHYA PUTRI HAQI', 'XII DKV', 0, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `siswa` VALUES (1644, 3230, '75662898', 'Syakirah Dwi Ananta', 'XII DKV', 0, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `siswa` VALUES (1645, 3231, '86704999', 'VIKO ARFIYAN', 'XII DKV', 0, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `siswa` VALUES (1646, 3232, '87560715', 'ADINDA NUR ROKHMA', 'XII DPB', 0, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `siswa` VALUES (1647, 3233, '88465294', 'AHLAM WARDA PUSPITASARI', 'XII DPB', 0, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `siswa` VALUES (1648, 3234, '88545654', 'ANANDA RAHMAWATI', 'XII DPB', 0, '2025-09-21 13:30:53', '2025-09-21 13:30:53');
+INSERT INTO `siswa` VALUES (1649, 3235, '82116045', 'ANISA APRILIA PUTRI', 'XII DPB', 0, '2025-09-21 13:30:53', '2025-09-21 13:30:53');
+INSERT INTO `siswa` VALUES (1650, 3236, '88758964', 'BELLEN MISSKARA PUTRI', 'XII DPB', 0, '2025-09-21 13:30:53', '2025-09-21 13:30:53');
+INSERT INTO `siswa` VALUES (1651, 3237, '77515208', 'Dwi Ainun Zariya', 'XII DPB', 0, '2025-09-21 13:30:53', '2025-09-21 13:30:53');
+INSERT INTO `siswa` VALUES (1652, 3238, '86718670', 'FILZAH NUR ASFA', 'XII DPB', 0, '2025-09-21 13:30:53', '2025-09-21 13:30:53');
+INSERT INTO `siswa` VALUES (1653, 3239, '86774767', 'JUWITA EKA PUTRI FEBRIYANTI', 'XII DPB', 0, '2025-09-21 13:30:53', '2025-09-21 13:30:53');
+INSERT INTO `siswa` VALUES (1654, 3240, '78859992', 'MERRY CANTIKA SETYA ANANTA', 'XII DPB', 0, '2025-09-21 13:30:53', '2025-09-21 13:30:53');
+INSERT INTO `siswa` VALUES (1655, 3241, '88046522', 'TSALITSA NAIMATUL FIKRIYYAH', 'XII DPB', 0, '2025-09-21 13:30:53', '2025-09-21 13:30:53');
+INSERT INTO `siswa` VALUES (1656, 3242, '77214347', 'ZAZQIA KHOIROTUN NISA\'', 'XII DPB', 0, '2025-09-21 13:30:54', '2025-09-21 13:30:54');
+INSERT INTO `siswa` VALUES (1657, 3243, '71304667', 'ADIN SONA MUKTI AL MUJAHID', 'XII TKJ-1', 0, '2025-09-21 13:30:54', '2025-09-21 13:30:54');
+INSERT INTO `siswa` VALUES (1658, 3244, '89834130', 'AMIRUL ADIB DINGARAI PUTRA', 'XII TKJ-1', 0, '2025-09-21 13:30:54', '2025-09-21 13:30:54');
+INSERT INTO `siswa` VALUES (1659, 3245, '82934148', 'ARYA SYAPUTRA', 'XII TKJ-1', 0, '2025-09-21 13:30:54', '2025-09-21 13:30:54');
+INSERT INTO `siswa` VALUES (1660, 3246, '89543194', 'AULIA SAFIRA', 'XII TKJ-1', 0, '2025-09-21 13:30:54', '2025-09-21 13:30:54');
+INSERT INTO `siswa` VALUES (1661, 3247, '72481592', 'BIMATA ADITYA PUTRA', 'XII TKJ-1', 0, '2025-09-21 13:30:54', '2025-09-21 13:30:54');
+INSERT INTO `siswa` VALUES (1662, 3248, '81414482', 'DWI IQBAL FIRMANSYAH', 'XII TKJ-1', 0, '2025-09-21 13:30:54', '2025-09-21 13:30:54');
+INSERT INTO `siswa` VALUES (1663, 3249, '75771149', 'Dzulfikri Akbar', 'XII TKJ-1', 0, '2025-09-21 13:30:54', '2025-09-21 13:30:54');
+INSERT INTO `siswa` VALUES (1664, 3250, '71283358', 'FAREL FAJAR AIRLANGGA', 'XII TKJ-1', 0, '2025-09-21 13:30:55', '2025-09-21 13:30:55');
+
+-- ----------------------------
+-- Table structure for user
+-- ----------------------------
+DROP TABLE IF EXISTS `user`;
+CREATE TABLE `user`  (
+  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nama` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `username` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `password` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `role` enum('1','2','3') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status` tinyint(1) NOT NULL DEFAULT 1,
+  `is_voted` tinyint(1) NOT NULL DEFAULT 0,
+  `is_delete` tinyint(1) NOT NULL DEFAULT 0,
+  `remember_token` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 3251 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of user
+-- ----------------------------
+INSERT INTO `user` VALUES (2072, 'Admin', 'adminpilkatos@mail.com', '$2y$10$GhMpWCTHDjOeHtMr2sKNY.YKKZhuqTP7ahReGJgjbcY0BJEZo6GuW', '1', 1, 0, 0, NULL, '2025-09-20 17:32:32', '2025-09-20 17:32:32');
+INSERT INTO `user` VALUES (2727, 'Heny Karjanto', '0001', '$2y$10$PBCkAChDJJtJqrN1Fg9ryOtb2l1qvZVrW5KuCmSiJNx5ord2GGgO.', '2', 1, 0, 0, NULL, '2025-09-21 13:29:33', '2025-09-21 13:29:33');
+INSERT INTO `user` VALUES (2728, 'A. Novin Budi Rossandy', '0029', '$2y$10$djwKHzbCBQW7BRqGCKtfweMME9NaZbhqL/jyxiCclovcYWhOR5Xry', '2', 1, 0, 0, NULL, '2025-09-21 13:29:33', '2025-09-21 13:29:33');
+INSERT INTO `user` VALUES (2729, 'Abdul Basith', '0004', '$2y$10$tg9TQHFc.9HZ7IbK8KXX/OxbZZq8il.KCKdHEngxzngKpF96b6OXq', '2', 1, 0, 0, NULL, '2025-09-21 13:29:33', '2025-09-21 13:29:33');
+INSERT INTO `user` VALUES (2730, 'Abdul Choliq', '0012', '$2y$10$ZXfbSzSGpVR6dQvuq1QofeWla5hkkTbdMFS0fV1RncsrFhIXd7fta', '2', 1, 0, 0, NULL, '2025-09-21 13:29:33', '2025-09-21 13:29:33');
+INSERT INTO `user` VALUES (2731, 'Ahmadi Ma\'sum Rahmatul Iman', '0003', '$2y$10$n4y1NePUcsMQpr0xIyCRPu6hQsQP9f6I.fzKymVjiCrKb20Dq9W/O', '2', 1, 0, 0, NULL, '2025-09-21 13:29:34', '2025-09-21 13:29:34');
+INSERT INTO `user` VALUES (2732, 'AMIRUL AHMAD MUKHTAROMIN', '0023', '$2y$10$Hli6Mz2C45rhNrA.mRlqWuv8vQ9GNgHQu4Sb3BaZZIlDJpvVyNaVi', '2', 1, 0, 0, NULL, '2025-09-21 13:29:34', '2025-09-21 13:29:34');
+INSERT INTO `user` VALUES (2733, 'Anam Muhajir', '0034', '$2y$10$9.WLW9xFlp4d3FpYlJ9CQeKp/ik78502328lZO.dO4XbE8D.vUtZG', '2', 1, 0, 0, NULL, '2025-09-21 13:29:34', '2025-09-21 13:29:34');
+INSERT INTO `user` VALUES (2734, 'Anang Sujiono', '0002', '$2y$10$bJnK227mJDvhnz.zBoGtmOXpqFiwTX2myVFEhrkDDnz1Zn707wuty', '2', 1, 0, 0, NULL, '2025-09-21 13:29:34', '2025-09-21 13:29:34');
+INSERT INTO `user` VALUES (2735, 'Apri Sugian Hady', '0025', '$2y$10$lXYja6BcegxEHJ1VpUuEmOsSZXLEDLqlqC0oBf1MLc1GhMQCxAZEC', '2', 1, 0, 0, NULL, '2025-09-21 13:29:34', '2025-09-21 13:29:34');
+INSERT INTO `user` VALUES (2736, 'Aries Amin Afrianto', '0030', '$2y$10$um1MXlwFNojxmXW7MlCzVu9LUeX6tOBvMv5SaDk8snKoxJNuySsjG', '2', 1, 0, 0, NULL, '2025-09-21 13:29:34', '2025-09-21 13:29:34');
+INSERT INTO `user` VALUES (2737, 'Dian Maya Pitaloka', '0020', '$2y$10$4p5BIZhYFzoW0pWJsAyq0eR49iVcgKIO8DnD15WB5a4sGOQDBRRo2', '2', 1, 0, 0, NULL, '2025-09-21 13:29:34', '2025-09-21 13:29:34');
+INSERT INTO `user` VALUES (2738, 'Edy Zuliyanto', '0008', '$2y$10$z0PIEkEn9BZ17Xsx5UNmuuFWo1ydcReD7Kbr3LVNzA6HJt0n47kEu', '2', 1, 0, 0, NULL, '2025-09-21 13:29:34', '2025-09-21 13:29:34');
+INSERT INTO `user` VALUES (2739, 'Eliana', '0019', '$2y$10$TXKwnT3RkEwMYnVQJEPk/enoRLhVbq.VXfD7YhgSubhGOHI4k17LK', '2', 1, 0, 0, NULL, '2025-09-21 13:29:35', '2025-09-21 13:29:35');
+INSERT INTO `user` VALUES (2740, 'Emal Iskandar Dinata', '0016', '$2y$10$I9GM3qRZBhQBSTaH8FiDl.ge/LL/a1.qLdYnLI3eR.S3pf1GAj6tK', '2', 1, 0, 0, NULL, '2025-09-21 13:29:35', '2025-09-21 13:29:35');
+INSERT INTO `user` VALUES (2741, 'Hikmawati', '0035', '$2y$10$O/O5ZVInTJXKEltKRMI7R.nAPrNJ8Gygdmkj24dFSvWeeMx.fTRBm', '2', 1, 0, 0, NULL, '2025-09-21 13:29:35', '2025-09-21 13:29:35');
+INSERT INTO `user` VALUES (2742, 'Khoirul Anam', '0036', '$2y$10$zlokiM28sdqjx2rOIP9fju1e6FHxGxloXYnEBzMcawzE.rcDKuISS', '2', 1, 0, 0, NULL, '2025-09-21 13:29:35', '2025-09-21 13:29:35');
+INSERT INTO `user` VALUES (2743, 'Khusnul Mubaroq', '0031', '$2y$10$4TJbVJpIoIVwC4VDTKaIDODjMoCz1BA0WWR2Ox5K8LyLtAzlGEku6', '2', 1, 0, 0, NULL, '2025-09-21 13:29:35', '2025-09-21 13:29:35');
+INSERT INTO `user` VALUES (2744, 'Kuliah', '0026', '$2y$10$4HkJbraQxMMZXbvpokkeAO0dQgSPI2YAuxh0A39F.0mi.qgiIulfC', '2', 1, 0, 0, NULL, '2025-09-21 13:29:35', '2025-09-21 13:29:35');
+INSERT INTO `user` VALUES (2745, 'Lianatul Ma\'lufah', '0013', '$2y$10$NFkQ7UHYeCc0hHv3cxR2aewfUfQ5hKAIx4/JOmsorFDalpOVf2NtO', '2', 1, 0, 0, NULL, '2025-09-21 13:29:35', '2025-09-21 13:29:35');
+INSERT INTO `user` VALUES (2746, 'Lilis Setyaningsih', '0014', '$2y$10$mU28TIBNwaosX.2PxdQV7OgdLNsFttp3GfGnSLb/kS.CjAoWZdKZ.', '2', 1, 0, 0, NULL, '2025-09-21 13:29:35', '2025-09-21 13:29:35');
+INSERT INTO `user` VALUES (2747, 'M. Abdul Somad', '0027', '$2y$10$fkI/nPwpKIkPFDgQkWNk9ey5PIDViJ/4/md1kzyuI3x4YAM1Uq9DG', '2', 1, 0, 0, NULL, '2025-09-21 13:29:36', '2025-09-21 13:29:36');
+INSERT INTO `user` VALUES (2748, 'M. Yakup Mastukul', '0037', '$2y$10$m24sVNN7NwVUL9B5x1ZbSePZO23xSTis6KW.YAPAdFUlNq0rNeJQq', '2', 1, 0, 0, NULL, '2025-09-21 13:29:36', '2025-09-21 13:29:36');
+INSERT INTO `user` VALUES (2749, 'Maimunah', '0011', '$2y$10$koRQMpYHChRPVzB6SmAuyOESZlUtq1tg0t9NiqzfSMmkIEx3zwP4a', '2', 1, 0, 0, NULL, '2025-09-21 13:29:36', '2025-09-21 13:29:36');
+INSERT INTO `user` VALUES (2750, 'Masykuri', '0007', '$2y$10$9QZ.w27VGPvPkGY3BpjCXeKZUp8JALGFBg5plU6jSVNcFAtthEim6', '2', 1, 0, 0, NULL, '2025-09-21 13:29:36', '2025-09-21 13:29:36');
+INSERT INTO `user` VALUES (2751, 'Misgik Kartanto', '0041', '$2y$10$A2i4JzyUfilN10FAdeZ1vufrOJCskEdxOcxcYZcKe0FA9cwDNDeQ2', '2', 1, 0, 0, NULL, '2025-09-21 13:29:36', '2025-09-21 13:29:36');
+INSERT INTO `user` VALUES (2752, 'Muflih', '0006', '$2y$10$1yfQX7zKvIwr1YPvSriVzOVtdhPCvjyueBjPDqKeQGXOj2ZxKPsQ.', '2', 1, 0, 0, NULL, '2025-09-21 13:29:36', '2025-09-21 13:29:36');
+INSERT INTO `user` VALUES (2753, 'MUHAMMAD FADH AL HUSNI', '0038', '$2y$10$5paO8IkQ.ttxEE0T6yTJaeNqW4xxGMoe0y3EKjYrv47b7eDb6wkV.', '2', 1, 0, 0, NULL, '2025-09-21 13:29:36', '2025-09-21 13:29:36');
+INSERT INTO `user` VALUES (2754, 'Munshorif', '0015', '$2y$10$Vns6PkC6GD5jWSdIoy1HdOzA5h7Z4YHvnKkRCc41fii/79FK7mzXu', '2', 1, 0, 0, NULL, '2025-09-21 13:29:36', '2025-09-21 13:29:36');
+INSERT INTO `user` VALUES (2755, 'Muslih', '0017', '$2y$10$vgA/gZNlDFRIlgFwDx5Swue/0qNFFNjiGhdnKCJ6KoIz9ozYinRnu', '2', 1, 0, 0, NULL, '2025-09-21 13:29:37', '2025-09-21 13:29:37');
+INSERT INTO `user` VALUES (2756, 'Nailul Authar', '0032', '$2y$10$h.sAvwBaQpEIZic.SNH7v.T3F7WTcpvHEU39J6jNta6DY26AStt7G', '2', 1, 0, 0, NULL, '2025-09-21 13:29:37', '2025-09-21 13:29:37');
+INSERT INTO `user` VALUES (2757, 'Oelivia', '0022', '$2y$10$tOtv7X0qZZpaT3.BG8359.3Et8S1eFsPljuVQruQOLwANmaVNIt8u', '2', 1, 0, 0, NULL, '2025-09-21 13:29:37', '2025-09-21 13:29:37');
+INSERT INTO `user` VALUES (2758, 'RISANTIKA YANUARRISTI', '0024', '$2y$10$hMrq01KJ3UPlXKb823ifLOIh3mI4cGRJvzt2XyCJFcDiNDq/NxxhS', '2', 1, 0, 0, NULL, '2025-09-21 13:29:37', '2025-09-21 13:29:37');
+INSERT INTO `user` VALUES (2759, 'Siswandi', '0040', '$2y$10$VkTDbnp34GFuakARtj2Q/upXid3Q0U00VQpLvQWuNLIBgguHRNAV2', '2', 1, 0, 0, NULL, '2025-09-21 13:29:37', '2025-09-21 13:29:37');
+INSERT INTO `user` VALUES (2760, 'Siti Nur Istianingsih', '0005', '$2y$10$wnVbItToiIjmypgueWkf8eVQcjDdQpLlY/UNLPxkDpc2QJ1nv4ZRu', '2', 1, 0, 0, NULL, '2025-09-21 13:29:37', '2025-09-21 13:29:37');
+INSERT INTO `user` VALUES (2761, 'Wisnu Aditya Kurniawan', '0010', '$2y$10$Nvf0TYKA9wu4PNx0oGhWe.eIVC0V5c5M9nOdI8pkIhEimlvfuliuy', '2', 1, 0, 0, NULL, '2025-09-21 13:29:37', '2025-09-21 13:29:37');
+INSERT INTO `user` VALUES (2762, 'Wiwik Masrofah', '0018', '$2y$10$2X6k3FMMqP7.FWoyUr1RHeb3mwBEgoaWrlgYmAPywkGKHMTxy1/Xu', '2', 1, 0, 0, NULL, '2025-09-21 13:29:37', '2025-09-21 13:29:37');
+INSERT INTO `user` VALUES (2763, 'Zainal Arifin', '0009', '$2y$10$yqXetA7LD0ZUxK3.dqPz/e2ElPy2I.TYfhXPrFcxtrz6eLoeeALDi', '2', 1, 0, 0, NULL, '2025-09-21 13:29:38', '2025-09-21 13:29:38');
+INSERT INTO `user` VALUES (2764, 'Zuhrotul Titik Khotimah', '0028', '$2y$10$pBE.kgP2CG2QLnbphYFvpurTFWeAiwY3g42Xe.fHhOalqbAxPPyTi', '2', 1, 0, 0, NULL, '2025-09-21 13:29:38', '2025-09-21 13:29:38');
+INSERT INTO `user` VALUES (2765, 'Elva Alvi Khoiriyah', '0039', '$2y$10$W22ggu5qadaEk9wnjdPO1udWFdh5E1HzMMIshxxjei.wPo4sIgePK', '2', 1, 0, 0, NULL, '2025-09-21 13:29:38', '2025-09-21 13:29:38');
+INSERT INTO `user` VALUES (2766, 'Uji Usa Aisyiyah', '0042', '$2y$10$ILTMGJ2PbgadT.5NY9QXu.JN4zEj1VjEeEZsNe2CygPaNIwsvvDP6', '2', 1, 0, 0, NULL, '2025-09-21 13:29:38', '2025-09-21 13:29:38');
+INSERT INTO `user` VALUES (2767, 'Nur Fathin Afifah', '0043', '$2y$10$gE.3oVvwwWsPlyZlyRGbnuYpVk/mrBqupEGc4xOkX.XWph6FkTfdm', '2', 1, 0, 0, NULL, '2025-09-21 13:29:38', '2025-09-21 13:29:38');
+INSERT INTO `user` VALUES (2768, 'Ziyanaddini Qurrota A\'yun', '0044', '$2y$10$MGh2rWGsyTAqTnZmk5jWc.b5W2.QJUU.XSvtQEkx2lK/ntplIvvCG', '2', 1, 0, 0, NULL, '2025-09-21 13:29:38', '2025-09-21 13:29:38');
+INSERT INTO `user` VALUES (2769, 'Kusnadi', '0033', '$2y$10$gEaJ.vM0Z3TbA4lhU6ZitebvDIOYyqiYVEmbTiY5GjjbqBKVmqioO', '2', 1, 0, 0, NULL, '2025-09-21 13:29:38', '2025-09-21 13:29:38');
+INSERT INTO `user` VALUES (2770, 'ALI FAUZI', '0045', '$2y$10$Hll.gV66jn0VARrFoXNvC.wtikh52mQJwBXQcdqdctcmgKi8b2y2u', '2', 1, 0, 0, NULL, '2025-09-21 13:29:38', '2025-09-21 13:29:38');
+INSERT INTO `user` VALUES (2771, 'Awwalus Saadah', '0046', '$2y$10$cEzB716o.eRH7Q.TtcU5gecoIPIvBhnG1YNAPbpeSkHgrryVXZ07S', '2', 1, 0, 0, NULL, '2025-09-21 13:29:39', '2025-09-21 13:29:39');
+INSERT INTO `user` VALUES (2772, 'FARIHATUR ROSYIDAH', '0047', '$2y$10$M1X3APaCXcMv6eY3oRm6yOE6tZ9tl4Un0VPOQkf9VJcIbJAOO8kbG', '2', 1, 0, 0, NULL, '2025-09-21 13:29:39', '2025-09-21 13:29:39');
+INSERT INTO `user` VALUES (2773, 'Habib Mahrus', '0048', '$2y$10$6VxAM0lclql/nafEgS4X8uDJA./N5IluOaPxtCtFRy.tAoFLAJId2', '2', 1, 0, 0, NULL, '2025-09-21 13:29:39', '2025-09-21 13:29:39');
+INSERT INTO `user` VALUES (2774, 'HIMATUS SYARIFAH', '0049', '$2y$10$UTslFfW84thLIWrct5Np7esAzxsMfnOHENNyimf/uUVNFQcmjrv2u', '2', 1, 0, 0, NULL, '2025-09-21 13:29:39', '2025-09-21 13:29:39');
+INSERT INTO `user` VALUES (2775, 'IMANULLAH ALVIN NAZARUDDIN', '0050', '$2y$10$Y163EscO4IwsvMvLNDVJUuTyXKAOyJvF4HZJTYIIptflHm6nIa4aG', '2', 1, 0, 0, NULL, '2025-09-21 13:29:39', '2025-09-21 13:29:39');
+INSERT INTO `user` VALUES (2776, 'Jamiati Mualifah', '0051', '$2y$10$EAZ4QSdJCMFLo.70RxUQHONMYo8gOEszwZ.NcetirkRO12nNZE5dC', '2', 1, 0, 0, NULL, '2025-09-21 13:29:39', '2025-09-21 13:29:39');
+INSERT INTO `user` VALUES (2777, 'LISTARI ISMAHANI', '0052', '$2y$10$e3Gb161ycSxRnIgMSWa3n.WFZ.fN3IiP/oZZJyd0WvwlHAXmK5LIW', '2', 1, 0, 0, NULL, '2025-09-21 13:29:39', '2025-09-21 13:29:39');
+INSERT INTO `user` VALUES (2778, 'Ma\'ruf Budi Utomo', '0053', '$2y$10$K8xIuD6TMPAqxWRw/kz8e.S8WZRhW6G4/xEzZlCsVWRUJ42WgUK3m', '2', 1, 0, 0, NULL, '2025-09-21 13:29:39', '2025-09-21 13:29:39');
+INSERT INTO `user` VALUES (2779, 'Pandi', '0054', '$2y$10$cDU5crjATpmHSQr7Rzo5SeUHOsWQTHtTkemVOmrblwyzxCZxQL5UG', '2', 1, 0, 0, NULL, '2025-09-21 13:29:40', '2025-09-21 13:29:40');
+INSERT INTO `user` VALUES (2780, 'ROUFUR ROHIM', '0055', '$2y$10$UluVv/CGNv7tNXC5CFqTvuc56JXW1.cSbUs0DDyF/7L4IzAqYFYxG', '2', 1, 0, 0, NULL, '2025-09-21 13:29:40', '2025-09-21 13:29:40');
+INSERT INTO `user` VALUES (2781, 'Sri Ekawati', '0056', '$2y$10$jAawJD2yzt0Bo3J3kWXJ8u07rsIVSHZDMtkpz/e3QOQvUt256koCa', '2', 1, 0, 0, NULL, '2025-09-21 13:29:40', '2025-09-21 13:29:40');
+INSERT INTO `user` VALUES (2782, 'ZAINUL ARIFIN', '0057', '$2y$10$OShIj.o4J6u66HynEDm1H.TRduyAIXXEyJSOTfQfZhNzzfWp0Z7ga', '2', 1, 0, 0, NULL, '2025-09-21 13:29:40', '2025-09-21 13:29:40');
+INSERT INTO `user` VALUES (2783, 'AFRINA MULIYANI', '3105395176', '$2y$10$T0/.HnrWKHOj8D5pcY5fjuVo5E9mkzBKu9vFy7rFSMaKuvF6Y.wQC', '3', 1, 0, 0, NULL, '2025-09-21 13:29:56', '2025-09-21 13:29:56');
+INSERT INTO `user` VALUES (2784, 'ALMIRAH ANINDYA SHOFIAH', '3106688293', '$2y$10$Xzrnr6ejMwV9UWCK7XQApeE0Y.hQV8LaAc/hEyi8KL/NM5EffrUbm', '3', 1, 0, 0, NULL, '2025-09-21 13:29:56', '2025-09-21 13:29:56');
+INSERT INTO `user` VALUES (2785, 'AMIRA RIHANA RAMADHANI', '0101610620', '$2y$10$0m6qJFoF55.//h24bwEtNOUP77RwNnk/6/A058zIYaHsFbfDXoBqG', '3', 1, 0, 0, NULL, '2025-09-21 13:29:56', '2025-09-21 13:29:56');
+INSERT INTO `user` VALUES (2786, 'ANANDA EKA SHAPUTRA', '0104865536', '$2y$10$prUHV/w3NVKp.NMMduIgjeLs1dYogJ9UF06wt4QyDsiYeUqdO3l1q', '3', 1, 0, 0, NULL, '2025-09-21 13:29:56', '2025-09-21 13:29:56');
+INSERT INTO `user` VALUES (2787, 'ANDIKA AGUS PRANATA', '3095064534', '$2y$10$3yJzKOtbXiVl.nCfLAFJY..IVmWPbCzocQ51JrEJASwrZfn3H7/iy', '3', 1, 0, 0, NULL, '2025-09-21 13:29:57', '2025-09-21 13:29:57');
+INSERT INTO `user` VALUES (2788, 'Angelina Rahmatul Lathifah', '0104804972', '$2y$10$0SbqYIBC3QqKsif6IiAGV.H5vmVm2xjYh1Ve1CBru/5cQ/zvGfw.e', '3', 1, 0, 0, NULL, '2025-09-21 13:29:57', '2025-09-21 13:29:57');
+INSERT INTO `user` VALUES (2789, 'ANGGUN LIVIANI', '0108641430', '$2y$10$WEaEeyl4wMQdF9NuR1I5nOTYq7lc9M62xdJvWQRlHj7EueyCXkQ8e', '3', 1, 0, 0, NULL, '2025-09-21 13:29:57', '2025-09-21 13:29:57');
+INSERT INTO `user` VALUES (2790, 'Annaya Salsabi\'il Zakiyah', '0103784357', '$2y$10$178RXvVoHO5srCiEofpkTOzZjFOm8x6/w1tSkdviW5G0lKmb/DgeW', '3', 1, 0, 0, NULL, '2025-09-21 13:29:57', '2025-09-21 13:29:57');
+INSERT INTO `user` VALUES (2791, 'APRILIYA MANISA FAUZIYA', '3100962450', '$2y$10$7BFgt0aHYN9bo6AX6mQKC.leMuPhc3NOBMSOgoJxCg6BHoolNMtLq', '3', 1, 0, 0, NULL, '2025-09-21 13:29:57', '2025-09-21 13:29:57');
+INSERT INTO `user` VALUES (2792, 'ATHALLAH HASSYA IZDIHAR GHAZALAH', '3100699734', '$2y$10$GebMr3nY6MrcKLJIpZI6ZOOe2ShEeIiPphfmCBbeBe0QCgRJmsJKe', '3', 1, 0, 0, NULL, '2025-09-21 13:29:57', '2025-09-21 13:29:57');
+INSERT INTO `user` VALUES (2793, 'AZRIL DWI DARMAWAN', '0098175189', '$2y$10$FzkKph2MLGFYsp/qptBqoeVbtYsPihaEXKQTyA/4Odq8hI6bw9K1C', '3', 1, 0, 0, NULL, '2025-09-21 13:29:57', '2025-09-21 13:29:57');
+INSERT INTO `user` VALUES (2794, 'BAGAS PUTRA', '0088274867', '$2y$10$h2ddBK1x64r9sfuJdT0rMOPIzMtNhKbVP4FMkIK.pG6WP4c1QQLvq', '3', 1, 0, 0, NULL, '2025-09-21 13:29:57', '2025-09-21 13:29:57');
+INSERT INTO `user` VALUES (2795, 'BAGUS PUTRA', '0081723867', '$2y$10$zmZtp/9s5bVFVJfnIcRznur4XBh/pl3zlDbSvyZWe3W7cZRG2lNYW', '3', 1, 0, 0, NULL, '2025-09-21 13:29:58', '2025-09-21 13:29:58');
+INSERT INTO `user` VALUES (2796, 'BENING AMALUNA HAYATUNNUFUS', '3095616331', '$2y$10$LQmbooNeIKunLvfnLCXkH.YdgD/s4S2vT7sXa87KAgnPBMRD0J8XS', '3', 1, 0, 0, NULL, '2025-09-21 13:29:58', '2025-09-21 13:29:58');
+INSERT INTO `user` VALUES (2797, 'CHERLYTA ANDHARA SEHREN', '3090258330', '$2y$10$d8BLAJy1o/yYBO9tnEHpkOuMh6h3km2dNxq4CmQToC6o0DKAQ7MIu', '3', 1, 0, 0, NULL, '2025-09-21 13:29:58', '2025-09-21 13:29:58');
+INSERT INTO `user` VALUES (2798, 'DZACKY CAHYA ADIANSYAH', '3091913664', '$2y$10$8oW4qp7Fd4EyToheUCUQ3.j7zvpFgGHKWXT3cqtagP8JrrF2hH2qO', '3', 1, 0, 0, NULL, '2025-09-21 13:29:58', '2025-09-21 13:29:58');
+INSERT INTO `user` VALUES (2799, 'FITA MARTHA SAFITRI', '3100108684', '$2y$10$YmbJPMT2N16/YoSHgm74SeXqIL4B2LpWAMiPIzGDmVocJmkBa9Jre', '3', 1, 0, 0, NULL, '2025-09-21 13:29:58', '2025-09-21 13:29:58');
+INSERT INTO `user` VALUES (2800, 'HAFIDZAH ULIL AZMI', '3102227872', '$2y$10$7golKpElcQaIyd8K4ppp8OQOW2gEk24B7sGqRx7laOQUScqfPBIYy', '3', 1, 0, 0, NULL, '2025-09-21 13:29:58', '2025-09-21 13:29:58');
+INSERT INTO `user` VALUES (2801, 'LISSA', '3097030202', '$2y$10$gaj92sjRtXMLPJRiJ6gkIeVaBZmcu.fqMKI/xEZN7q5Mhip0Q9yja', '3', 1, 0, 0, NULL, '2025-09-21 13:29:58', '2025-09-21 13:29:58');
+INSERT INTO `user` VALUES (2802, 'Manotri Aurel Valentin', '3091577546', '$2y$10$bGifNTiCgZFVM6bcVSdHjO441wXtv3Qa33AXz2XgUlUkXHqApAbiK', '3', 1, 0, 0, NULL, '2025-09-21 13:29:59', '2025-09-21 13:29:59');
+INSERT INTO `user` VALUES (2803, 'MUHAMMAD AZRIL NUR RAMADHAN', '3104401231', '$2y$10$ItyrUUElqGrNeYzyZjdJyemdo/sJfXHZkm/enFbTCxZUN0Pqzy2BC', '3', 1, 0, 0, NULL, '2025-09-21 13:29:59', '2025-09-21 13:29:59');
+INSERT INTO `user` VALUES (2804, 'MUHAMMAD RIZKY SYAH PUTRA', '0091360887', '$2y$10$oFLRmcOfvOIft3EHPYeAMeyOi5BojMc68z990NKeNpk8Qr4u7Uzh2', '3', 1, 0, 0, NULL, '2025-09-21 13:29:59', '2025-09-21 13:29:59');
+INSERT INTO `user` VALUES (2805, 'Mutiara Sasmitha', '0104164512', '$2y$10$1quH8D0jMic05rEUpmAqL.S46dWMue1AX5KtQgp4v0z6j7wz.8dm6', '3', 1, 0, 0, NULL, '2025-09-21 13:29:59', '2025-09-21 13:29:59');
+INSERT INTO `user` VALUES (2806, 'NAFILYA BUNGA SEPTIANI', '0106712438', '$2y$10$11y7niw9mLRu41Mx0XqwwObTUPxDd8.NeiJzwgtlWmAebNM8lD4qy', '3', 1, 0, 0, NULL, '2025-09-21 13:29:59', '2025-09-21 13:29:59');
+INSERT INTO `user` VALUES (2807, 'NARARIYA DYAH AYU MADYARATRI', '3093331599', '$2y$10$7GmgoF5B3AFk3fMh1Toqge42o6Uzhov44eO5s3gt77m79wVFDVAXW', '3', 1, 0, 0, NULL, '2025-09-21 13:29:59', '2025-09-21 13:29:59');
+INSERT INTO `user` VALUES (2808, 'NIA APRIL KHORNIAWATI', '3083012065', '$2y$10$K0Lh.2mcwUo8E1OyYT39vOdr0INh/hOhgPrgpD7fGmm0D7aXLzN6a', '3', 1, 0, 0, NULL, '2025-09-21 13:29:59', '2025-09-21 13:29:59');
+INSERT INTO `user` VALUES (2809, 'NISA DWI APRILIA', '3107469873', '$2y$10$bGR4lGJxUSClH9I.f8OOc.PpwTWGL.F4kCVvxiGaSLMEzk3ZGqVT6', '3', 1, 0, 0, NULL, '2025-09-21 13:29:59', '2025-09-21 13:29:59');
+INSERT INTO `user` VALUES (2810, 'Nouvan Awwalul Indie Wibbinugraha', '0091593360', '$2y$10$X18q07vG7VcRiJi/9UXtBewFMr20Gk.DjOUCCNQIKhhfqBNbNxNXu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:00', '2025-09-21 13:30:00');
+INSERT INTO `user` VALUES (2811, 'nur rafiif azhar', '3090161188', '$2y$10$ft96eacBjQGhSh2kHl/pse7/ANDEgFD3MUaNwrx6m.ZjiywYorNfW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:00', '2025-09-21 13:30:00');
+INSERT INTO `user` VALUES (2812, 'NUR SYAFIRA PUTRI AYU YUDISTIRA', '3107369560', '$2y$10$ZJ0V7VJJ9Gc3pPGmLH2rVuIo4zgrw9LMT9LuA7pmsFCWSWW4jd7dS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:00', '2025-09-21 13:30:00');
+INSERT INTO `user` VALUES (2813, 'ROFI`AH WAHYU EKA PRATIWI', '3107007830', '$2y$10$cfdfeMcco6zcdEMqkavuyuQcliZE8SkW4SUkrgd.W02I2r6s4CZA.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:00', '2025-09-21 13:30:00');
+INSERT INTO `user` VALUES (2814, 'ROHZITA NILAH AINI', '3099352447', '$2y$10$u/wGya.p7GB1YuErzyQy1uzKc3VKBzrWl1t0a01CHjuwdX.y6j2KS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:00', '2025-09-21 13:30:00');
+INSERT INTO `user` VALUES (2815, 'Shafila Indriani', '0097207691', '$2y$10$I4grSdlDWJm4nk2w0CGGL.YFTcaMeWI7/KmH5V0uncyPJM2kVHSgu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:00', '2025-09-21 13:30:00');
+INSERT INTO `user` VALUES (2816, 'SIVANA ARSIKA NOVITASARI', '3093072799', '$2y$10$NOJopY74fUymYxRQ5tRcX.AHIZM9rjRyC6Kw/SwkH.aJ1nHWmkpQ.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:00', '2025-09-21 13:30:00');
+INSERT INTO `user` VALUES (2817, 'Vera Ramadhani', '0101576921', '$2y$10$UnHJSxnrjWU9w2ZJalKlGOk5A9LBAysLZAvK.1.OdjuuX6sAFV.JO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:00', '2025-09-21 13:30:00');
+INSERT INTO `user` VALUES (2818, 'Wiwin Nur Aini', '0112492184', '$2y$10$ibv.GsXIbk17Y9dUj1h65u/1ikCEMeWzyGmbPDPwTiB.3vd.3/NFm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:01', '2025-09-21 13:30:01');
+INSERT INTO `user` VALUES (2819, 'AFIFATUL KAMALIN', '0104951696', '$2y$10$PYeV8m6pZ7zBOr11wQhTwO51MZerZ4rgiYiTfvj7fW2NMLt7Ttr6a', '3', 1, 0, 0, NULL, '2025-09-21 13:30:01', '2025-09-21 13:30:01');
+INSERT INTO `user` VALUES (2820, 'Alena Nur\'ain Oktavia', '0109688920', '$2y$10$dnVeaf79qQq5FH7t23WWrexTGXVKdqKUDw0HCAxzgA7bisY8uy/ym', '3', 1, 0, 0, NULL, '2025-09-21 13:30:01', '2025-09-21 13:30:01');
+INSERT INTO `user` VALUES (2821, 'Alyssa Hurin Mu\'fida', '0108794799', '$2y$10$YnTVs.QFZ8UC85Yy3HYpH.BvrDyuxrgM/yCit6sJu97Qqek//0M/q', '3', 1, 0, 0, NULL, '2025-09-21 13:30:01', '2025-09-21 13:30:01');
+INSERT INTO `user` VALUES (2822, 'AMELIATUS SHOLIKAH', '0096508879', '$2y$10$.q8qfNAH4DNtVRxjCnWYqOPQvMYD09KtiPjPoxNZ.FYcmp7OHp6Um', '3', 1, 0, 0, NULL, '2025-09-21 13:30:01', '2025-09-21 13:30:01');
+INSERT INTO `user` VALUES (2823, 'ARDANA SHAFRIANI MAHFUDZ PUTRI', '3100346134', '$2y$10$ZuWtD1n3VcOlOiHN8ArAyOpfBrz2HXIdguJCwemnhuMFnWLnFX3qS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:01', '2025-09-21 13:30:01');
+INSERT INTO `user` VALUES (2824, 'BUNGA MUSTIKA NASSYABILLAH', '0107389046', '$2y$10$5EyWRV763Wg9mY2TP3hipOFv/IMRy/zBnSyBlmhstyQL4.jae656y', '3', 1, 0, 0, NULL, '2025-09-21 13:30:01', '2025-09-21 13:30:01');
+INSERT INTO `user` VALUES (2825, 'CAHYA KAMILA RAMADHANI', '0108231553', '$2y$10$rB77.m4uuyc0sgrWtndgEury4JXJXY6IvrWMWnQE08LtNcOcHQJRS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:01', '2025-09-21 13:30:01');
+INSERT INTO `user` VALUES (2826, 'DINDA SILVIA RAMADHANI', '0092580286', '$2y$10$fqEEy46m4MXE5dnuFSzSI.JjUMb./kgBmh/na3PUNUCzR84aPz7oi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:02', '2025-09-21 13:30:02');
+INSERT INTO `user` VALUES (2827, 'ERINNA APRIL LIYANTIKA', '3094184599', '$2y$10$khAtKsvBLp3rl6NJkZzGKO4tSC3LdZprTfn8qbOl7/bjexHV/AsnK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:02', '2025-09-21 13:30:02');
+INSERT INTO `user` VALUES (2828, 'FEBRIYANTI', '3088866661', '$2y$10$.fHrCGUvCks1LQaoluihtOFiVs6FxIt6LvcCcgqceVE2fo1oVOyxi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:02', '2025-09-21 13:30:02');
+INSERT INTO `user` VALUES (2829, 'IFLAKHATUL TSALIS', '0096023090', '$2y$10$zVJ1kFDmoDDHYbS4E2up0e.pkOzD3I4Mu.yqQl2JEU.NB2tEOIpXO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:02', '2025-09-21 13:30:02');
+INSERT INTO `user` VALUES (2830, 'KAMALA RAMADHANI', '3102585901', '$2y$10$SakhK2OtkEEYepddQjisy.CHjf6gerXyd3qftXSs6o/nI/X8sYTFW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:02', '2025-09-21 13:30:02');
+INSERT INTO `user` VALUES (2831, 'Mia Vinnata', '0107417974', '$2y$10$avcEYcGW70hC9gX0qMZUHu1Ey0kunvLkxQWMCsKeTlLe4L9wnl5EK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:02', '2025-09-21 13:30:02');
+INSERT INTO `user` VALUES (2832, 'MOH. ZADID ROSYIDI', '0104217377', '$2y$10$X4oAj8PfEa8J4r4.J8oNQuvAK8aXUlNvzzjD/1zlcq/mvPk8FqPaK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:02', '2025-09-21 13:30:02');
+INSERT INTO `user` VALUES (2833, 'NUR A`IDAH FITRIYANI', '3095598469', '$2y$10$xkd4uvpsZm1lKIlhinOw2.x6APlGH1sdoobAUb3jIdhtFZs8xUdQu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:02', '2025-09-21 13:30:02');
+INSERT INTO `user` VALUES (2834, 'RIHAADATUL `AISYA', '3106059166', '$2y$10$xt9DJD7lmCXDgZT0g/CufeH.pB7gzT5.45qE7E6Pk.C9..kUBYhK2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:03', '2025-09-21 13:30:03');
+INSERT INTO `user` VALUES (2835, 'Sholihatul Muna', '0094707059', '$2y$10$.s3UHe.zSgGkca8fvmNhxez1q7pVVfpGCCxYWYmZPQIl0VUPUXKhO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:03', '2025-09-21 13:30:03');
+INSERT INTO `user` VALUES (2836, 'SINTA ANA BILLA', '0098870694', '$2y$10$DjnjNFXE.HZ4XGRZL8R.Dum8qB2R9hhtiPFRpEZmm2HMF5Qu6MoPK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:03', '2025-09-21 13:30:03');
+INSERT INTO `user` VALUES (2837, 'SUSMITHA', '0102271911', '$2y$10$m5glDglDyEQw5zSCIMwdnudHrV5oUagZlpUhkh5pR6L.l3CUR.WeO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:03', '2025-09-21 13:30:03');
+INSERT INTO `user` VALUES (2838, 'Syifa\' Naura\' Ramadhani', '0102869308', '$2y$10$SDGXBRiSQ/P9vIfnx4ODRO4dDylSggm0.OiohEqU1ykkk8x74aReq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:03', '2025-09-21 13:30:03');
+INSERT INTO `user` VALUES (2839, 'YETI AKTAVIA PUTRI', '0093067804', '$2y$10$CE6uDStGRSxbXEwlRJ0ci.exHQ52kqYkQdzv5pAJVKXOih3/yY5Ji', '3', 1, 0, 0, NULL, '2025-09-21 13:30:03', '2025-09-21 13:30:03');
+INSERT INTO `user` VALUES (2840, 'Agil syawalul Dwinata', '0099153381', '$2y$10$PJpdNXsUWevKldN1cQswYe0Q.sj2GUV545gwDoHIUuF7e6j8otpai', '3', 1, 0, 0, NULL, '2025-09-21 13:30:03', '2025-09-21 13:30:03');
+INSERT INTO `user` VALUES (2841, 'ALIYANI OKTAVIA SULISTYOWATI', '0093831410', '$2y$10$QwycEk/rnS/oRqdC.sgrsuRiW3DApMOEENnkfgIbg5QQEWo6RfIB2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:03', '2025-09-21 13:30:03');
+INSERT INTO `user` VALUES (2842, 'AMANDA AURELA JOVYANI', '0105438410', '$2y$10$nUK2Q/tgBZBRwrnIBFVEM..BJUYVgd.3je/RldcpeSfEvEzu.5XPa', '3', 1, 0, 0, NULL, '2025-09-21 13:30:04', '2025-09-21 13:30:04');
+INSERT INTO `user` VALUES (2843, 'ANJANI SERA AULIYAH SILFANA', '3095555221', '$2y$10$h1NpROvU8iMyAWBrXS0gxeAAgWWpG3d3O/8YPwkU12pAA8bXfAk/q', '3', 1, 0, 0, NULL, '2025-09-21 13:30:04', '2025-09-21 13:30:04');
+INSERT INTO `user` VALUES (2844, 'ARITA NAWANG WULAN', '0104745560', '$2y$10$lXOahMiR0zKd5s6c74Edm.3k8dWPZukRj0nZikO8ZZNBpnIncxqIS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:04', '2025-09-21 13:30:04');
+INSERT INTO `user` VALUES (2845, 'AULIA MUTIA RAHMA PUTRI', '3091471265', '$2y$10$hrtLMSXDKwpIY8xZJIGBQe2GW2cDr9VLhzq2L0HfK283Rcm./5yaG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:04', '2025-09-21 13:30:04');
+INSERT INTO `user` VALUES (2846, 'Carlli Miftakhul Ni\'am', '0102826549', '$2y$10$J8b4PTU3vxR3D46wVjZqQ.mnEolShNKdrPudnKPzPFT.pJGX8PtLe', '3', 1, 0, 0, NULL, '2025-09-21 13:30:04', '2025-09-21 13:30:04');
+INSERT INTO `user` VALUES (2847, 'Dewi Nur Aisyah', '0094764357', '$2y$10$LePY/iAyfH9OKf/oZLovBOP2Ctnd6h.sy7AUeNsZLWa0L5a9TjhwW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:04', '2025-09-21 13:30:04');
+INSERT INTO `user` VALUES (2848, 'DINA SRI MULYANI', '3109052329', '$2y$10$kP2jTtyYD4jsxkdrEweYPe0wwDsZyZOw.j6Vj.jI7jakRboTkZoRC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:04', '2025-09-21 13:30:04');
+INSERT INTO `user` VALUES (2849, 'DINI NAURA PUTRI', '0099280210', '$2y$10$F0Xygonz4UQ7ibq2QgS6Xe1UyVrWpanfViAqMrtXAhBVOms5jLBhC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:04', '2025-09-21 13:30:04');
+INSERT INTO `user` VALUES (2850, 'DWI ANJANI', '3100696049', '$2y$10$HwEbAuG/nEyMRILahr1hDOzykGvc0rzImd77sWFHlCTn.xOBFsCyi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:05', '2025-09-21 13:30:05');
+INSERT INTO `user` VALUES (2851, 'FARAH NAZWA NUR BALQIS', '3102489020', '$2y$10$/RFYAVH6MkSCUurnIwdGD.IBA/VP6ogWdPL0vEalLMIQh/Ymvr4qS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:05', '2025-09-21 13:30:05');
+INSERT INTO `user` VALUES (2852, 'Fatih Arrozaq Nugrahi', '3107019788', '$2y$10$A53wCgULT5kfuHA/exFWMemWma9Oevu/b6vKh5az.VRzwMZj8T4cW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:05', '2025-09-21 13:30:05');
+INSERT INTO `user` VALUES (2853, 'Feby Hendarto', '0096391427', '$2y$10$Pdb4/l0JgJh7scAJDniJpe9oyDQvh3RARjDK0Off67wxiBrIqh1d2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:05', '2025-09-21 13:30:05');
+INSERT INTO `user` VALUES (2854, 'GHUFAN ALIMUKTI', '3098324732', '$2y$10$PMOgUciRPJu9iOuP4SNdUO0eWpTxE0ROhdpINaePOUCnCG.tGP.ZO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:05', '2025-09-21 13:30:05');
+INSERT INTO `user` VALUES (2855, 'INDAH PURNAMA CAHYANI', '0107631220', '$2y$10$3oeRBuh9AByrrh5XPK0TRu.QKxRzKOAYydQJKbl8TWbTsghfsuMhS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:05', '2025-09-21 13:30:05');
+INSERT INTO `user` VALUES (2856, 'IQROMATUL UMMAH', '3106912687', '$2y$10$Nh2qBSDiqr1pPeGTZfnANOsIa5h/neXlXIuH/MCkwz1TSxVxdOagi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:05', '2025-09-21 13:30:05');
+INSERT INTO `user` VALUES (2857, 'ISABELLA PUTRI SENTOSA', '0098481676', '$2y$10$2y0xM25RpTXJSFtKrIeqL.3oTvQjgLkAxl7LBXAXN0YAl6p7eCE5y', '3', 1, 0, 0, NULL, '2025-09-21 13:30:05', '2025-09-21 13:30:05');
+INSERT INTO `user` VALUES (2858, 'Leni Oktadiana', '0098677002', '$2y$10$.czfvAUif4lmiULq1HqSUO6C1wgajwShrbMCiUq.NkJNZsaXbZLi6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:06', '2025-09-21 13:30:06');
+INSERT INTO `user` VALUES (2859, 'LIDIYA NADINDA PUTRI', '0102933663', '$2y$10$AW61.aKLHbCvRy62w8cfwenzoeScVga6xxGsAHtzMfhzArsf90RDm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:06', '2025-09-21 13:30:06');
+INSERT INTO `user` VALUES (2860, 'MAHA RAHMAN AFDHAL SUTAN TAHAR', '0091040342', '$2y$10$nFjTWWaC8lGM0vtJ2U6iNOEMA1eAsOhQvzz.DMpLFhkwTE6c0tptK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:06', '2025-09-21 13:30:06');
+INSERT INTO `user` VALUES (2861, 'MAISIE PUTRI ADENA', '3109086883', '$2y$10$qs2hKqI3vQ.ChpZnOaQrOexdvJqF4KW2rlJCRtGAabiiw1sH3aqtC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:06', '2025-09-21 13:30:06');
+INSERT INTO `user` VALUES (2862, 'MARSYAH SYAFIQAH NUR AQILAH', '3105664710', '$2y$10$ulPAAbl8qIgOLtnaTcS7yOR2lFqC9yYx/bPiZgfCAYNw8XqCLazOu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:06', '2025-09-21 13:30:06');
+INSERT INTO `user` VALUES (2863, 'MOH. FADHIL ZACHARYA', '0101490841', '$2y$10$zDLcPhDR1OYD3aLxkrWP..q7p1rMv0uVzSuGLt1YTyl6mgSRXqIkG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:06', '2025-09-21 13:30:06');
+INSERT INTO `user` VALUES (2864, 'MUHAMAD FAQIHUDDIN', '3099822239', '$2y$10$TNWAmzJYqHLNK8WckuFoO.8fFUe7tx0wVTX3zG2S5wanjmHV15Y7S', '3', 1, 0, 0, NULL, '2025-09-21 13:30:06', '2025-09-21 13:30:06');
+INSERT INTO `user` VALUES (2865, 'MUHAMMAD ZALDY RAMADHAN', '3106952375', '$2y$10$KM5Z2gGTKDxZK6DYI5v8DuDXBFWynU0k5eb83CwPCcriyYw5potfS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:06', '2025-09-21 13:30:06');
+INSERT INTO `user` VALUES (2866, 'NABILA FARAH AZIZAH', '0091195574', '$2y$10$8GyaDoPgNvPn1SSKgkmKEO0hSZO37B/r./aVss56R199nDdT3p.wS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:07', '2025-09-21 13:30:07');
+INSERT INTO `user` VALUES (2867, 'NADIRA ZAKAUHA', '3096885437', '$2y$10$y5yuoRwT.ja.9IQPTC6sT.99dkTBiZgbTdwqCbIZDKAJWJoH7XJp.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:07', '2025-09-21 13:30:07');
+INSERT INTO `user` VALUES (2868, 'NAVIRA JIHAN AL FA`YS', '3109377602', '$2y$10$lXsMJVmV43qRRA.gNsbub.21iK7BGsnTswRDI/qNiwWv6YPcFFxhO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:07', '2025-09-21 13:30:07');
+INSERT INTO `user` VALUES (2869, 'NIA AYU CAHYANI', '3109264730', '$2y$10$acnaUDdKPNimJGg3PFW1FekAbynNaXYySxjaCrtMDZC8RcRGkT.Su', '3', 1, 0, 0, NULL, '2025-09-21 13:30:07', '2025-09-21 13:30:07');
+INSERT INTO `user` VALUES (2870, 'NOOR FADILA', '3095709886', '$2y$10$aq8YkGVSe5hCMlBbT5ghTO/SwNOwdToSemF6doeT6jWPOeLHU9m3C', '3', 1, 0, 0, NULL, '2025-09-21 13:30:07', '2025-09-21 13:30:07');
+INSERT INTO `user` VALUES (2871, 'Rafa Adhwa Yudiansyah', '3098566245', '$2y$10$i2zNwwtlBGnB4/r5tnm8Vu1HoZR8/tbulfdRO8cLDwXIw6bUIgG.6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:07', '2025-09-21 13:30:07');
+INSERT INTO `user` VALUES (2872, 'Riris Dwi Ariyanti', '0104286319', '$2y$10$O.io9EsEFHKRBHL3maXHaeIZf/OoZfc3vHRUKn7JPTBTvNZvSDpfa', '3', 1, 0, 0, NULL, '2025-09-21 13:30:07', '2025-09-21 13:30:07');
+INSERT INTO `user` VALUES (2873, 'ZAIDAN ARGA NATHA', '3106161768', '$2y$10$xArRkoMAy6ojgK7t6qfYJO3vixLT.6VapLJTxrwnnUe78NkNhyDpO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:07', '2025-09-21 13:30:07');
+INSERT INTO `user` VALUES (2874, 'Zesiana Nur Anisa', '0108151137', '$2y$10$cRUr0X.vuJxkw3D270Dq2OQZvPiPS0ShzBPSFOGg5aUyYGFmC1MLW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:08', '2025-09-21 13:30:08');
+INSERT INTO `user` VALUES (2875, 'AHMAD SABIQ BAIHAQI', '3107512075', '$2y$10$L0cwN1d8NZAM6PsZDUh3IuHnb59qkdZ1VSq9iPcJbhzruPM8rbUoO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:08', '2025-09-21 13:30:08');
+INSERT INTO `user` VALUES (2876, 'ain amara', '3104616373', '$2y$10$VJPyZw7QfhMpoAOzuXVn4uWmAcOVlsWT5eJuCUrieRwG7Xie.unwe', '3', 1, 0, 0, NULL, '2025-09-21 13:30:08', '2025-09-21 13:30:08');
+INSERT INTO `user` VALUES (2877, 'AISYAH SAFADHA', '3102736488', '$2y$10$/vCcrfTc4pn35pUgFXt98.o8CVdQuUAKdc/.cq0lqX9kt2B9NgtLi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:08', '2025-09-21 13:30:08');
+INSERT INTO `user` VALUES (2878, 'Alvandry Sebastian Dyonka', '0093766788', '$2y$10$KDu5QT.fRw5y8XLnb7sTwO6J6hDvIncsICQg6e1pEyfTQAYERGQOa', '3', 1, 0, 0, NULL, '2025-09-21 13:30:08', '2025-09-21 13:30:08');
+INSERT INTO `user` VALUES (2879, 'AURA ANDARA RISNAWATI', '0108134368', '$2y$10$qoqtTUSm.7wuRtlV.8m0FO45iO5wt.XLCCOEsn9cBe11LUe5UqLAy', '3', 1, 0, 0, NULL, '2025-09-21 13:30:08', '2025-09-21 13:30:08');
+INSERT INTO `user` VALUES (2880, 'BUNGA PERMATASARI', '0096704049', '$2y$10$U8ofaIZopeDNxyM3SLQ0OOkLnqa8wH1k5Xyc/LqjC/Ybu3AcXwdQi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:08', '2025-09-21 13:30:08');
+INSERT INTO `user` VALUES (2881, 'Dewi Azura Putri', '0099584226', '$2y$10$b5WEmV14T.vtfllMDdAOROMWoZ.4rOjVQB5oLDUtJybb8SRVt22wG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:08', '2025-09-21 13:30:08');
+INSERT INTO `user` VALUES (2882, 'DWI PRASETYO PUTRA', '0084649754', '$2y$10$SVWwvYJjfyJ9orPIm.e6WuZpSf.CfrVakBICHpOOn5Thpknqbnht6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:09', '2025-09-21 13:30:09');
+INSERT INTO `user` VALUES (2883, 'Fahri Achmad Salam', '3104663086', '$2y$10$YUgvjeEa3JzlzOPe/tdP2eksGgHhuSBIkUVHfTLnEoBIiD32yuIx6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:09', '2025-09-21 13:30:09');
+INSERT INTO `user` VALUES (2884, 'GALANG PRAYOGA', '0104125997', '$2y$10$DqDN85dqT/o8h6T.x3infe3NwweN4XXHjofLuN.i1v.WL7fQ7Wmm6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:09', '2025-09-21 13:30:09');
+INSERT INTO `user` VALUES (2885, 'GUNTUR MAULANA SAKTI', '0102608101', '$2y$10$gtGXkDE5VZBs80ANw0lA.e3ydskIEQyPkkTJRgAsWy5HJ7v0F/G6C', '3', 1, 0, 0, NULL, '2025-09-21 13:30:09', '2025-09-21 13:30:09');
+INSERT INTO `user` VALUES (2886, 'HABIBAH ZAFIRAH RAMADHANI', '3101450510', '$2y$10$S.jo1/uHP3.t2eebe7KyA.dL7f3cn.zgaCe4Tv0GNqaZvWstplfuS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:09', '2025-09-21 13:30:09');
+INSERT INTO `user` VALUES (2887, 'ICHA AMELIA', '3103083874', '$2y$10$99Vhpan8pSgrOcHehpsOdeyCHImH/6YuarHFuKfnfBphA58.d0rPu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:09', '2025-09-21 13:30:09');
+INSERT INTO `user` VALUES (2888, 'MOCH. MILHAN AL-BASYAR', '0106699421', '$2y$10$tIaUsMZQ9CKB6xstYfAznO0y0d.rglY6uHje7SAZl3rDtHHl7S6Aa', '3', 1, 0, 0, NULL, '2025-09-21 13:30:09', '2025-09-21 13:30:09');
+INSERT INTO `user` VALUES (2889, 'MOH. SYABIL AUFA ANWAR', '3107751377', '$2y$10$BTK4uNEdo7RkcFTCi05NkuLkuy3k92JXOe.42NVR0.GzGbB2amzFe', '3', 1, 0, 0, NULL, '2025-09-21 13:30:09', '2025-09-21 13:30:09');
+INSERT INTO `user` VALUES (2890, 'Mohammad Abdul Aziz', '0107755263', '$2y$10$nc9Cu1KR8/4eIjdaLbA0SeMGuJhcYMaSqEsSJ4Zzw8WXdfj1DnRaG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:10', '2025-09-21 13:30:10');
+INSERT INTO `user` VALUES (2891, 'MUHAMMAD FERIZKO REINADI', '0097685074', '$2y$10$WTnOAjv/IiOxGfn8A1EJPeOUgfWX20Zlj1Ch1QqW0nX4AfkT2VYnW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:10', '2025-09-21 13:30:10');
+INSERT INTO `user` VALUES (2892, 'NEFDITAMA MELANIE PUTRI', '3090910901', '$2y$10$n23o/.kEecU.GHTfLI2fDuhI7u70s6mbiEWQ2SlraAUD6AoaTc1e6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:10', '2025-09-21 13:30:10');
+INSERT INTO `user` VALUES (2893, 'NENI SESKIA MANDANI', '0097487445', '$2y$10$jwl6FzQs3IUNWv3c5CfPEuOoJKgxqRahwP1BLDhs5tlZ14P3oFraW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:10', '2025-09-21 13:30:10');
+INSERT INTO `user` VALUES (2894, 'Nora Daniesh Efendi', '0097228851', '$2y$10$eqtFgoxipaDEqvnv.dtq4u6/FLGux1qsQUpizraqt3PqD7sI.Qo36', '3', 1, 0, 0, NULL, '2025-09-21 13:30:10', '2025-09-21 13:30:10');
+INSERT INTO `user` VALUES (2895, 'Nur Ainnus Sholikah', '0092690899', '$2y$10$oryOZK6C40oqNlsMrzQiCuCR2BQgZUaf0WFB0SCHOMe78IuM9vyIO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:10', '2025-09-21 13:30:10');
+INSERT INTO `user` VALUES (2896, 'NUR LAILY MAGHFIROTIN FARIDA', '3104258962', '$2y$10$FiQl1ejViQKWq7gWcyQjNenHt3Qh.14E.SHgMld0Sv.Y8i2v1QL7i', '3', 1, 0, 0, NULL, '2025-09-21 13:30:10', '2025-09-21 13:30:10');
+INSERT INTO `user` VALUES (2897, 'NUR NADHIVA AFNI PUTRI PRATAMA', '0106212519', '$2y$10$XEKSakuh3XgZY7TzerWxW.ysfnt66aEPF/TFwOZ4/swNRjm.HtFKC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:10', '2025-09-21 13:30:10');
+INSERT INTO `user` VALUES (2898, 'NURMA OLIYANA', '0086260688', '$2y$10$ryAFwFOomVo4gP/deLMAE.7AVUhjXlPk2/43OTK3MD5DzhRDD.cmG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:11', '2025-09-21 13:30:11');
+INSERT INTO `user` VALUES (2899, 'NURUL FATIHA', '0113644994', '$2y$10$PiiH/XUMD89e8FYsqsaHiuDcwG7m.hlBUwyIHYOyrY7RkJL5fh8aq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:11', '2025-09-21 13:30:11');
+INSERT INTO `user` VALUES (2900, 'Rabitha Belva Sabiya', '0106560598', '$2y$10$BBft8foJMvySBPj/cTBVGOAHmklEG4It8ta2yOTHw6YNzgF54ydSW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:11', '2025-09-21 13:30:11');
+INSERT INTO `user` VALUES (2901, 'RAFEYFA ASYLA DHIYAUULHAQ', '0105667989', '$2y$10$cQcqeNe20q6jSVCuLL5RNu13hUzZ7CsjZxEU9FxC9EO1FfuuznUa.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:11', '2025-09-21 13:30:11');
+INSERT INTO `user` VALUES (2902, 'RAHMA MELATI PUTRI', '0098767353', '$2y$10$O6qmz7etCCq7nOR0DkDodOCtBFb6GLP3y.Mzhu/Hg8qLl3sJUF4Se', '3', 1, 0, 0, NULL, '2025-09-21 13:30:11', '2025-09-21 13:30:11');
+INSERT INTO `user` VALUES (2903, 'ROMITA KHANZA HUMAIRA', '0105277362', '$2y$10$Rxz6G5b59/OUtA1kjdFUz.4JBSqtdsftYQ8l8eZgB1trj67xxvRQO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:11', '2025-09-21 13:30:11');
+INSERT INTO `user` VALUES (2904, 'Safa\'atul Mufidah', '0101224310', '$2y$10$gRDDmZzWwAwWQEi8msS6A.hPmtn1W/FZtGpMXCYKj35DzxDbwjKGa', '3', 1, 0, 0, NULL, '2025-09-21 13:30:11', '2025-09-21 13:30:11');
+INSERT INTO `user` VALUES (2905, 'SALSA ASILAH KHUSNAH', '3096099507', '$2y$10$hR9kgJTmZ7TFrDoDYGTl5.aetSx9Fvfs1mdTIa7eHxHT.DLZITTke', '3', 1, 0, 0, NULL, '2025-09-21 13:30:11', '2025-09-21 13:30:11');
+INSERT INTO `user` VALUES (2906, 'Shelya Putri Olifya', '0103479601', '$2y$10$xoM4aFh5ZSK.AyYNwVhuAeEt7sHfvpkRWO/jQ.22Dc8zPHHPs9WBK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:12', '2025-09-21 13:30:12');
+INSERT INTO `user` VALUES (2907, 'TAFTARIZKA SILVIAHANA RAMADHANI', '0097150591', '$2y$10$w6x6LU/0MrmtTpxyxl5vJ.s8th3I949N/P/sgcdwuQopGCTgbJvky', '3', 1, 0, 0, NULL, '2025-09-21 13:30:12', '2025-09-21 13:30:12');
+INSERT INTO `user` VALUES (2908, 'THUFAILLAH SHOBIKHAH', '3093023056', '$2y$10$qQlYgrPWaFsW/hREDOmqZeQtUFWGXgTTL61bVxFTctt2Q1uaqppY6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:12', '2025-09-21 13:30:12');
+INSERT INTO `user` VALUES (2909, 'VINO RIZKI ALFIANSYAH', '3105874926', '$2y$10$vW/Ml8Wb8yo/pm5pBFBLO.U0lMwBoh.vBZyv0/ZCXSAPXWo1AKqoC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:12', '2025-09-21 13:30:12');
+INSERT INTO `user` VALUES (2910, 'ADIT IRWANSYAH ROMADHONI', '0081303024', '$2y$10$zA4F6ANdAVpgpd0hFiJq9el.y4kMWOO2SA3teqMkAKz/kZtWsIIte', '3', 1, 0, 0, NULL, '2025-09-21 13:30:12', '2025-09-21 13:30:12');
+INSERT INTO `user` VALUES (2911, 'AGIL ZIYAD PRATAMA', '3105525090', '$2y$10$Pklf.P23FqM1KCY17dPk6uLqQNdCPq87g6hHN0AJPHbWNgHQ.VikW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:12', '2025-09-21 13:30:12');
+INSERT INTO `user` VALUES (2912, 'AHMAD ABU YASID', '0109536086', '$2y$10$YOQpvX9d/bWpnhmR1CAi7eBpa3lMElVlTbjgj7TfJ.GMG/Ssd90cy', '3', 1, 0, 0, NULL, '2025-09-21 13:30:12', '2025-09-21 13:30:12');
+INSERT INTO `user` VALUES (2913, 'Ahmad Belano Septiawan', '0098192300', '$2y$10$Y/9Li.9eFxTwopmB1liYiu5bNwu6QbnXuVHA6eB/pHPvZvNqNBToK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:12', '2025-09-21 13:30:12');
+INSERT INTO `user` VALUES (2914, 'AHMAD FATHIR AL HAQIQI', '0097498119', '$2y$10$xqGhNkfOUlQy51G59URH2OyE1DGavaHMz5xsLMiTr8c.5np5xWMEq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:13', '2025-09-21 13:30:13');
+INSERT INTO `user` VALUES (2915, 'AHMAD FRENDI HARMANSYAH', '3100353931', '$2y$10$og.BVNMR0xHHlM.V/5bDLuMiV0OH8GqPIldcMuWWEnuuocbrSzaA6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:13', '2025-09-21 13:30:13');
+INSERT INTO `user` VALUES (2916, 'AHMAD HANIF', '0108682860', '$2y$10$D31ZUk5WUOpgxTKCATm77uYgJCj1awzynXtMsUXU9MK2Ny8qN3.Ka', '3', 1, 0, 0, NULL, '2025-09-21 13:30:13', '2025-09-21 13:30:13');
+INSERT INTO `user` VALUES (2917, 'Ahmad Putra Nur Alviansyah', '0108773769', '$2y$10$Mn0W2YLTnEXG4h4AZxkrledgBeFealBY47thiwx3Tf8ATHuR/OWgS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:13', '2025-09-21 13:30:13');
+INSERT INTO `user` VALUES (2918, 'Ahmad Subagas', '0108830326', '$2y$10$uQNs9e3xwILQA1ANvjWANOVpla0ecgfy7cX2BM4FGGD.a0ipNxGcy', '3', 1, 0, 0, NULL, '2025-09-21 13:30:13', '2025-09-21 13:30:13');
+INSERT INTO `user` VALUES (2919, 'Arif', '0082993846', '$2y$10$iRBC.sFLRMW09/6IjbB80eCHMrJWU8i.zHz5NCBu1HK/e7.FOq/NO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:13', '2025-09-21 13:30:13');
+INSERT INTO `user` VALUES (2920, 'Egi Slamet Nur Sholeh', '0102221674', '$2y$10$hktO1S5AN11i3B32PlD1reTc00wPky774/ZTl8stLCLQqkKTKCiE6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:13', '2025-09-21 13:30:13');
+INSERT INTO `user` VALUES (2921, 'erwin dwi cahyono', '3105186922', '$2y$10$KQ6.XRcM/YZeRqtk1BSA4.hco9JoRTeQKNqMn4BEQRwPzHXUc.5l.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:13', '2025-09-21 13:30:13');
+INSERT INTO `user` VALUES (2922, 'Fadhil Aiman Nazriel', '0108663942', '$2y$10$V6sp7ZL0K1Zl3bakvxdQ7OCrseIYy08N0If1vzGbOsm2ElcuTrDoW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:14', '2025-09-21 13:30:14');
+INSERT INTO `user` VALUES (2923, 'FEBRI OBYANSYAH', '0105954815', '$2y$10$eNoQyQT1lu3WRH5CPFDVXe60r6az0wgiHPJzV/AdLdi0CfeLAu6rS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:14', '2025-09-21 13:30:14');
+INSERT INTO `user` VALUES (2924, 'FIRDAUS AZZMI', '0095096047', '$2y$10$CDGhNjuVPSm5Bl3xlBmBiOijIVe43KEUqWAfipC1XxaUYvHkcM5ua', '3', 1, 0, 0, NULL, '2025-09-21 13:30:14', '2025-09-21 13:30:14');
+INSERT INTO `user` VALUES (2925, 'GIVRI PUTRA', '3103292139', '$2y$10$KkyVkW1VOljzgHXLcInI0.OZeyPhMiG.AQ/Lt8DB26MyglRk8u71m', '3', 1, 0, 0, NULL, '2025-09-21 13:30:14', '2025-09-21 13:30:14');
+INSERT INTO `user` VALUES (2926, 'HAIKAL KURNIAWAN', '0103848033', '$2y$10$Dwg5ZvpJ9dLa1LntLl7H...mn9/U4s2gmJENZ5pLgjvfLJ3T1.fZS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:14', '2025-09-21 13:30:14');
+INSERT INTO `user` VALUES (2927, 'Julian Sulton Aulia', '0091970092', '$2y$10$acqkUyXQMYEgL1Hm2Zri0usqcV2gcM/HCqzC0Uzms8FeoYjTnSVfi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:14', '2025-09-21 13:30:14');
+INSERT INTO `user` VALUES (2928, 'M. AZRIL ILHAM', '0109555412', '$2y$10$F4CR3RCzuxJKB7nH6p2BPeUgCcw43fiqnC77lI9nmQ6bubhgcJZgC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:14', '2025-09-21 13:30:14');
+INSERT INTO `user` VALUES (2929, 'MUHAMMAD AL FRIDHO SANTOSO', '0104517653', '$2y$10$MUzc1oEzvuJIxwNFDPcSe.11ACUSgojTr3Ytho3B4ZVVldKyDHV0K', '3', 1, 0, 0, NULL, '2025-09-21 13:30:14', '2025-09-21 13:30:14');
+INSERT INTO `user` VALUES (2930, 'MUHAMMAD AN\'NAFIK AQRI YANTO', '0109952143', '$2y$10$dFZYxsSS1GgtcGD3C17DlOa.LhOjxf.SJgHFTwKQ873m8MAyiQYey', '3', 1, 0, 0, NULL, '2025-09-21 13:30:15', '2025-09-21 13:30:15');
+INSERT INTO `user` VALUES (2931, 'MUHAMMAD DANIS', '3095964948', '$2y$10$EtPkn6kwkVPV5nOoJUhb6ui1H0QYr7Sq7WYj.VDQBJIwNHrYLli0e', '3', 1, 0, 0, NULL, '2025-09-21 13:30:15', '2025-09-21 13:30:15');
+INSERT INTO `user` VALUES (2932, 'MUHAMMAD FAWWAZ AZMY', '3108601439', '$2y$10$DbwOZ8rCjSfcpaT9Xqeu4uqbbyFEl.fA9Xl/EvfzhpCNxhzL.QNbu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:15', '2025-09-21 13:30:15');
+INSERT INTO `user` VALUES (2933, 'Muhammad Feriyanto', '3105353222', '$2y$10$qPraPz.vLlwbxGzHQodNCuFHJJ3HuaHppuw9VMdXTkYwB0W1g3CFG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:15', '2025-09-21 13:30:15');
+INSERT INTO `user` VALUES (2934, 'MUHAMMAD ROZIKIN', '0096200165', '$2y$10$pMGdXT6UBLpQY6W5kwBqQuVXvCi7V/ic2R1bcDyK77/3EPQq45dJC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:15', '2025-09-21 13:30:15');
+INSERT INTO `user` VALUES (2935, 'Muhammad Taufik Ridwan', '3096446294', '$2y$10$QELOwmQQBy4r9JvfFmexYehqbufnbpIy0D9dzwG0OwHAWpgFFdSZK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:15', '2025-09-21 13:30:15');
+INSERT INTO `user` VALUES (2936, 'Rawanda Maradit', '0108257865', '$2y$10$URUTxaY20ZcnQz7wTTg9muzv7DPLBgpByK8xUEu0sm3.ooLlqSZdS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:15', '2025-09-21 13:30:15');
+INSERT INTO `user` VALUES (2937, 'REVAN SHAIFUDIN', '0101225618', '$2y$10$TvrBvN/tfkeh8hiBYvf8iux5kBOBzOVeusvT/29p9rTJJ.8u46Dkq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:15', '2025-09-21 13:30:15');
+INSERT INTO `user` VALUES (2938, 'Ricko Fernando', '0096061037', '$2y$10$5MemMw3VQPT/3sF2qv5t/OLu3jAkLr.FismgfXYEeGz7Jroxzy1.a', '3', 1, 0, 0, NULL, '2025-09-21 13:30:16', '2025-09-21 13:30:16');
+INSERT INTO `user` VALUES (2939, 'SABRIAN RAFATAMA', '3107812584', '$2y$10$opM9PqHMbKP9gbYXRBP6H.aCX2pPdreYRx4nqVSFZXTpIXrLD9KIq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:16', '2025-09-21 13:30:16');
+INSERT INTO `user` VALUES (2940, 'Salman Al Farisi', '0106418927', '$2y$10$JpFt1so/E5EDyagubcbqo.fwMllx946hhAQmIotmcW3zO5gIOTdYS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:16', '2025-09-21 13:30:16');
+INSERT INTO `user` VALUES (2941, 'Satria Bagus Saputra', '3109366644', '$2y$10$dvmSzd6m5DTjTjeCWDtSuOvQz/NOXVaSHQ05s.tX9hE9iwTTv7ioi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:16', '2025-09-21 13:30:16');
+INSERT INTO `user` VALUES (2942, 'TRI DJIPTA FEBIAN', '0108092084', '$2y$10$.kHi9Z9NxDgGlKGtY7RG9ee1ncPjFXqr1dowE/lofiksK6JBN.lGG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:16', '2025-09-21 13:30:16');
+INSERT INTO `user` VALUES (2943, 'WAHYU PRASTYO', '0106336529', '$2y$10$lynRJKmLNcUpuMd3BzEw.OTAlXjK9wJF7d6gP4jwFt5.o5PKPpya.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:16', '2025-09-21 13:30:16');
+INSERT INTO `user` VALUES (2944, 'ZAFRYL AZLY', '0108128167', '$2y$10$vkviF6UMJSWxf5YpMrR/pOqNVxGOxls1zJnwgCZnmaVZd70LEPKdW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:16', '2025-09-21 13:30:16');
+INSERT INTO `user` VALUES (2945, 'AFIQ SYAHRUL RIYADIN', '3093377575', '$2y$10$bJSahK9/QXbqTXd56SPw8.8G9znOp9Qma/PLE8wJHtfg7YmKcs5cq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:16', '2025-09-21 13:30:16');
+INSERT INTO `user` VALUES (2946, 'Ahmad Akbar Ghifari', '0098979162', '$2y$10$UTNCFN4PBv8ipR36bihU7OsIgwmKiK.NCFUn98GVXQCuip4dAdLbK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:17', '2025-09-21 13:30:17');
+INSERT INTO `user` VALUES (2947, 'AHMAD NEVAN DWI SAPUTRA', '0105640352', '$2y$10$lwUcSAiWAQu1NaxM/NP2EuHZ3jtLFHowFan3zTcENjXCUOU.H4DV6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:17', '2025-09-21 13:30:17');
+INSERT INTO `user` VALUES (2948, 'Ahmad Ulil Al Bab', '0109741415', '$2y$10$DNpaTYVsonsRwRuwKYU32.v3H1Rf6pXc.WLSsIWUhjTihCsy4rC1C', '3', 1, 0, 0, NULL, '2025-09-21 13:30:17', '2025-09-21 13:30:17');
+INSERT INTO `user` VALUES (2949, 'Ameera Qurrotu Ain', '3102567281', '$2y$10$7P2kznoi0GepHJfIVp4UmeBD4tKZC/4XlDvYBF59VWtmlFRGtCgb6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:17', '2025-09-21 13:30:17');
+INSERT INTO `user` VALUES (2950, 'ARFAT SHANI', '0099183137', '$2y$10$TLlZCXg8oMaOTvJP9ExJ4OE16KlA/ELkV40CPnJ5W0v5pBc5e6Ei6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:17', '2025-09-21 13:30:17');
+INSERT INTO `user` VALUES (2951, 'AURA ALYA NUR ISLAMIYAH', '0099563416', '$2y$10$rAwyTR2nFE7AWK6oFgmUDOY5MEkSEM5xLzMcp5Ro5zGMfhMtwm3SK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:17', '2025-09-21 13:30:17');
+INSERT INTO `user` VALUES (2952, 'DAFFA RADITYA AL GHIFARI', '3100026008', '$2y$10$rB0R61J9HQPvAvpU.8aUB.aCVntHiYtlHcvBq..GAU.zF.nYo64c.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:17', '2025-09-21 13:30:17');
+INSERT INTO `user` VALUES (2953, 'DENNIS BAGUS SUTIAWAN', '0095970979', '$2y$10$OCn4J2StkXckULX4Z.JQUuWEzZbG65YcV.cKorOP2BMk3KW64WQO2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:17', '2025-09-21 13:30:17');
+INSERT INTO `user` VALUES (2954, 'FIRMAN NURUL ADNAIN', '0096852328', '$2y$10$.VPpQ9tD4/NHBFZ7KY5ZTOlE.ObwOHCkFF.lPdZx.P77x6wzSyCOm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:18', '2025-09-21 13:30:18');
+INSERT INTO `user` VALUES (2955, 'HIKWAN ERIK PRATAMA', '3105233083', '$2y$10$UhJ2kM59GoZmtrepbnxbl.ZPQd7dcCSb/prl126zJW.qVmuT3ixgK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:18', '2025-09-21 13:30:18');
+INSERT INTO `user` VALUES (2956, 'MUHAMMAD AIMAN HAKIM', '3104504724', '$2y$10$Z.MfdSB6MdTDrQxph4QrVedvLSFk1D3okoX4jNbcttsW7TYdIp1k2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:18', '2025-09-21 13:30:18');
+INSERT INTO `user` VALUES (2957, 'MUHAMMAD NAZWA SAHRUR RIZQI', '0095630542', '$2y$10$3eOYW41iBr.b5zuhcFKkDePQnqgzkhwcIJSf1d4u6qMMq0sCM4eQu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:18', '2025-09-21 13:30:18');
+INSERT INTO `user` VALUES (2958, 'MUKHAMAD ABDUL HAFIDS', '0096058268', '$2y$10$M21vwOItLE0fDFSlZnuY1ecfVtlhZ45H60zqpSSDJGdnhuQy4zrRu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:18', '2025-09-21 13:30:18');
+INSERT INTO `user` VALUES (2959, 'Naufal Ramadhany Bassyasyah', '0103378695', '$2y$10$x3PKnPU/us2WwAPPeOcmSOPHLiMRtVUmX3cetg5bhexJDaTzzzuy2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:18', '2025-09-21 13:30:18');
+INSERT INTO `user` VALUES (2960, 'NURDIN RAMADHAN', '3101482291', '$2y$10$/ffdZnSD3hla7QarDoAr0uYoMz8Bwn2EKx2DHd.A2qH/w892nwDqK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:18', '2025-09-21 13:30:18');
+INSERT INTO `user` VALUES (2961, 'Raffa Ardian Fachrizal', '0101786178', '$2y$10$gifrGp9x28I8nVHyAgZzsuMVSJzQi1Fb5b2m7VNQLWEc6vfVWBj3O', '3', 1, 0, 0, NULL, '2025-09-21 13:30:18', '2025-09-21 13:30:18');
+INSERT INTO `user` VALUES (2962, 'REZY IRWANSYAH', '3105525634', '$2y$10$beIBxIjkkyp4pAB6cYoBZuOb5mZO/vnG.oOM3Qrg7v8g/CYqOe2MS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:19', '2025-09-21 13:30:19');
+INSERT INTO `user` VALUES (2963, 'TSANIA MISKAH SHAUMA', '3109670022', '$2y$10$aM0R5sJR3eowh4gT9AvY/.QOX/D0HqqZ6SJEORiZ6wuJbtGdjphnm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:19', '2025-09-21 13:30:19');
+INSERT INTO `user` VALUES (2964, 'ACHMAD ABDULLAHI RAABITH', '3102942015', '$2y$10$ilEUKi074SV7pHwtXsRGjeWZMZVujtO/HLsWVVSd05m8QhYfIu2Py', '3', 1, 0, 0, NULL, '2025-09-21 13:30:19', '2025-09-21 13:30:19');
+INSERT INTO `user` VALUES (2965, 'ACHMAD INDRA IZZUDIN AZIZ', '3091337898', '$2y$10$VLhVfseF2D/Q0CZmd/AHl.Es6PIpba/Kks9sL9OXKOfNzbCEAQkwi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:19', '2025-09-21 13:30:19');
+INSERT INTO `user` VALUES (2966, 'ADI PUTRA', '103033194', '$2y$10$SJvjQtR9bNmoMf5ZfTNJ8.0i2g79aNT.GKnKLjh8r6leEAvu.jWFu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:19', '2025-09-21 13:30:19');
+INSERT INTO `user` VALUES (2967, 'Aditiya Nugraha Santoso', '102903183', '$2y$10$/O2uW1WCU/EOe5z41m6pxuuuzZ3eDv.ByudwXFQtTrOJ/acwS0WnW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:19', '2025-09-21 13:30:19');
+INSERT INTO `user` VALUES (2968, 'Afrigh Firli Romadhon', '109600677', '$2y$10$oPwjjgDKov2t9oxx7lcUteF.rY7wB9vIcixnED1gl5Fg1a3MWp1O2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:19', '2025-09-21 13:30:19');
+INSERT INTO `user` VALUES (2969, 'AHMAD ALI ASADI', '3108910368', '$2y$10$5fdzmbgWdMERrMHrvCEEu.roCIfy17FXn/JkAso0El1nKaw0z4LPi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:19', '2025-09-21 13:30:19');
+INSERT INTO `user` VALUES (2970, 'AHMAD ARFA DHIYAUDDIN SYAFIQ', '3101430696', '$2y$10$JsyF/Va5o695EaWfdh/q9Oq9V7pmQGlfcEU7GfhFpprOq/14cv1Lq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:20', '2025-09-21 13:30:20');
+INSERT INTO `user` VALUES (2971, 'Ahmad Nabil', '3109896097', '$2y$10$iKK7AEguMPiknoBZI/hJh.Mm7w2BSAEta/kozGvPHZzc4lbiGVf5a', '3', 1, 0, 0, NULL, '2025-09-21 13:30:20', '2025-09-21 13:30:20');
+INSERT INTO `user` VALUES (2972, 'AHMAD RAGIL ADILUHUNG WICAKSANA', '3091242973', '$2y$10$Rc0mj5oYnF8.hn4kFCqL2.unwiV6jXTUL.oakgEvf3zFakab5591m', '3', 1, 0, 0, NULL, '2025-09-21 13:30:20', '2025-09-21 13:30:20');
+INSERT INTO `user` VALUES (2973, 'AINUR ROFIQ', '3093283562', '$2y$10$U0TW1cjBFYY..He3OBfvlu60MkG6umRWOi7e3o3rurFx7O0tIeMB2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:20', '2025-09-21 13:30:20');
+INSERT INTO `user` VALUES (2974, 'ARIF FAJAR ROMADHON', '3096341323', '$2y$10$Vs8BMcFwN.XKDsDM4rw69uOfjcrIeiLR/Rxn7SIu9GYyd2VTkB2v2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:20', '2025-09-21 13:30:20');
+INSERT INTO `user` VALUES (2975, 'ASHABUL KAHFI', '3101444342', '$2y$10$0MVCKR9QlNlqpWxy94gHsOyz.6.UK7P34cOVTeQQcOG6fvZDbo0gm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:20', '2025-09-21 13:30:20');
+INSERT INTO `user` VALUES (2976, 'DHAVA DWI SAPUTRA', '3095627941', '$2y$10$7RenuE87cHM7W3zbDuB25ef89.IXkWhd/IqJNZf.tAgC9SbqpabJK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:20', '2025-09-21 13:30:20');
+INSERT INTO `user` VALUES (2977, 'Dhevin Dwi Putra Permana', '97741832', '$2y$10$KF6fStO7kj6ZIPLQGjMs9OA.4r9i/cNefCpRhAIl9s3c7WsQgHT8C', '3', 1, 0, 0, NULL, '2025-09-21 13:30:20', '2025-09-21 13:30:20');
+INSERT INTO `user` VALUES (2978, 'Dian Aldo Adia Putra', '99596863', '$2y$10$L2X2JSL4vQ7GI3niisRn2eR34FgdzdWsUek3m8VaLpzRE2HMVzf2a', '3', 1, 0, 0, NULL, '2025-09-21 13:30:21', '2025-09-21 13:30:21');
+INSERT INTO `user` VALUES (2979, 'DIMAS ADICK PRAYOGA', '3108019677', '$2y$10$L6W1qXvxBqqPiEH2TnAbhOj50dpI6OFvAhR.evObXojPRNYcDEwLW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:21', '2025-09-21 13:30:21');
+INSERT INTO `user` VALUES (2980, 'FARIL ADI AFRILLIEON', '3102961177', '$2y$10$QPbNLDAoBWscwXmLz4t0K.QQl2brkg5ivgb7CpWjJ9PCdwlxmRfBO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:21', '2025-09-21 13:30:21');
+INSERT INTO `user` VALUES (2981, 'Fathir Akhbar Al Mugni', '99112923', '$2y$10$c/j0U4Goii7Gr.BnkauNE.UkYJMFEiW3MbnLTDkg0p/IFKyn7a6Ha', '3', 1, 0, 0, NULL, '2025-09-21 13:30:21', '2025-09-21 13:30:21');
+INSERT INTO `user` VALUES (2982, 'Hasan Kirka Yuda', '96731870', '$2y$10$MIguReb3wrOmXpNGKVXiruACcd88UtiN6kKbI6du.flDKy6aCPaYS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:21', '2025-09-21 13:30:21');
+INSERT INTO `user` VALUES (2983, 'Hefin Saifud Firdaus', '93068010', '$2y$10$tV7434XyR9nebo.AQkVwWuVIPfcE1wQbe5OkUNT4CzQXf1nAgtFw2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:21', '2025-09-21 13:30:21');
+INSERT INTO `user` VALUES (2984, 'KEVIN ADITYA MEWENGKANG', '106329727', '$2y$10$.biqhDrELFRq4VKIjzpUFOmDLi0v.eKTqW12M7ki0JIRzuZJq7mLq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:21', '2025-09-21 13:30:21');
+INSERT INTO `user` VALUES (2985, 'Kevin Sandy Ananta', '109005596', '$2y$10$3cG4UiYVVkYSEGQIEZqPJen2IHYEyqcOSp9yk4Ju3/CPO4.hAiVEW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:21', '2025-09-21 13:30:21');
+INSERT INTO `user` VALUES (2986, 'MISHBAHUL FAKHRIY KHALILUR RO\'UF', '97362618', '$2y$10$YCdXDBRtn1Lv5S8egv6NFeZmkZrj5wmg7gPHadMSELQCI96.7wzeO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `user` VALUES (2987, 'MOHAMMAD NOVIANUL KARIM', '108006816', '$2y$10$6VLyNNmYMXACHLsfoe9wPecAfz5TF7RV1w9SM50xWDVFWxg3dcjG.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `user` VALUES (2988, 'MUHAMMAD BAYU ASHMAUR RAHMAN', '3092369543', '$2y$10$/G5szLE6wBZwMGmvaiJWQ.z2NYWJ05vnSsH93dZukQJWrgtKRTyq2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `user` VALUES (2989, 'Muhammad Dimas Radiansyah', '3105371252', '$2y$10$Qq7bv0AqetnSrP.tBgKTj..Z8Uu4Yl6BNoKI7M2Lr/STmpbHRoEGe', '3', 1, 0, 0, NULL, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `user` VALUES (2990, 'MUHAMMAD FAJRUL FALLAH', '102421247', '$2y$10$bN03TNuprAAK2ovvhH4jc.K5Gmx7KGZKZt31fm/EpCxN9WS6qaiRO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `user` VALUES (2991, 'MUHAMMAD GIBRAN WAHYU RAMADHAN', '93864041', '$2y$10$pGnrZqWJLO2y.scxCMEw6eN8YrKWD8pYBdW4iYuVh3O1mNpA009uq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `user` VALUES (2992, 'MUHAMMAD NAZRUL IHSAN', '3107789874', '$2y$10$92/nNXinqKVb9NzwkJXJie1HDVthRlWftVZkkJTLXf8X.RT5EPfFW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `user` VALUES (2993, 'muhtarul kholathiyah', '3104059706', '$2y$10$lAiFHPzFSpD9d8/ZqkPkJu5VglVb2q4ygLgD6335Kyq3pDOI3GFbW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `user` VALUES (2994, 'RAFFA MUAMAL SALIM', '109922818', '$2y$10$VBiikv5xa5Kdw.SASHaWOuiH7UwwbwjtujRnIovGAPeHJ9ymDuM3G', '3', 1, 0, 0, NULL, '2025-09-21 13:30:22', '2025-09-21 13:30:22');
+INSERT INTO `user` VALUES (2995, 'Rezky Desta Rawatama', '101103348', '$2y$10$hhaDsxHC.rxyChJ3OW9cwOMFxaOXdZtq0ULBiRA3QLorFH.u8.u/W', '3', 1, 0, 0, NULL, '2025-09-21 13:30:23', '2025-09-21 13:30:23');
+INSERT INTO `user` VALUES (2996, 'SABTA AHMAD SYAHRAYHAN', '3108623030', '$2y$10$k6Otus/7dbIvviMBtYsAHOul.Nnicf17CRzYSg304yKiUHtzpHkty', '3', 1, 0, 0, NULL, '2025-09-21 13:30:23', '2025-09-21 13:30:23');
+INSERT INTO `user` VALUES (2997, 'SYAHRIL ZHORIF JINAR PUTRA', '3091665851', '$2y$10$js1rwLNcn1m0naIU4vYmx.e.ys9OJ.QT4FpiBX6ks1xZvCWVL6g0m', '3', 1, 0, 0, NULL, '2025-09-21 13:30:23', '2025-09-21 13:30:23');
+INSERT INTO `user` VALUES (2998, 'Viki Ardiansa Putra', '95198935', '$2y$10$71ViC4J9sb9a8GyKjaqwROPkvaD0xsdBtECUZV0N4GhIgE5pi90sS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:23', '2025-09-21 13:30:23');
+INSERT INTO `user` VALUES (2999, 'YOVIE DIO ALFANI', '3090965261', '$2y$10$IbMH016njeVflx8LndZkvOrf3NDAHd5MAucUcM/5ZlFXXdxaRnpVe', '3', 1, 0, 0, NULL, '2025-09-21 13:30:23', '2025-09-21 13:30:23');
+INSERT INTO `user` VALUES (3000, 'AGUNG PUTRA AS-SIDIQ', '3109550401', '$2y$10$1is0nAHagKZ/zbwWmkrrkOUcPdNoh0SkOKybZtn8g01Gf5UUomciy', '3', 1, 0, 0, NULL, '2025-09-21 13:30:23', '2025-09-21 13:30:23');
+INSERT INTO `user` VALUES (3001, 'AHMAD AL-ARIF MAULANA BIHAQQI', '3099259945', '$2y$10$1FvUvwQdsb.ORAdxwM7kuO1CEXTYnEuoduhBJBaeIx5MTJluuleDe', '3', 1, 0, 0, NULL, '2025-09-21 13:30:23', '2025-09-21 13:30:23');
+INSERT INTO `user` VALUES (3002, 'AHMAD DANAR ARIYANTO', '94050330', '$2y$10$bKtPSIOJ1SNx.Xb1KEzn9uOq8JimWMmmW87Qpaul/ctTarZBao5/e', '3', 1, 0, 0, NULL, '2025-09-21 13:30:23', '2025-09-21 13:30:23');
+INSERT INTO `user` VALUES (3003, 'AHMAD MUSTHOFA KAMAL', '3100952748', '$2y$10$I11cKRTedLkEOyXP8Jkt7uykv49g74Oqaaz9ZWLJaFxJDgUp451bm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:24', '2025-09-21 13:30:24');
+INSERT INTO `user` VALUES (3004, 'ALFIAN ARDANI', '102312626', '$2y$10$fA522q63T9QHpYGLIOiqq.7ZFA5qUc5l8GxDPJ4wo4L/XNaj2y40q', '3', 1, 0, 0, NULL, '2025-09-21 13:30:24', '2025-09-21 13:30:24');
+INSERT INTO `user` VALUES (3005, 'Alfin Tri Mahendra', '95983391', '$2y$10$706WOU0OD6UFdV4d.M8CUuJQysCIiIS8mGH32mGabIJ9uwnVq9wZC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:24', '2025-09-21 13:30:24');
+INSERT INTO `user` VALUES (3006, 'ALVADI REYZA ARTAUFAN', '108629178', '$2y$10$49H8rmA8F/MpH4DO4dSGk.TGCDLDX1ajOXJ9nlAwiSdSV5j1Nq9sm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:24', '2025-09-21 13:30:24');
+INSERT INTO `user` VALUES (3007, 'ALVIN KHOIRIL OKTAVIAN', '92770638', '$2y$10$Kx/z7X8MZpnbXHeGgMRjHec/8SQoGsRUJLZI/BpgctTgQ4AxZb5mO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:24', '2025-09-21 13:30:24');
+INSERT INTO `user` VALUES (3008, 'ALVINO ADYTIYA PUTRA', '108223064', '$2y$10$0CDKDMoC4oeAsR0J2gWizuZInEGYWJJKO4TrVz1GTIArpA93.FRGy', '3', 1, 0, 0, NULL, '2025-09-21 13:30:24', '2025-09-21 13:30:24');
+INSERT INTO `user` VALUES (3009, 'Amirul Firdaus', '96073258', '$2y$10$Ezrmeezc.bRskUQM6fntYe8n07Ecem6VYcoWAOKCz18Gbbl6ZGBz2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:24', '2025-09-21 13:30:24');
+INSERT INTO `user` VALUES (3010, 'AQIES NATA MAULANA', '104768859', '$2y$10$0HsxPG98ywoKNAyi1Nlx3.Pg.oA6fjqf2Z32r69vDPmYQgehl7MYO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:24', '2025-09-21 13:30:24');
+INSERT INTO `user` VALUES (3011, 'ARDAN SYABRIAN SAPUTRA', '107436482', '$2y$10$74So6.QoTcZ.eV71FLAvyuuC5b9gz3MLl5Dc2nAEX45ajvmhdY0C6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:25', '2025-09-21 13:30:25');
+INSERT INTO `user` VALUES (3012, 'AVE \'AVO VAN GEBEL MUHAMMAD MAHABAY ARYOTOSSOHN', '3101497209', '$2y$10$Fktpc5GmAqs0awC1XrFarO2pnOzv9RRNTk7xTyDhFNhejKn3ErNOC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:25', '2025-09-21 13:30:25');
+INSERT INTO `user` VALUES (3013, 'BOY SANDY KURNIAWAN', '3096967912', '$2y$10$a76vi5boa7y8mS8E9j8OU.qIMVf1Dd3rG4yw2FH1qhWtobv1e.9qC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:25', '2025-09-21 13:30:25');
+INSERT INTO `user` VALUES (3014, 'David Vila Al Muzaki', '102845321', '$2y$10$Nu.OyatxmomLanExH0.yD.yok2pNVGCc13wHaJFg7HOillWHEBH3G', '3', 1, 0, 0, NULL, '2025-09-21 13:30:25', '2025-09-21 13:30:25');
+INSERT INTO `user` VALUES (3015, 'DJAWAHIRUL MAWAHIB', '83548043', '$2y$10$9BJwV2C7.VIXIcYbJtCZV.y7jai8ukMqcfeWBogopSNitbNFO1lNG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:25', '2025-09-21 13:30:25');
+INSERT INTO `user` VALUES (3016, 'ELVANO BRAEYENT', '3093120028', '$2y$10$iTiHtT6KoT75mr.RPCFyMO8sQnwdh5R2oJZHRq5MNmf3b/EZywegm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:25', '2025-09-21 13:30:25');
+INSERT INTO `user` VALUES (3017, 'LEONEL DEFO AGRYANO', '3098468980', '$2y$10$8/EIR8WGtISwJ9KmbvcjcOkrMusevQpF6.jnqNdU7opi9Y0PUxlCq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:25', '2025-09-21 13:30:25');
+INSERT INTO `user` VALUES (3018, 'LUTFI MAULANA IQBAL', '101729226', '$2y$10$ZJ2R7VvfyLUH2r5vGlW3feiz22m2zkKPQIN6g2/ZYQr/5hOi.xd4.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:25', '2025-09-21 13:30:25');
+INSERT INTO `user` VALUES (3019, 'M. FARHAN ALFIAN PUTRA', '3109712009', '$2y$10$DERHnBmqKH615YbBWPicbewKN4IlodvStnz6iqKJz6NN4MYuxEQCW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:26', '2025-09-21 13:30:26');
+INSERT INTO `user` VALUES (3020, 'Marvel Bambang Saputra', '103816020', '$2y$10$JFS6eytCVrPwTTJ26jL8Ue6siYRW2jnKNYeBuFaURnj6unhr/Axgm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:26', '2025-09-21 13:30:26');
+INSERT INTO `user` VALUES (3021, 'MOHAMMAD RIZKI FITRIANSYA', '103674255', '$2y$10$OR.b29i50P4kRvszDoKyc.RImGLOVmymbJbI3/0C0yxKekUStZJFO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:26', '2025-09-21 13:30:26');
+INSERT INTO `user` VALUES (3022, 'MUDIANTO AHMAD SYAHPUTRA', '3100071855', '$2y$10$PcLbfc3ZvRsa2D4NOSCw/eNK5qy.sPykNE75TAXPU8qwDM7rhkZVS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:26', '2025-09-21 13:30:26');
+INSERT INTO `user` VALUES (3023, 'MUHAMMAD ZAHIRUDIN RAFFIE', '3109802219', '$2y$10$FgFnagmvT.Zlh29viyzt1eS0W9zIgMBZ0YO49stD3w8/x41QFjnya', '3', 1, 0, 0, NULL, '2025-09-21 13:30:26', '2025-09-21 13:30:26');
+INSERT INTO `user` VALUES (3024, 'Nafadhil Dwiki Akbar', '103446995', '$2y$10$RDhuFpg68IVrTDcwmVdiGeuStOQotWWE8Ljmce5PXEXOSyo/FAVvG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:26', '2025-09-21 13:30:26');
+INSERT INTO `user` VALUES (3025, 'NAFIK FAHRUR RAHMAN', '3106165436', '$2y$10$7Sd/nPMxgAe6621DAJrb2uxLo6CqEq8qIeDO92eVIJ.QZvuCGSI0K', '3', 1, 0, 0, NULL, '2025-09-21 13:30:26', '2025-09-21 13:30:26');
+INSERT INTO `user` VALUES (3026, 'Nazril Sigit Ramadhan', '104561104', '$2y$10$qwkZqb/1LHwiatybR3piduCSL/N5wGAPodYoQg8u/h8Iv6VsaDxjC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:26', '2025-09-21 13:30:26');
+INSERT INTO `user` VALUES (3027, 'RAFA ALFIYANSYAH', '104384379', '$2y$10$STsjylbae.APWWb9liHHtOtz8i8ULgYAlRkj0BhAvEdvDv1eRBlyO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:27', '2025-09-21 13:30:27');
+INSERT INTO `user` VALUES (3028, 'RAFADIKA TRI SAPUTRA', '3097180845', '$2y$10$Y0rUaZ4Lu8M3YTCUY9HPmer8gKkxZpF1g1EhWuvRw853sfB0NB2rO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:27', '2025-09-21 13:30:27');
+INSERT INTO `user` VALUES (3029, 'Ragil Diputra Permana', '99813793', '$2y$10$GMozfa0JgXyoYP1h3CzU3ulMEjuC1aB3k80t6w3vE17RtPRUuIjW6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:27', '2025-09-21 13:30:27');
+INSERT INTO `user` VALUES (3030, 'Restu Bima Putra', '97376633', '$2y$10$OogJ38iUP7kE7Y8k9ei8GenyLvwLxCLRrheA/qrgX4UJFPmGzKTqy', '3', 1, 0, 0, NULL, '2025-09-21 13:30:27', '2025-09-21 13:30:27');
+INSERT INTO `user` VALUES (3031, 'ROBBY ARYA LINTANG DINATA', '3091694519', '$2y$10$FPa.ocJx2Xk3AIXanxwOTepu4hzUQa4XmUbE9kKhgtd88aIrwc75u', '3', 1, 0, 0, NULL, '2025-09-21 13:30:27', '2025-09-21 13:30:27');
+INSERT INTO `user` VALUES (3032, 'SILASADEWA', '91310369', '$2y$10$50REaoh1ZZ0WgyFQYcQYMuMD7fhkWeYVXVZkAQ3Mc3KYOvp8jZnM.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:27', '2025-09-21 13:30:27');
+INSERT INTO `user` VALUES (3033, 'Syafiq Putra Hanafi', '108522409', '$2y$10$eJwlpHwzEc4vwPNySVVlleNZfvS26uZh/WiYeKEreQ05kE4t7Z1PO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:27', '2025-09-21 13:30:27');
+INSERT INTO `user` VALUES (3034, 'TINO ISKANDAR MAULANA', '94224480', '$2y$10$EjOkzCXalDb/Y4qdkwj8cePKt56cCqOcsOT4MieTxo3U9qo1OIt.y', '3', 1, 0, 0, NULL, '2025-09-21 13:30:27', '2025-09-21 13:30:27');
+INSERT INTO `user` VALUES (3035, 'Wilotikto Putra Firdhaus', '108721572', '$2y$10$2czczc7yuXpxyLF73UgtquSAOVV4kwKOXO/sSOTCW7PEjqlgpwJXS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:28', '2025-09-21 13:30:28');
+INSERT INTO `user` VALUES (3036, 'Abdullah Hari Hanafi', '83997695', '$2y$10$gtZIfcYELJ3pGp1U3DK7ielyeTH9prsJqaXpHSeraxhnOed.KrTgW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:28', '2025-09-21 13:30:28');
+INSERT INTO `user` VALUES (3037, 'ACHMAD ZAQI MAULANA', '3084534696', '$2y$10$5yGrOCwzvtrWlGXDpEOtIegQ4zRG9aSestdT10CxIw1Ijvo456ngS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:28', '2025-09-21 13:30:28');
+INSERT INTO `user` VALUES (3038, 'AHMAD FAJAR RIZJEKI', '3093618064', '$2y$10$wQj2bpB2XzgD7C2hXJDSx.kT7lJTQJTOwktvug8ipfXGjVeJ2Z3Zu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:28', '2025-09-21 13:30:28');
+INSERT INTO `user` VALUES (3039, 'ANGGRAINI JAYANTI', '92432436', '$2y$10$.9LZAmaktrohHhJN.Cov4eijfHxmZ/kFKi7jY.EhBIth/yn2Ofm6.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:28', '2025-09-21 13:30:28');
+INSERT INTO `user` VALUES (3040, 'APRIANNSYAH HENDRA PRATAMA', '3094936631', '$2y$10$JItov1BOClpSZlnZ2/2TNu7xSiq78C.8vzhym3I6L9a476Twmxii6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:28', '2025-09-21 13:30:28');
+INSERT INTO `user` VALUES (3041, 'Arfandeta Bagus Pratama', '3090653746', '$2y$10$QdTVxek1skg90Fkhzef3GublCu0sK9eomLfXtOy70UBIdW1nNojN.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:28', '2025-09-21 13:30:28');
+INSERT INTO `user` VALUES (3042, 'ARIFA AZMI NAFISA', '3098652574', '$2y$10$H7yCrw3sy4UbLv9TaA7sjer5J37NjzKr7NyF37/YOL.6XT3C8yB5e', '3', 1, 0, 0, NULL, '2025-09-21 13:30:28', '2025-09-21 13:30:28');
+INSERT INTO `user` VALUES (3043, 'ERIANA PUTRI NUR FA`IDAH', '3098548192', '$2y$10$KB6lXNiLdjn9vXefYbl2suC0aW/koGVzMzmlgr2xf.DNj9eTRW6Ly', '3', 1, 0, 0, NULL, '2025-09-21 13:30:29', '2025-09-21 13:30:29');
+INSERT INTO `user` VALUES (3044, 'Juan Andhika Arnanto', '98122375', '$2y$10$q96EFHe2ZtAH2nq7.l4qjudD54CIYmkNf1rbvbnv4oanjiZvPir1.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:29', '2025-09-21 13:30:29');
+INSERT INTO `user` VALUES (3045, 'MAY ANGELLA PURNAMASARI', '3091207823', '$2y$10$uH4BrAdxboenWfVCgQnmuODZOoFG0dc6kek/sP7CAJVeEZlqtnoWa', '3', 1, 0, 0, NULL, '2025-09-21 13:30:29', '2025-09-21 13:30:29');
+INSERT INTO `user` VALUES (3046, 'MAYA OLIVIA', '3091067054', '$2y$10$aByPFPt1b3d.CpULr6wxIu3VxpASSMypERhuTa.k4iVJ5RPmlcOxi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:29', '2025-09-21 13:30:29');
+INSERT INTO `user` VALUES (3047, 'Muhammad Radif Hadawi', '83586534', '$2y$10$J4DG4WzWdaxXv.wBcKSw9.4JK7ErXQA9FF6LygcoNShr94XOA7zDy', '3', 1, 0, 0, NULL, '2025-09-21 13:30:29', '2025-09-21 13:30:29');
+INSERT INTO `user` VALUES (3048, 'MUTQIYA ROSYIDAH', '96461170', '$2y$10$1816eflT/8lMpddl8vma5Oq/V1ctWU9usvd2OshW2uqGtGDAlaVnO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:29', '2025-09-21 13:30:29');
+INSERT INTO `user` VALUES (3049, 'Nikita Rohmatus Tsaniyah', '3099951777', '$2y$10$qjlAHMHk43OKkCTMBBq8BOKf1Rcy2UsL5sx5JX7p3qWb.HWc3U18S', '3', 1, 0, 0, NULL, '2025-09-21 13:30:29', '2025-09-21 13:30:29');
+INSERT INTO `user` VALUES (3050, 'NUR DINA AYU FEBRIYANTI', '99130919', '$2y$10$lHELg6FpEXcSemxgXqKYFe0XIeUTEdxbwKOqY14eeFgzwMWWsm91K', '3', 1, 0, 0, NULL, '2025-09-21 13:30:29', '2025-09-21 13:30:29');
+INSERT INTO `user` VALUES (3051, 'NUR HIDAYATUL HIKMAH SAFITRIYAH', '3097675300', '$2y$10$Mfhhy8UY10uTZwYmUUcqjOMZvsKhEM54niwrmCnRUtI61hVFYU5J6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:30', '2025-09-21 13:30:30');
+INSERT INTO `user` VALUES (3052, 'SASCA ALIF APRILILESEN', '3094313562', '$2y$10$RcIFA9LS.STNaD//Dw.taum8S0bDmop1EPr4.Qa.tqGEekhEaiI.a', '3', 1, 0, 0, NULL, '2025-09-21 13:30:30', '2025-09-21 13:30:30');
+INSERT INTO `user` VALUES (3053, 'SHAHIRA PUTRI RHAMADHANI', '3088036061', '$2y$10$t8.muEt/cVq/NAkApDqgZ.CW9jq179vPvpqmos6F/SXP1UBCm2T5a', '3', 1, 0, 0, NULL, '2025-09-21 13:30:30', '2025-09-21 13:30:30');
+INSERT INTO `user` VALUES (3054, 'TIRTA AYU WULANDARI', '94886388', '$2y$10$5VNAFrqGN6fsBRTpX.IsEeKbX.z1k4gf/c8xY1mSmcMKm6xhm72pa', '3', 1, 0, 0, NULL, '2025-09-21 13:30:30', '2025-09-21 13:30:30');
+INSERT INTO `user` VALUES (3055, 'TRISTIANA SULISTYARINI', '99682352', '$2y$10$xzmcISJ2UzpKsH/b7BXNmuCY7Sp3VDtU5760MMSU4smFNozFBK0yi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:30', '2025-09-21 13:30:30');
+INSERT INTO `user` VALUES (3056, 'ADHWA NADZIF EL KARIM', '3097939864', '$2y$10$lAFSIcUsNiCGRp3tRMM2ye8l31Mboa38q61vfoQ.ifpxnemJzkyiK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:30', '2025-09-21 13:30:30');
+INSERT INTO `user` VALUES (3057, 'Ani irawati', '99735627', '$2y$10$3KQ/pqzx6E0riaX4VwZ3vuhL.gHdlCoQpbtba4E3F5Hf2gmhLzYsW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:30', '2025-09-21 13:30:30');
+INSERT INTO `user` VALUES (3058, 'ANISATUL MASRIFAH', '83714907', '$2y$10$TmJ5chgI31sSwX/EtgWAJuLf/zp7ye/HxmAmD4LHTjfleFxoV2sC6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:30', '2025-09-21 13:30:30');
+INSERT INTO `user` VALUES (3059, 'Cahya Lailatul Hidayah', '3095525524', '$2y$10$87NITDf24lCAYD5flZcyH.8mh.y1MJ6XH1OkjI2lNicsivn/FvKMK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:31', '2025-09-21 13:30:31');
+INSERT INTO `user` VALUES (3060, 'CARISSA BALQIS SALSABILLA', '85318280', '$2y$10$EFbBYzhoFPzkayw4//j6d.hIEIHkRb/GpMll5pR.Q79bORNgOJf.u', '3', 1, 0, 0, NULL, '2025-09-21 13:30:31', '2025-09-21 13:30:31');
+INSERT INTO `user` VALUES (3061, 'Cordelia aramita erwan', '97055358', '$2y$10$lx3sRZTGQYcPvBfzAhel4.w7XDmEo.pR/FwkI1W/lvy1m5Pl2vjWi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:31', '2025-09-21 13:30:31');
+INSERT INTO `user` VALUES (3062, 'Elgi rahmadhani', '92738224', '$2y$10$hSAtVBzcMrUExt./AqfJ9O3p.56Tdo04uIEjkMZvMUePMcG.yE3Vy', '3', 1, 0, 0, NULL, '2025-09-21 13:30:31', '2025-09-21 13:30:31');
+INSERT INTO `user` VALUES (3063, 'ERLIS DWI AULA', '3084355935', '$2y$10$feOGGx9WXKO/pQ306NvgMeKiYqXDt6epD9iLq.iZ5msK9p.GOyUKe', '3', 1, 0, 0, NULL, '2025-09-21 13:30:31', '2025-09-21 13:30:31');
+INSERT INTO `user` VALUES (3064, 'ISWATUL KHOIRUNISA', '3097566128', '$2y$10$9dbR.6Dw/4MqtHq6shskBewUG.lGgErvfmbXUJPI96SBW2lknhWbm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:31', '2025-09-21 13:30:31');
+INSERT INTO `user` VALUES (3065, 'NADIA KHOLIFAH WIDIYANATA', '3082578453', '$2y$10$jvKBCXAwhcZkF2tRz65nfOzREj0fJKMzBtNsATqs8tqLrj4gFoLy.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:31', '2025-09-21 13:30:31');
+INSERT INTO `user` VALUES (3066, 'SABRINA WAFA AQILLAH', '3097072147', '$2y$10$F31iMPHJ95W.rYmENj8ZzuQUbPFY3QgtFdy4EEdkLcUrNthS6/4Hq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:32', '2025-09-21 13:30:32');
+INSERT INTO `user` VALUES (3067, 'WIWIS MILAWATI', '99596777', '$2y$10$lp4FyM2MS0vGoyx7w/SS4OhSlCJ5tbISj56jHjWoEZ12XcZ4vvXo2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:32', '2025-09-21 13:30:32');
+INSERT INTO `user` VALUES (3068, 'AAM RUDIYANTO', '3099154641', '$2y$10$VIEvyIJWRdX7av8FgvoXRepM8Z8saWjMlzGb6lbUEHQ0ZF7RCpNzW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:32', '2025-09-21 13:30:32');
+INSERT INTO `user` VALUES (3069, 'ACHMAD ISLAH GIOVANNY', '94729071', '$2y$10$cQphRkQn53GL6z4I6nwYD.9hsLIvyWVijAHAKH/BLEEC5MZDjHgYu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:32', '2025-09-21 13:30:32');
+INSERT INTO `user` VALUES (3070, 'AGUNG KURNIAWAN SETIYO WIDODO', '85790771', '$2y$10$1T5Vxy9rcgOACLvBYd1T7OoB8e8WRSkpFA6leuuRPe5nnxwkm3HKy', '3', 1, 0, 0, NULL, '2025-09-21 13:30:32', '2025-09-21 13:30:32');
+INSERT INTO `user` VALUES (3071, 'AHMAT DWI KORNIAWAN', '3069713645', '$2y$10$O4W2dZ75NZq57YqOHyFzgeSSPQBp3.eLMqEQcJAg1opedTbNwZ3pG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:32', '2025-09-21 13:30:32');
+INSERT INTO `user` VALUES (3072, 'Aini Nur Alfiati', '91161797', '$2y$10$pUdZ3zPx7GFiys/AzIxESe.BP8g1qyD566uc2easxuWlA58Iq0NSa', '3', 1, 0, 0, NULL, '2025-09-21 13:30:32', '2025-09-21 13:30:32');
+INSERT INTO `user` VALUES (3073, 'AKHSANUL FIRMANSYAH', '89347726', '$2y$10$Fwq1bsJq87KnDXeLPvZEkeU/PKG8gRw5fK7RgQ9ifMGn5p/CYP9Oe', '3', 1, 0, 0, NULL, '2025-09-21 13:30:32', '2025-09-21 13:30:32');
+INSERT INTO `user` VALUES (3074, 'ALFIANA NUR CAHYATI', '84406674', '$2y$10$ARy36PnCipc8mKicVSrIG.c23MRWo3ITaeLGip5vJlw/l/RJerrde', '3', 1, 0, 0, NULL, '2025-09-21 13:30:33', '2025-09-21 13:30:33');
+INSERT INTO `user` VALUES (3075, 'ANDRA SATRIA MAULANA', '83614910', '$2y$10$mlZ.Ieik3arJWsyyELn9pe5qNqUwMAzvexSzNraS29h2c1v.P0ZRq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:33', '2025-09-21 13:30:33');
+INSERT INTO `user` VALUES (3076, 'ARIEL YUNIARTA CAHYA', '94552027', '$2y$10$c6VYyE77d9weeC6Cbq7gSOhcBQvMDzy2QzU.jHP4GFXTF8t1fmD2i', '3', 1, 0, 0, NULL, '2025-09-21 13:30:33', '2025-09-21 13:30:33');
+INSERT INTO `user` VALUES (3077, 'BAGUS TRI ATMAJA', '89584966', '$2y$10$PEczuBfukDILObWa1BKVieKV9xaijdA6sqIDzqvd/1GeDBNMmQyW2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:33', '2025-09-21 13:30:33');
+INSERT INTO `user` VALUES (3078, 'DESI EKA PUTRI', '3089624481', '$2y$10$EccEfQXIEdezz5IWsjSLROPx3Qs4u89dSery4iUNOGXjZPtdIgoJK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:33', '2025-09-21 13:30:33');
+INSERT INTO `user` VALUES (3079, 'DIA KHOLIFAH ANGGRAINI', '85925274', '$2y$10$lUR5J1p8GCRGLBTGMiueDu7QeY2JzhDCj2iVteR1BESIBHcQvAyoi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:33', '2025-09-21 13:30:33');
+INSERT INTO `user` VALUES (3080, 'Dinda Sofiya Rohmawatus Sholikhah', '3087708748', '$2y$10$OlfqEQMkY2oDoFmwGEVhMOLbRx2Kqt2COosVvgrXA0xUFHBZiKDZq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:33', '2025-09-21 13:30:33');
+INSERT INTO `user` VALUES (3081, 'DIVA AIKA LESTARI', '3097430034', '$2y$10$RhS54z.Bb79rpy.xo.E67eWLGtx4Ej9TG.6UWi7cCe1E/WQa5UvPS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:33', '2025-09-21 13:30:33');
+INSERT INTO `user` VALUES (3082, 'HAFIDLOTUL AMRINA ROSYADA', '3081157710', '$2y$10$1GROzr0urjT3xLQXkMBhj.AthXIy9zIYuh1YUleuS.9zlS8JoT2ua', '3', 1, 0, 0, NULL, '2025-09-21 13:30:34', '2025-09-21 13:30:34');
+INSERT INTO `user` VALUES (3083, 'JENNI TRIA MAHESWARI', '93589935', '$2y$10$1gJ2ZxD5lt2IFgfRu6epNOfbZlXlWdZzc282Db8Cy4n/N31xfLFc.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:34', '2025-09-21 13:30:34');
+INSERT INTO `user` VALUES (3084, 'KRISH YUDDIANTO', '3093995341', '$2y$10$Kjy7S0sWPB2F3yGAtgkazOGzOTLH5NqJrKng/qy2ZPDKBvxq4F8G2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:34', '2025-09-21 13:30:34');
+INSERT INTO `user` VALUES (3085, 'LIYANA JO\'AN SALSABILA', '93194598', '$2y$10$8uMLJTMTirZsjcDezUMKSuEcoXg1MxuYUjaZkbOsZSiIahZ9CZveu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:34', '2025-09-21 13:30:34');
+INSERT INTO `user` VALUES (3086, 'LUTHFI ILHAM FIRMANSYAH', '3093972087', '$2y$10$Ds.hReWu3isfCxCyws7PsubDSk/3Yyyb8ybfp6wtBEN588s7.Q0GO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:34', '2025-09-21 13:30:34');
+INSERT INTO `user` VALUES (3087, 'MOHAMMAD FAREL ALFAJAR', '77455032', '$2y$10$ZogETwTVNdt9RTtPV6CxUuyEU/PB/b9jifiq0ACCSDjfeW2NVMlcm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:34', '2025-09-21 13:30:34');
+INSERT INTO `user` VALUES (3088, 'NABIL MUFTIN', '86692720', '$2y$10$cFswzXP0ug7KUbbppoE.U.fK1opMDVdTKL8yF7yjjnER0io08U6BG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:34', '2025-09-21 13:30:34');
+INSERT INTO `user` VALUES (3089, 'NURUR IZZAH RAHMADLANI', '3088693823', '$2y$10$Q83FMsnZfkTj7Q7BPsKXY.9SqI/crA50vy3xSPFY/hU115/g9g7Pm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:34', '2025-09-21 13:30:34');
+INSERT INTO `user` VALUES (3090, 'Putri Dwi Lestari', '3086318661', '$2y$10$G7ZVxvoNf3/8lbKSSQ0HMeqpBheB6rFVtOBXMARrHzUs59FkEjKwW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:35', '2025-09-21 13:30:35');
+INSERT INTO `user` VALUES (3091, 'RAHMA ADZHANI', '3092964104', '$2y$10$96XOmfhYL6tLsHcZk8JtP.A4JbzotmndQaJxViCjXlyNoT2VE4262', '3', 1, 0, 0, NULL, '2025-09-21 13:30:35', '2025-09-21 13:30:35');
+INSERT INTO `user` VALUES (3092, 'SAENA SYAWALA NUHA SYUROFAH', '3098809823', '$2y$10$/Kag0b0PgJjY/Be/rLBOluYB9J6q18GuhT5HvXS5YqUTUva1u4RMK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:35', '2025-09-21 13:30:35');
+INSERT INTO `user` VALUES (3093, 'SATRIA WIRA ARJUNA', '98394946', '$2y$10$lKVX0UGhI3KgRRtXEa68Lu7nlbXlu86VxbKwVDZGOSiCfdmJZ..9W', '3', 1, 0, 0, NULL, '2025-09-21 13:30:35', '2025-09-21 13:30:35');
+INSERT INTO `user` VALUES (3094, 'A\'AN ISTYAWAN', '3098333453', '$2y$10$7ViQN/dLH4MXSlXzJwP5se9kZAn6jWjyTvViy7sDFNeEx1IPEMD9K', '3', 1, 0, 0, NULL, '2025-09-21 13:30:35', '2025-09-21 13:30:35');
+INSERT INTO `user` VALUES (3095, 'Agung Prastianto', '3075630297', '$2y$10$QbtAaAFJM1ZnMOdccsEaTeLoW21bsL1EmqSy1dVsd.VOZLiMMOaXG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:35', '2025-09-21 13:30:35');
+INSERT INTO `user` VALUES (3096, 'ANA MAR`ATUS SHOLIHAH', '99702353', '$2y$10$bueswgMDa1nyVm2qhks6WecB2euWy2idrjFXNXTW4ddCqGoPg.E7W', '3', 1, 0, 0, NULL, '2025-09-21 13:30:35', '2025-09-21 13:30:35');
+INSERT INTO `user` VALUES (3097, 'Butsainah Hafizhoh Zahiyah', '74175726', '$2y$10$DjBYToEXHsiNahPGSvrPB.EJoM6nlUvYtIP.q9knSNImsY/4kJp3q', '3', 1, 0, 0, NULL, '2025-09-21 13:30:35', '2025-09-21 13:30:35');
+INSERT INTO `user` VALUES (3098, 'FERDINAND ZA FAUZI', '3080386608', '$2y$10$AIFTAKRFurjk4jS1fbuIaO5Zabk3mbjdUvCqJf.jUhLdRdeEefKcm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:36', '2025-09-21 13:30:36');
+INSERT INTO `user` VALUES (3099, 'Fika Ayu Pratiwi', '3099103267', '$2y$10$VCiOULiS1gO/wXoy5r0cQO/sKiACbGB1UrN/24raMVdt.hYQPbZ.y', '3', 1, 0, 0, NULL, '2025-09-21 13:30:36', '2025-09-21 13:30:36');
+INSERT INTO `user` VALUES (3100, 'HAIKAL ADLI FAKHRUSY', '3096596405', '$2y$10$etlbUAN56naHXtHFjDYEbutj176t1Cn.I8HJSDYuUQ8g1vsvyJVfu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:36', '2025-09-21 13:30:36');
+INSERT INTO `user` VALUES (3101, 'Lailatul Indriani Najwa', '91122026', '$2y$10$.5msf3eBWCXgzLJc2TVb6.B53ebW6GIlzeHlH4jfUiQhLnAPgbLRm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:36', '2025-09-21 13:30:36');
+INSERT INTO `user` VALUES (3102, 'LUCY EKA HANUARI', '91478197', '$2y$10$8L7wQY2Rr5xHKBhcs17Iwet2/4uWr9uzPhXp/ZGBHKjYx5TqJ0yn6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:36', '2025-09-21 13:30:36');
+INSERT INTO `user` VALUES (3103, 'MUHAMMAD ADE SUGIARTO', '97704816', '$2y$10$tR.mp/Gf6M7mWS/pVsWIqOukQMeHLSGT7h.9ydNItuzIZHwazEKH6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:36', '2025-09-21 13:30:36');
+INSERT INTO `user` VALUES (3104, 'MUHAMMAD AISY NUR FALAH', '88868729', '$2y$10$F5TeVEGgJ7jfwBzilWc0fe6hqMRj9KCiweLmHa6Gc2DwjYRD1kD7O', '3', 1, 0, 0, NULL, '2025-09-21 13:30:36', '2025-09-21 13:30:36');
+INSERT INTO `user` VALUES (3105, 'Muhammad Baihaqi Al Afnani', '95523042', '$2y$10$ytE0qg0DQR4Bd7zRtrR8YOnMSOj.925zdB.PWcT2Gpvq4sKSGn8Ma', '3', 1, 0, 0, NULL, '2025-09-21 13:30:36', '2025-09-21 13:30:36');
+INSERT INTO `user` VALUES (3106, 'Muhammad Favian Al Bassam', '98456866', '$2y$10$/Q3wVw8CLIEMwE3tooQLIuZ37AyRKe8jRGD6nF/JBS3nfgz.l.PVe', '3', 1, 0, 0, NULL, '2025-09-21 13:30:37', '2025-09-21 13:30:37');
+INSERT INTO `user` VALUES (3107, 'MUHAMMAD ILHAM MUI\'Z SHAFAR', '94055518', '$2y$10$qgkTRyy0gvPyFPxyyWEDtu02RealhJ1Oo.jmsxut.4vJUThiLujDS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:37', '2025-09-21 13:30:37');
+INSERT INTO `user` VALUES (3108, 'MUHAMMAD NICO AGUSTIAN', '3083038283', '$2y$10$Gf/ts5gY9ubACUo0T4tFQujA/HDJMq1B1eu6jiNm6CFtycm0Cg6kG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:37', '2025-09-21 13:30:37');
+INSERT INTO `user` VALUES (3109, 'MUHAMMAD ZAKARIYA', '86845624', '$2y$10$0S43JgFLDn9Fa4G2xNGPbO1Wc4CoFPGMaI41584902IpBuiXzdBLm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:37', '2025-09-21 13:30:37');
+INSERT INTO `user` VALUES (3110, 'Najmi Zahir Rajendra', '3092709705', '$2y$10$6izg93tap2UanuhsrjARLOR/ouxDiNJqJdJrI8Tz9FUHtZpfqhuJC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:37', '2025-09-21 13:30:37');
+INSERT INTO `user` VALUES (3111, 'NAUFAL HANIF CAESAR WIDYADANA', '81763244', '$2y$10$YK1pfMtpt6p96QvzckZPDO8zIk2xY54lbF10LdU4vSXJJzYiQf/V6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:37', '2025-09-21 13:30:37');
+INSERT INTO `user` VALUES (3112, 'NEVY ALFIATUS LAILY', '99327202', '$2y$10$qVFX/aPlgzT7wwMdxAujmuGH23TsnnU4H4T6SUFVvYQqfulSr19K6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:37', '2025-09-21 13:30:37');
+INSERT INTO `user` VALUES (3113, 'NURIYAH DAIMATUS SHOFWAH', '92207374', '$2y$10$Zlx/rY2.hPIXwB6XDyVz2.um4Bfmbx00YDF4Ri.9Y9Y.BdjA607.i', '3', 1, 0, 0, NULL, '2025-09-21 13:30:37', '2025-09-21 13:30:37');
+INSERT INTO `user` VALUES (3114, 'Raihana Elsyia Airawan', '3099601542', '$2y$10$BSzuecAm/FwaxE64q6JCs.szrptU/wAMDV3dJKLdeLIEEGhBCFt6S', '3', 1, 0, 0, NULL, '2025-09-21 13:30:38', '2025-09-21 13:30:38');
+INSERT INTO `user` VALUES (3115, 'SALDA EKA PARAMITA', '83663476', '$2y$10$BRWvn7L1Mf2Wm2gh2fdEvuJSc7luwkKjs4ceAHob271XW1a8MSYAW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:38', '2025-09-21 13:30:38');
+INSERT INTO `user` VALUES (3116, 'SEFIA LISA LINDA', '3085170553', '$2y$10$BHUA3nUBX1QHWoIDHTPTp.x.kPHYfb./4RahdXNEwa9UonivEYZZO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:38', '2025-09-21 13:30:38');
+INSERT INTO `user` VALUES (3117, 'SLAMET DWI ANDHIKA SAPUTRA', '81822078', '$2y$10$qGwMMymj4LRP/tajgxdMJuTQ.PIBTG/iJygdISCeWTpme8XayV3vK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:38', '2025-09-21 13:30:38');
+INSERT INTO `user` VALUES (3118, 'UMU FATIHAH ROSID', '99151898', '$2y$10$r.VZkPxU3hxiqUtrEowOkeShCbeUsuJruWjaLISdG9XNJTPqHXTuO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:38', '2025-09-21 13:30:38');
+INSERT INTO `user` VALUES (3119, 'ZUKHRUF QALBI', '89255499', '$2y$10$tPT/p91pLxLdntUO/eSwnOJCkyAEO5VCw6MWGuShRFWqJeAEkiHwq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:38', '2025-09-21 13:30:38');
+INSERT INTO `user` VALUES (3120, 'AHMAD BIMA HADI PRAYOGA', '3088990430', '$2y$10$OeRFfLxsDhf3l98rN.kEm.rzVjCdhN7izO1HZX2EES/FTGmSSvetS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:38', '2025-09-21 13:30:38');
+INSERT INTO `user` VALUES (3121, 'AHMAD MUZHAQI', '3098336968', '$2y$10$f8.UFNke5Pf91Oc7xj.h4ur1nCceDwLjZRMHVXGW6jLnCR7bEk6RW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:39', '2025-09-21 13:30:39');
+INSERT INTO `user` VALUES (3122, 'AKBAR RASYID', '3080905587', '$2y$10$1Ak8wYAc1SYpvJW2eW8Ac.94IpJxJFx8oy6Rj5W/OqV4zLA4rEsWC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:39', '2025-09-21 13:30:39');
+INSERT INTO `user` VALUES (3123, 'ALFANUL ULUM', '81747311', '$2y$10$2gY3wD7jeDHgJyNf1HTVsOytx788vJvxKg8D9ZIXrur43mhPrV6Qy', '3', 1, 0, 0, NULL, '2025-09-21 13:30:39', '2025-09-21 13:30:39');
+INSERT INTO `user` VALUES (3124, 'Alfianu Zulianto', '93067334', '$2y$10$Ajsx8GV2mKJLkaAAEH8UcucpxlNdSkZ1.DmY.2Hg6WgfYnjapzA8y', '3', 1, 0, 0, NULL, '2025-09-21 13:30:39', '2025-09-21 13:30:39');
+INSERT INTO `user` VALUES (3125, 'ALTAMIS MIQDAD ROBBANI AL-AYYUBI', '97990013', '$2y$10$u.YI2gFbcI0ym2flJOtkMuL7P4Z.CQdhpaKzsy4bmiEmZF7qpxayS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:39', '2025-09-21 13:30:39');
+INSERT INTO `user` VALUES (3126, 'ANDIKA WAHYU SAPUTRA', '84263118', '$2y$10$HHjzY6fjZSM6zwaEwmg90OKS8h63lSrePTD2NEEwR50UVaZfKgiwK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:39', '2025-09-21 13:30:39');
+INSERT INTO `user` VALUES (3127, 'ARIL LUKMAN', '3088692437', '$2y$10$FlxSS4Qo6ohfTXbpWPayx.RGN8RgiC9bH9CNKKK5pvGrDcY7RujJC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:39', '2025-09-21 13:30:39');
+INSERT INTO `user` VALUES (3128, 'ARVIN FABRIAN YUSUF', '3091933215', '$2y$10$/o4EhtjbRmAN8MpuAeNJzOwXeiINX8DhUXzNi52EfPvVp1OpCig2y', '3', 1, 0, 0, NULL, '2025-09-21 13:30:39', '2025-09-21 13:30:39');
+INSERT INTO `user` VALUES (3129, 'ASHABIL FIRMANSYAH', '82493333', '$2y$10$BhRXWk.SGjheP4ep2TSDZOsiPtcl23MIVNeZ4ErmSEI4Q4hRbK.M.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:40', '2025-09-21 13:30:40');
+INSERT INTO `user` VALUES (3130, 'DEFFIQ JUAN HAFFIDZ', '3095243704', '$2y$10$GPuiUBboQ8vMdc1E5U8eqOIu.WobBJFgp82ozOamoONj71NqSbdaa', '3', 1, 0, 0, NULL, '2025-09-21 13:30:40', '2025-09-21 13:30:40');
+INSERT INTO `user` VALUES (3131, 'DEFVANI CANDRA SADEWA', '3099905185', '$2y$10$2chpDmPLcaV3i2bYZgm2K.JMWmiTHgcxhYP/BZvH4FbZGhwmhGqZe', '3', 1, 0, 0, NULL, '2025-09-21 13:30:40', '2025-09-21 13:30:40');
+INSERT INTO `user` VALUES (3132, 'HABIB REHAN DESTYANSYAH', '3086222595', '$2y$10$shu/SV7MPMN33TLg9Lkfdul7Unwc7isBgjCkcPpfc918Czn1ujbje', '3', 1, 0, 0, NULL, '2025-09-21 13:30:40', '2025-09-21 13:30:40');
+INSERT INTO `user` VALUES (3133, 'Hafiz Wahyu Pranata', '87313713', '$2y$10$INocv852QYMlEUzmXsjMVepnIPBLsHLcjjX2lsWL6N6UgaVLVbc3.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:40', '2025-09-21 13:30:40');
+INSERT INTO `user` VALUES (3134, 'Ichwan Firzatullah Romadhoni', '88895821', '$2y$10$CifH7FKKtvo.pvxp5272UuApmQ.b3zmO0o0GrVDXUgNsd8Xl9upE.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:40', '2025-09-21 13:30:40');
+INSERT INTO `user` VALUES (3135, 'Ikhsan Shaubil', '83871201', '$2y$10$T2UJQ1vqWjoRKvauZKGbweOWvzAFSMKDjy/77NKPwLgNPyMDHBPFi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:40', '2025-09-21 13:30:40');
+INSERT INTO `user` VALUES (3136, 'Kalis Febri Surya Wijaya', '94455411', '$2y$10$OHlmaa/cCu4bOsYiSn0GGuOyXwyw0tFI6L4lVdQJqXNrxFkv5me0i', '3', 1, 0, 0, NULL, '2025-09-21 13:30:40', '2025-09-21 13:30:40');
+INSERT INTO `user` VALUES (3137, 'KHUSNUL MUFLHIKUN', '89887684', '$2y$10$3EytVJlWU.dCudU/I13uqepJippkv2ub81VDem2ig4FAn5pgeKzf2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:40', '2025-09-21 13:30:40');
+INSERT INTO `user` VALUES (3138, 'M. Erik Afiyanto', '3092648101', '$2y$10$imalnns2zoeVmMc5/Yaohuqpds5vIUtTchwpFiCzximEf.ay606lW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:41', '2025-09-21 13:30:41');
+INSERT INTO `user` VALUES (3139, 'M. SYAUQI BIKA', '92859118', '$2y$10$7Hi1kilzpJ0d90UoXSuDkeoZobveF96g3AIPba8HxRwv/kGChNB5a', '3', 1, 0, 0, NULL, '2025-09-21 13:30:41', '2025-09-21 13:30:41');
+INSERT INTO `user` VALUES (3140, 'MANGESTI PUJI RAHAYU', '87872221', '$2y$10$AxmFJAIlpBaylzLy9f0Gm.mcpeYMTGdu.Wv4JtkaQuW4WKwzfMF8S', '3', 1, 0, 0, NULL, '2025-09-21 13:30:41', '2025-09-21 13:30:41');
+INSERT INTO `user` VALUES (3141, 'MARVELL DWI LAZUARDY', '89534405', '$2y$10$1o1RPb7jLYii83EpikAbj.YosBBTXjNSHA8rgUszqgH9bjFDPapAy', '3', 1, 0, 0, NULL, '2025-09-21 13:30:41', '2025-09-21 13:30:41');
+INSERT INTO `user` VALUES (3142, 'MUHAMMAD FAJRUL ALAM', '82651995', '$2y$10$qZb2kGtwwM3nUKouVS/.QesKguwR9itHz9cUINB9oRt.pz01SpmN2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:41', '2025-09-21 13:30:41');
+INSERT INTO `user` VALUES (3143, 'MUHAMMAD HAIKAL ARDIANSYAH', '3096670808', '$2y$10$54Y9akxpEGbQvXSN//bH.O8opG6RQmOEy0uOSvgJ2pkh6UC1E1Rb.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:41', '2025-09-21 13:30:41');
+INSERT INTO `user` VALUES (3144, 'MUHAMMAD REYZANIF HABSYI ABILLAH', '83992489', '$2y$10$asZvW896Xe9CAHS6xS5a4O8WHXBOCTGWk3ciJ2x8lzb9GtjvwnTVS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:41', '2025-09-21 13:30:41');
+INSERT INTO `user` VALUES (3145, 'NOVAN PRAYOGA', '3077370264', '$2y$10$tswxdTosypQMjK/9fLfvNelGPCsMpUNij1sZoKX5Epa3VSRAnsjzy', '3', 1, 0, 0, NULL, '2025-09-21 13:30:42', '2025-09-21 13:30:42');
+INSERT INTO `user` VALUES (3146, 'Nufiandra dendy syaqolbi', '99038060', '$2y$10$4I5THXXNgBH.E51WnViMfuEJo63FwQyMbvvrpeAD.VGmBV9OysRpq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:42', '2025-09-21 13:30:42');
+INSERT INTO `user` VALUES (3147, 'Raden Mas Janoko', '89188824', '$2y$10$.G6oi685uPhEgk47j/6iR.VB7umoXDjpWZoQwk2V1/K6iu/UQQrPm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:42', '2025-09-21 13:30:42');
+INSERT INTO `user` VALUES (3148, 'Reno Firmansyah Shodikin', '96039733', '$2y$10$zO4QoAOtZcdeCvPTrIYdkOzcI6GjuhhLq1Srp6NPZdeGqdvtgcjya', '3', 1, 0, 0, NULL, '2025-09-21 13:30:42', '2025-09-21 13:30:42');
+INSERT INTO `user` VALUES (3149, 'SALMAN AL FARISI', '3088822832', '$2y$10$QDW.Ogvn.774yI0oUHyhl.VRBKtD/jhPP9RDUoFX8ECc/evalFtjC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:42', '2025-09-21 13:30:42');
+INSERT INTO `user` VALUES (3150, 'SAPRIELDO DANIES ABRORI', '3089673643', '$2y$10$hTaI21pW9uzedmSKo6SWPe6IaMmqeo0WIEpNemDM.8biQF2M/RMYm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:42', '2025-09-21 13:30:42');
+INSERT INTO `user` VALUES (3151, 'Thoiron Ababil', '94550181', '$2y$10$7xNJOMcGipA9VyuXKjIOpOkya0Kgz5uZlfZjrHS91ARX6jYsKkObG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:42', '2025-09-21 13:30:42');
+INSERT INTO `user` VALUES (3152, 'TRI AHMAD AFIQ', '95738490', '$2y$10$pzLBSRwkXgsIwD2x0TrlXe3gSiyVJNYeU/iD2lmx/JOWpFLJYKRbS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:42', '2025-09-21 13:30:42');
+INSERT INTO `user` VALUES (3153, 'Wahyu Hanafi', '88102384', '$2y$10$027Uv5ta/abpCmANoaIYEOPEn/HTxxx6gKnJuSORE/XDbBKAwqSRi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:43', '2025-09-21 13:30:43');
+INSERT INTO `user` VALUES (3154, 'Willy Zibral Apriliano', '3086736924', '$2y$10$lSBmHkjDv/8AeVmpUIoWbuLd1IJJ3/LRfU0w0JX8FQ7L181SL9pBW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:43', '2025-09-21 13:30:43');
+INSERT INTO `user` VALUES (3155, 'AGUS TRIEANSYAH', '3099634402', '$2y$10$dU1sPD3fGT8G42grJrLDoOGBDlCkhu3dpQJUpExj35BTr/1h2gUUC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:43', '2025-09-21 13:30:43');
+INSERT INTO `user` VALUES (3156, 'AHMAD NABIL HIZBULLAH', '3092215628', '$2y$10$BzyOc5Zw9fQagZ82vcV8heYmVwprqIFNA.liRTYmEWqaJF3W67SJ6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:43', '2025-09-21 13:30:43');
+INSERT INTO `user` VALUES (3157, 'Alexandre Milliano Abigail', '92413147', '$2y$10$uU2tAhcoZ8D1p1t1x7NGPu9z00fXjzIZbAmdCjwQf/6sawDt4.OpW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:43', '2025-09-21 13:30:43');
+INSERT INTO `user` VALUES (3158, 'Aliyyu Rosyid', '95782522', '$2y$10$seWYwEAN5mTUlI2st3RxBOwRhhuvKzxlaLoOAhJtiMwjYpjMxpDkq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:43', '2025-09-21 13:30:43');
+INSERT INTO `user` VALUES (3159, 'Azuan Syahril Anas', '97465583', '$2y$10$X3X28EBqsSLs0NAVxMTYL.P5wWzECEJMpTXL.9E6ipNYgcBx6NN2K', '3', 1, 0, 0, NULL, '2025-09-21 13:30:43', '2025-09-21 13:30:43');
+INSERT INTO `user` VALUES (3160, 'Daffa Putra Aldiansyah', '3098701333', '$2y$10$7dO4ZliVrTDb0pzJawiz.upOVVoJ1hcSxx44tBMDefZV0rwrIGInu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:43', '2025-09-21 13:30:43');
+INSERT INTO `user` VALUES (3161, 'DAVA LANA RADITYA', '95577863', '$2y$10$rdC.wROb1pNOiyG2w0CXkOi.xw/M5yCBGRm3z9IBwjckMNT2p7Moa', '3', 1, 0, 0, NULL, '2025-09-21 13:30:44', '2025-09-21 13:30:44');
+INSERT INTO `user` VALUES (3162, 'ERIX GENK', '92262504', '$2y$10$s3ynhz5SSVKmrWwysYeCge1.rPob4L.uKR3zljzQgUpF3sI/3Fu/K', '3', 1, 0, 0, NULL, '2025-09-21 13:30:44', '2025-09-21 13:30:44');
+INSERT INTO `user` VALUES (3163, 'EVANDRA HELMAN SAPUTRA', '3092436221', '$2y$10$00q1TZ91p79b6zgmZ/hFCOGfFgD4yqFmHLmRZau5GhOhZ.0kc3tM.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:44', '2025-09-21 13:30:44');
+INSERT INTO `user` VALUES (3164, 'FALIHUL ISBAH', '3095634808', '$2y$10$62d5k.hRuh6S6/cHmZKvp.PAF0KREaQyqv.T/vFP1/HoDO86YulKq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:44', '2025-09-21 13:30:44');
+INSERT INTO `user` VALUES (3165, 'HENDY PRASETYA RAMADHANY', '3083192096', '$2y$10$UhzTVXMHga5GG7i0OXgtg.QlQDGrpCkx84tigI17tEgVRt3cd4I6e', '3', 1, 0, 0, NULL, '2025-09-21 13:30:44', '2025-09-21 13:30:44');
+INSERT INTO `user` VALUES (3166, 'IKRA RIFQUL AZIZ', '3099986614', '$2y$10$Ify4nAUpZkh4H9IR3oO7q.hg33DRESgpEyc4vTNtR0qah9Ljm1uvi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:44', '2025-09-21 13:30:44');
+INSERT INTO `user` VALUES (3167, 'LEO AGUSTIANSYAH', '86514656', '$2y$10$o9kjp6oR3EmeJ7AYqh/XP.b3s6fPLKfx6hmC7aPr7aqmtqJQYBOl.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:44', '2025-09-21 13:30:44');
+INSERT INTO `user` VALUES (3168, 'M. ALVIN PRISHA ARDIANSYAH', '96375321', '$2y$10$lXcfIwqZ7nsxkm6GD3sLhuWfRqwL2WKLg/KlENsUqDK87dA.JWEB.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:44', '2025-09-21 13:30:44');
+INSERT INTO `user` VALUES (3169, 'M. HILDANE AFGAN AL KHAFID', '3093033661', '$2y$10$g9I31Jn/4I04B7x82yZx0uxHv99HzUveNLLWsdftZ9LahiTFXHXxi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:45', '2025-09-21 13:30:45');
+INSERT INTO `user` VALUES (3170, 'MOHAMMAD DAFFA MAHARDIKA', '94786266', '$2y$10$BUirR9BQCParTTs8hghQiuNz8FpHLViazozhW3ZmZuKkbQobVA9pW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:45', '2025-09-21 13:30:45');
+INSERT INTO `user` VALUES (3171, 'MOHAMMAD DAHWAM MAULANA', '94317870', '$2y$10$ukjWaEwP8PRrRpzViM2OUuyfsmj48J2GbfurGAiHr7xTw1e7Nt6L.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:45', '2025-09-21 13:30:45');
+INSERT INTO `user` VALUES (3172, 'MUHAMAD IQBAL PRAYOGI', '75852230', '$2y$10$/TT2kjfq2b3pThedfsVfH.l7BoG1vutYitzIvmbUxUmQH0whuTO1C', '3', 1, 0, 0, NULL, '2025-09-21 13:30:45', '2025-09-21 13:30:45');
+INSERT INTO `user` VALUES (3173, 'MUHAMMAD DZIKRI FAHMI', '3090205516', '$2y$10$6bsPummlZPswLsDwdGYP4uIkjWdq8FEYY4uEdtGmX5JKcwSEcRCn6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:45', '2025-09-21 13:30:45');
+INSERT INTO `user` VALUES (3174, 'MUHAMMAD NUR ISLAH NAILULLOH', '73154497', '$2y$10$LRv5hAI4dp43aBN3tzYNWufdBAKtXuJVndUHPzsQqx7Kplewqs5jK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:45', '2025-09-21 13:30:45');
+INSERT INTO `user` VALUES (3175, 'Muhammad Rizqi Saputra', '93188081', '$2y$10$6ma2BGLc0PYe1ZWspH.FOOUJWVZZoZuUYsMatfRB6NPSAQmRSn.qm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:45', '2025-09-21 13:30:45');
+INSERT INTO `user` VALUES (3176, 'RAJWA ATHAILLAH TSANY', '84758477', '$2y$10$Uh96/z0jy2xg1jxr.wwSA.N2eH9cJEj1DnJUYM/BJryWUWVQYjk6S', '3', 1, 0, 0, NULL, '2025-09-21 13:30:45', '2025-09-21 13:30:45');
+INSERT INTO `user` VALUES (3177, 'Ravael Agustian Firmansyah', '94745396', '$2y$10$0tZOELlB8UgA7tbUtZrs.uj4O26PAfm9GuNAviNFph/nJfOVuSiqG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:46', '2025-09-21 13:30:46');
+INSERT INTO `user` VALUES (3178, 'RISKI ABDUL WAHAP', '82577731', '$2y$10$JptfLPhSk7tEQbI9yOb4QuL.lp7pLADtG/u82LDXth2oACQHrVz5e', '3', 1, 0, 0, NULL, '2025-09-21 13:30:46', '2025-09-21 13:30:46');
+INSERT INTO `user` VALUES (3179, 'SAKA TANGGUH SYADZILI', '3091382787', '$2y$10$2KqfWYnZ04IzRFKsHi0ZPO8q8Ee3nZrwKRO8UOjq3vuAVYV0uX2SO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:46', '2025-09-21 13:30:46');
+INSERT INTO `user` VALUES (3180, 'TIAGO SASI SURANA', '3090541207', '$2y$10$Ssb8Cyvqhia6L.ND13mYU./IMlmqlTwACpkW4ewSOGMmEhN7.SutW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:46', '2025-09-21 13:30:46');
+INSERT INTO `user` VALUES (3181, 'ZAKI ADITIYA PRATAMA', '3095853778', '$2y$10$JM5JiHBb7Sx50uXJE5/P8e6LRmAN4MeXe3m.4jPOo8AEQrpTvJJZW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:46', '2025-09-21 13:30:46');
+INSERT INTO `user` VALUES (3182, 'ACHMAD JAMALUDDIN MUFTI', '86927145', '$2y$10$APMxIRd8cmtXj79sstAOlusFhVnmaQGRiEdNhFTZxeC7bjRkzxXra', '3', 1, 0, 0, NULL, '2025-09-21 13:30:46', '2025-09-21 13:30:46');
+INSERT INTO `user` VALUES (3183, 'ACHMAD RICKY FIRDAUS', '95588623', '$2y$10$7yTCs10It8g.X1CNv/bhxe5u1y3uQCC95ZduJlJSbGyQpgUqTUU6K', '3', 1, 0, 0, NULL, '2025-09-21 13:30:46', '2025-09-21 13:30:46');
+INSERT INTO `user` VALUES (3184, 'AHMAD DANNY PRASETYO', '96925939', '$2y$10$vg2Opo.FR6HjB2imViMI/.l4rOu72vOH9bHIQ6nljIZvicGvFMSWu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:46', '2025-09-21 13:30:46');
+INSERT INTO `user` VALUES (3185, 'AHMAD RISKY ALFIAN', '3096967007', '$2y$10$mCIt7yLau9gtsDCptq2Ei.0o3Dp1/X2xU3QQ7M/xv5ZKOsSH3fcui', '3', 1, 0, 0, NULL, '2025-09-21 13:30:47', '2025-09-21 13:30:47');
+INSERT INTO `user` VALUES (3186, 'Bimas Eka Wijayanto', '64345588', '$2y$10$G3XVPz2qZAIIFEAyBPWHK.6LOvHJnvNl4YRUGPw9grvqHIL7DxU/y', '3', 1, 0, 0, NULL, '2025-09-21 13:30:47', '2025-09-21 13:30:47');
+INSERT INTO `user` VALUES (3187, 'Fahri Nur Azhar', '88937508', '$2y$10$jBGvHCLNqMTtgubN9ISR2OV6j3pnUFPtmBvvLQr5pw6TwmwbHSxdC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:47', '2025-09-21 13:30:47');
+INSERT INTO `user` VALUES (3188, 'Fathul Adhim Nasrullah', '91091792', '$2y$10$feu3YDi76WDsY3qNaLMGaen508b4Olbr7JRfCFpioXkNCpJO42bua', '3', 1, 0, 0, NULL, '2025-09-21 13:30:47', '2025-09-21 13:30:47');
+INSERT INTO `user` VALUES (3189, 'FIRGIANTO', '95766301', '$2y$10$Pd7/SQYEMY3b6N9z4bomD.S3ELxFy0Soxq3hlSTTjdPLucO.mSTme', '3', 1, 0, 0, NULL, '2025-09-21 13:30:47', '2025-09-21 13:30:47');
+INSERT INTO `user` VALUES (3190, 'GALUH NUR ROSID', '93721952', '$2y$10$G1FqG.ZxkTWWwlC3gmyqYOBgE7eYuCQF1edezEOk9SsXvQ2g3R.iC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:47', '2025-09-21 13:30:47');
+INSERT INTO `user` VALUES (3191, 'GESANG INGGIL KHAMULYAN', '94690364', '$2y$10$4fhPduxkvSEhn.kkZDvySO8mVr/HWahMcqTn6eeNlKEKblpv/O3Im', '3', 1, 0, 0, NULL, '2025-09-21 13:30:47', '2025-09-21 13:30:47');
+INSERT INTO `user` VALUES (3192, 'Heru adi sapto', '82069998', '$2y$10$vJt4fTbdhTmZ3sUrb5XHMexCm80GAVP4NPIxsQiZG9Uv1nrAJjb9C', '3', 1, 0, 0, NULL, '2025-09-21 13:30:47', '2025-09-21 13:30:47');
+INSERT INTO `user` VALUES (3193, 'INDRA MAULANA YUSUF', '3088565416', '$2y$10$wSDWQciyPyYT9PHpGEPcyOxhjZIw9TO1BhjSI0bpYPvny1u6xcLxW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:48', '2025-09-21 13:30:48');
+INSERT INTO `user` VALUES (3194, 'IQBAL TINO KURNIAWAN', '91658438', '$2y$10$twZAXzFY2qDgBR6jj7YRT.elgFcPKHRoJEm1PQPfwUjbv/aV7DlmC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:48', '2025-09-21 13:30:48');
+INSERT INTO `user` VALUES (3195, 'ISLAH HISYAM MAHMUD', '3088103234', '$2y$10$LgkXRKyoitqduXQy.yfxq.82ovpCG8pk.qbSNLs2eqrzZANn97Hai', '3', 1, 0, 0, NULL, '2025-09-21 13:30:48', '2025-09-21 13:30:48');
+INSERT INTO `user` VALUES (3196, 'M. DIAN FIRDAUS', '3095062974', '$2y$10$Ok9W4jrJJXIF4GwdB7Jv8ecB9Sj2PIQsrtdBI6soAj7y3IZU8X18G', '3', 1, 0, 0, NULL, '2025-09-21 13:30:48', '2025-09-21 13:30:48');
+INSERT INTO `user` VALUES (3197, 'MOH. ARBIANSYAH PRATAMA', '89781190', '$2y$10$DSPwFHm4gvsfYMUc4rl/ru3dug21U7k5/hSEOwPeMZkkB9qxQo1u2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:48', '2025-09-21 13:30:48');
+INSERT INTO `user` VALUES (3198, 'MOH. RAFF SANZANI', '3088229748', '$2y$10$Sei5BIWcBWb4VvJby1JsTu7w4ti3R6fC19fZ9qGU1sjtMqbcj.N4q', '3', 1, 0, 0, NULL, '2025-09-21 13:30:48', '2025-09-21 13:30:48');
+INSERT INTO `user` VALUES (3199, 'MUHAMMAD CELVIN VITRONI', '82439417', '$2y$10$9lh0j3SBZH2IVXBCK1aoD.eM7juPVGRgCEuzgA9lRMrVjUYOzYK0e', '3', 1, 0, 0, NULL, '2025-09-21 13:30:48', '2025-09-21 13:30:48');
+INSERT INTO `user` VALUES (3200, 'Muhammad Diastra AlFat', '89051012', '$2y$10$qnyinBz484DKnmW8suk9j.BswV.2RxOBzqwNw.R87fCn6tFMvAgca', '3', 1, 0, 0, NULL, '2025-09-21 13:30:48', '2025-09-21 13:30:48');
+INSERT INTO `user` VALUES (3201, 'Muhammad Fahri', '96465334', '$2y$10$Fh3Xi/JK/G9zEVgxBQtFOe8XOdgPLQQs6Z6qn24OT6gHivwFwtH42', '3', 1, 0, 0, NULL, '2025-09-21 13:30:49', '2025-09-21 13:30:49');
+INSERT INTO `user` VALUES (3202, 'NUBUWWAH IBRAHIM IZAMAR', '83187130', '$2y$10$gYoj86A6w7oHiznWgxyAu.NgOVo5keyrA6jfoh329XBnkaqPrDni.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:49', '2025-09-21 13:30:49');
+INSERT INTO `user` VALUES (3203, 'RAGIL PUTRA ANANTA', '89708659', '$2y$10$qi5KnzaKfHRsa7QtEAyU6uoRKLpv1wzJbpdiN.AxqjF4dQbYTbgHO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:49', '2025-09-21 13:30:49');
+INSERT INTO `user` VALUES (3204, 'RAMA FIFIAN SAPUTRA', '3094803720', '$2y$10$XW.FIX2BbUQqAJqULr21b.26cLcge4Ca2tdwglvK7hPbpWfdr1r8u', '3', 1, 0, 0, NULL, '2025-09-21 13:30:49', '2025-09-21 13:30:49');
+INSERT INTO `user` VALUES (3205, 'Rangga Septiadi', '3090595105', '$2y$10$.PUayDsveCYftvOfVzPmyun7WoMyAKSr1H46Xy7wFiL5bXD3q9IOO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:49', '2025-09-21 13:30:49');
+INSERT INTO `user` VALUES (3206, 'REVANDA AHMADINEJA', '92477129', '$2y$10$ABUPoqCbVDYkyL4bWJg1XO/xsodiHPQO1oiKTU2vX1D6HqPg.dPSG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:49', '2025-09-21 13:30:49');
+INSERT INTO `user` VALUES (3207, 'Risman Dwi Bayu Setiawan', '61244191', '$2y$10$ST//lL3.QHPVGcBQ75i6KuCF64PHxRm2Ac2aF.GGw7paYTliHNYAq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:49', '2025-09-21 13:30:49');
+INSERT INTO `user` VALUES (3208, 'Rizky bachtiar pratama', '82457748', '$2y$10$CUDXT44bv/QGd0fo7KdRdOq1Zf/WWS7nuCT/HUDbKQKjDbbDrnNGC', '3', 1, 0, 0, NULL, '2025-09-21 13:30:49', '2025-09-21 13:30:49');
+INSERT INTO `user` VALUES (3209, 'WILDAN ROBBANI', '95268482', '$2y$10$dCDtbuXvhKt3L5jHK5WZGue97sCYou9LgokYYNunX7uhO/fTONJLW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `user` VALUES (3210, 'Yoga Pandu Pratama', '3088092061', '$2y$10$CwzxB3YGW/iNXS6gZnhtXepS9o9PFTYGyENqU/DBeZoqCWs8KHxDO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `user` VALUES (3211, 'Zaki Rahmatullah', '3085858872', '$2y$10$uW4vJ0U52y0X648g3vxF6.1IrhmftX47R2fHcljpxAd4d8GYMoTpq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `user` VALUES (3212, 'ALIYA RAMADHANI', '74230679', '$2y$10$Qe9LXbi7zBqvWzYrpTzlmOFQspSAZKEqlq2qrIvD.ql7SRvVWVIne', '3', 1, 0, 0, NULL, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `user` VALUES (3213, 'ANGGUN LARASWATI', '81743670', '$2y$10$9bqhIj7fwFKqeCVJkK8UYeBdTcOceZPR8r3c3D1iuh58YZR1S6ula', '3', 1, 0, 0, NULL, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `user` VALUES (3214, 'Ardi Firmansyah', '83212259', '$2y$10$1l.KMYXI44QyxEwKZCLagebm2CdyUwkvrJSZbM.SqR2rm6gwA2Dua', '3', 1, 0, 0, NULL, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `user` VALUES (3215, 'AVIAN PERMANA', '89666755', '$2y$10$uechyupwcKte6I9Jh6aY.O8K/W9XE9cGwYCK6R1NrVTP4xaM94xSe', '3', 1, 0, 0, NULL, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `user` VALUES (3216, 'Eka Nur Marchia Ashfianti', '88960359', '$2y$10$4FbWeg5/nViHXCZs5/K/BuB5upDOTBMY3Q2kQDpikXxzKE0kyR/gm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `user` VALUES (3217, 'ERIKA AYUNI PRATIWI', '88544853', '$2y$10$yQr2Fo1lrK5tlluZ4wS9KOzBtT3WR8IFOR86E5UtrsrGJMvDqUuJ6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:50', '2025-09-21 13:30:50');
+INSERT INTO `user` VALUES (3218, 'ERIKA PUTRI', '89687296', '$2y$10$mLWLObQrajYRK1Z9a8x/4e.YefTmdKqwuXk87c3rx/rPr9VxB2Wla', '3', 1, 0, 0, NULL, '2025-09-21 13:30:51', '2025-09-21 13:30:51');
+INSERT INTO `user` VALUES (3219, 'FAWAZA INDRANATA', '81616549', '$2y$10$lQYYR45AjBITPyiBHCMqbOuhCvro.SGkZEXRBORZ8jniwdoVY2ijS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:51', '2025-09-21 13:30:51');
+INSERT INTO `user` VALUES (3220, 'IRDINA PUTRI SYAZWINA', '74953991', '$2y$10$H2P6ijSTofCNGdhExwixoe.9xYrI/LNYlVJPYnORV00CVJjC6Dc8W', '3', 1, 0, 0, NULL, '2025-09-21 13:30:51', '2025-09-21 13:30:51');
+INSERT INTO `user` VALUES (3221, 'KURNIA RAMADHANI', '87457536', '$2y$10$Nuq2FiGI4g/e8abqTFfqkObLUdi67InJ1lawfEzF.p6.0sk5j6RIO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:51', '2025-09-21 13:30:51');
+INSERT INTO `user` VALUES (3222, 'Maya Elvita Sari', '3085205578', '$2y$10$4kGb0gneUJEY3x/JcHNvE.rjm40sS4opO5rsQ3YZZIao8pPj3DHMq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:51', '2025-09-21 13:30:51');
+INSERT INTO `user` VALUES (3223, 'Meylan Damasiwi', '88182353', '$2y$10$8o.BndPZF2RC5pKvgHbqZOwZ0BGwUsUVN30tVo86ZCjfF2NVQ8rcW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:51', '2025-09-21 13:30:51');
+INSERT INTO `user` VALUES (3224, 'NUR AQILA MUMTAZAH', '89584158', '$2y$10$sV1v6gs5KiRKERBbLFpRmehNejH52r3RI4EZIxqPDfrlmAT9QcY/2', '3', 1, 0, 0, NULL, '2025-09-21 13:30:51', '2025-09-21 13:30:51');
+INSERT INTO `user` VALUES (3225, 'Okta Dennis Aresta', '73227338', '$2y$10$WbWU6kyQtYNOLcGEkdJUB.5kpKiT/j4KejELsoKPtTC/T2CdcLtza', '3', 1, 0, 0, NULL, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `user` VALUES (3226, 'RISFI MAHARGA', '82008993', '$2y$10$/l1Jg7TfkqlSThYhpNZBTe2peQO8DaIJE/gYQEoaqS5p8osjWxoUa', '3', 1, 0, 0, NULL, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `user` VALUES (3227, 'SA\'IDUN', '38555258', '$2y$10$J54a/.fpZ5b604BkxFG5He1L43pPMxTnlxuNcLnJj.w27iH8e4Qnu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `user` VALUES (3228, 'SELVI DWI WULANDARI', '82446103', '$2y$10$gs9FOJsqAVPziFGDso7UIupjxyiHI6PTJD0yw/ywoAovWCD18yobG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `user` VALUES (3229, 'SHAM SHYA PUTRI HAQI', '87906683', '$2y$10$Ts4juTIVioF1caLdvkUyNOOyc7uI0yaV4b5ymDV/ENKUQyl15BazO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `user` VALUES (3230, 'Syakirah Dwi Ananta', '75662898', '$2y$10$4Y35ktvi0qJmrx5Ok2cMZ.LToUq6lO7Rt2rWMGzj2S4IMMDjHsaEi', '3', 1, 0, 0, NULL, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `user` VALUES (3231, 'VIKO ARFIYAN', '86704999', '$2y$10$N30BKn9CbaCLwn8IWfRugOAT3KixCchcrZ.FfTUKg/Dh2jy9P60yy', '3', 1, 0, 0, NULL, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `user` VALUES (3232, 'ADINDA NUR ROKHMA', '87560715', '$2y$10$lkd4CCygfzUYSBlpibBooulkjm9Fdv9QSptwbE20jGi67ljoQRYay', '3', 1, 0, 0, NULL, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `user` VALUES (3233, 'AHLAM WARDA PUSPITASARI', '88465294', '$2y$10$T3TLgXQXeSnSMhtN0oYeD.MHxJnFX..ndTAc2xYq6XJtkIXUlnXSO', '3', 1, 0, 0, NULL, '2025-09-21 13:30:52', '2025-09-21 13:30:52');
+INSERT INTO `user` VALUES (3234, 'ANANDA RAHMAWATI', '88545654', '$2y$10$ZmNBQbqr0A8CyOmCIMu0cOTmby6Dk2vibiWMSlsHnhDreH/MfUwmq', '3', 1, 0, 0, NULL, '2025-09-21 13:30:53', '2025-09-21 13:30:53');
+INSERT INTO `user` VALUES (3235, 'ANISA APRILIA PUTRI', '82116045', '$2y$10$RCPBS2suDlm7HgEWRtjTjuR/W7K1jpjUCwTvAXjd0Jggsf.4W2bVS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:53', '2025-09-21 13:30:53');
+INSERT INTO `user` VALUES (3236, 'BELLEN MISSKARA PUTRI', '88758964', '$2y$10$7S6vazBUTuoBci6gqDIHc.zP/IdCu5YPWNk4WY/oPhYGzrJhNATdu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:53', '2025-09-21 13:30:53');
+INSERT INTO `user` VALUES (3237, 'Dwi Ainun Zariya', '77515208', '$2y$10$rqR/LBMNuf/UdaLLuhR9BOz5RfvQ/yarHZpkqfHeaDdZwqolP0ZH.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:53', '2025-09-21 13:30:53');
+INSERT INTO `user` VALUES (3238, 'FILZAH NUR ASFA', '86718670', '$2y$10$WPcI7cHzHek3c/f8NUKWse5P9Z.O3i6MuXFMpHGRIVtopwMmUQ0uW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:53', '2025-09-21 13:30:53');
+INSERT INTO `user` VALUES (3239, 'JUWITA EKA PUTRI FEBRIYANTI', '86774767', '$2y$10$NHMDHTj4KuuL3Kvd6PlWm.7WzPZIRPLVQMMAon97k9aHGC/Jh.ADa', '3', 1, 0, 0, NULL, '2025-09-21 13:30:53', '2025-09-21 13:30:53');
+INSERT INTO `user` VALUES (3240, 'MERRY CANTIKA SETYA ANANTA', '78859992', '$2y$10$w8Y6M2f.kYcOM6Ds5xKgmOoNfk46lJaDV3I7qvvKJMEppN2lFyDPG', '3', 1, 0, 0, NULL, '2025-09-21 13:30:53', '2025-09-21 13:30:53');
+INSERT INTO `user` VALUES (3241, 'TSALITSA NAIMATUL FIKRIYYAH', '88046522', '$2y$10$C9K08yUmeTWos8ChC/vVVeijmwwCgItqhPE3y/z6NZy/OzpazFMlu', '3', 1, 0, 0, NULL, '2025-09-21 13:30:53', '2025-09-21 13:30:53');
+INSERT INTO `user` VALUES (3242, 'ZAZQIA KHOIROTUN NISA\'', '77214347', '$2y$10$bFRWxIQ1ykyHpkMjbVukXOOx33n7qbxIZTBcqYA.Rmw5qoCSZ.ZQm', '3', 1, 0, 0, NULL, '2025-09-21 13:30:54', '2025-09-21 13:30:54');
+INSERT INTO `user` VALUES (3243, 'ADIN SONA MUKTI AL MUJAHID', '71304667', '$2y$10$7jYjIvzUhWHR4ILO9IfzNellnxLlYrDgwlQXPCxKff6ov9BlQXbmK', '3', 1, 0, 0, NULL, '2025-09-21 13:30:54', '2025-09-21 13:30:54');
+INSERT INTO `user` VALUES (3244, 'AMIRUL ADIB DINGARAI PUTRA', '89834130', '$2y$10$BmRZgvT4iKGRtZOM9WhIsO2RhaCmCV5PIa0sVfas4FwYW5lGg8qA.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:54', '2025-09-21 13:30:54');
+INSERT INTO `user` VALUES (3245, 'ARYA SYAPUTRA', '82934148', '$2y$10$Yrb6G0VcNuZfa4XcEl233uC.HzT4QczHWfjjA1cEDdm.oe2GzoPjW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:54', '2025-09-21 13:30:54');
+INSERT INTO `user` VALUES (3246, 'AULIA SAFIRA', '89543194', '$2y$10$ktdeAOGvzszGWME/0Zw99uzgipfNN4VFNWqVntIP7u5USG/..6mdW', '3', 1, 0, 0, NULL, '2025-09-21 13:30:54', '2025-09-21 13:30:54');
+INSERT INTO `user` VALUES (3247, 'BIMATA ADITYA PUTRA', '72481592', '$2y$10$ApRsyZRfAVLFVKpf33/CxOvAq9pcw7fdpGe9vRb8qlaXadjHbUQyS', '3', 1, 0, 0, NULL, '2025-09-21 13:30:54', '2025-09-21 13:30:54');
+INSERT INTO `user` VALUES (3248, 'DWI IQBAL FIRMANSYAH', '81414482', '$2y$10$OoyxJdV23Z.pcHROAtJj6..Hd.5m3D0kTNrJCcklCEO0TmkP0v9G.', '3', 1, 0, 0, NULL, '2025-09-21 13:30:54', '2025-09-21 13:30:54');
+INSERT INTO `user` VALUES (3249, 'Dzulfikri Akbar', '75771149', '$2y$10$un4Pb1G2t6T2KWwsQPXXc.XvTxzy3y/fZkWnoypijSK/ZZk.B95ry', '3', 1, 0, 0, NULL, '2025-09-21 13:30:54', '2025-09-21 13:30:54');
+INSERT INTO `user` VALUES (3250, 'FAREL FAJAR AIRLANGGA', '71283358', '$2y$10$kaCZYt7PEz8jCJoCPDtJnuGVgjZuqsOT9aaEYAyTQ44pTvyTkB8s6', '3', 1, 0, 0, NULL, '2025-09-21 13:30:55', '2025-09-21 13:30:55');
+
+-- ----------------------------
+-- Table structure for voting
+-- ----------------------------
+DROP TABLE IF EXISTS `voting`;
+CREATE TABLE `voting`  (
+  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` bigint UNSIGNED NOT NULL,
+  `kandidat_id` bigint UNSIGNED NOT NULL,
+  `is_delete` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `voting_user_id_foreign`(`user_id` ASC) USING BTREE,
+  INDEX `voting_kandidat_id_foreign`(`kandidat_id` ASC) USING BTREE,
+  CONSTRAINT `voting_kandidat_id_foreign` FOREIGN KEY (`kandidat_id`) REFERENCES `kandidat` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `voting_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of voting
+-- ----------------------------
+
+SET FOREIGN_KEY_CHECKS = 1;
